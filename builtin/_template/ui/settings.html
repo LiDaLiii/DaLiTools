@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模块设置 · 模板</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<script src="/design/theme.js"></script>
+<script src="/design/uiscale.js"></script>
+<script src="/design/switch.js"></script>
+<style>
+  /* 设置页只负责把行摆好；行本身、开关、按钮全用组件层 */
+  body { margin: 0; padding: var(--sp-4); font-size: var(--fs-14); color: var(--text); }
+  .note { margin-top: var(--sp-3); font-size: var(--fs-12); color: var(--text-3); line-height: 1.6; }
+  code { font-family: Consolas, monospace; font-size: var(--fs-12); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="row-main">
+      <div class="row-title">示例开关</div>
+      <div class="row-sub">改完马上生效，存在模块自己的 <code>settings.json</code> 里，下次打开还在。</div>
+    </div>
+    <div class="row-side">
+      <!-- M-558：不写 data-on="false"！那是把默认值写进了页面，真值相反时会自己滑一下。
+           未知态挂 data-unknown，真值到了由 DaliSwitch.set() 一帧到位。 -->
+      <label class="switch" id="swWrap" data-unknown>
+        <input type="checkbox" id="sw" aria-label="示例开关">
+        <span class="trk"></span>
+        <span class="dot"></span>
+      </label>
+    </div>
+  </div>
+  <div class="row">
+    <div class="row-main">
+      <div class="row-title">当前值</div>
+      <div class="row-sub" id="now">读取中…</div>
+    </div>
+  </div>
+  <div class="note">这个文件就是给第三方抄的参照：复制 <code>_template/ui/settings.html</code> 改成自己的设置项，
+  在清单里写 <code>"settings": "ui/settings.html"</code>，设置窗口左边那一列就会多出你这一条。</div>
+
+<script>
+(function () {
+  var state = { demo: false };
+  var FILE = 'settings.json';
+
+  // 设置页和模块页面一样：按地址 /modules/<id>/ 认出自己是谁
+  var m = location.pathname.match(/\/modules\/([^\/]+)\//);
+  var MID = m ? decodeURIComponent(m[1]) : '';
+
+  function api(cmd, args) {
+    return fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: cmd, args: args || {} })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || d.ok !== true) throw new Error((d && d.error) || '调用失败');
+      return d.data;
+    });
+  }
+
+  function paint() {
+    var wrap = document.getElementById('swWrap');
+    // M-558：真值到了才画——一帧到位、不走过渡；页面刚打开那一下是未知态
+    DaliSwitch.set(wrap, !!state.demo);
+    document.getElementById('sw').checked = !!state.demo;
+    document.getElementById('now').textContent = state.demo ? '已打开' : '已关闭';
+  }
+
+  function load() {
+    // M-558：mod_fs_read 回来的**就是文件内容本身**（字符串），不是 { text }。
+    // 这里原来读 d.text，永远读成空 → 模板页永远显示「关」，存的值读不回来。
+    api('mod_fs_read', { rel: FILE }).then(function (text) {
+      try { state = JSON.parse(text || '{}'); } catch (e) { state = {}; }
+      if (typeof state.demo !== 'boolean') state.demo = false;
+      paint();
+    }).catch(function () {
+      state = { demo: false };   // 第一次还没这个文件：这就是模块的默认值，写在后端这一处
+      paint();
+    });
+  }
+
+  function save() {
+    var txt = JSON.stringify(state, null, 2);
+    return api('mod_fs_write', { rel: FILE, text: txt }).catch(function (e) {
+      document.getElementById('now').textContent = '存不下：' + e.message;
+    });
+  }
+
+  document.getElementById('sw').addEventListener('change', function () {
+    state.demo = !!this.checked;
+    paint();
+    save();   // 即时生效 + 落盘
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

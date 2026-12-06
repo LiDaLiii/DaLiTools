@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模块设置 · 音乐</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<script src="/design/theme.js"></script>
+<script src="/design/uiscale.js"></script>
+<script src="/design/dialog.js"></script>
+<script src="/design/switch.js"></script>
+
+<style>
+  /* 这一页只填行；导航、标题、卡片外壳都归外壳设置页（M-216）。
+     底色透明，透出外壳那张白卡，跟别的设置页是同一套。 */
+  html, body { height: 100%; }
+  html { background: transparent; }
+  body {
+    margin: 0; background: transparent; color: var(--text);
+    font: var(--fs-13)/1.55 var(--font-ui);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  #dir .path { word-break: break-all; }
+  .note { color: var(--text-3); font-size: var(--fs-12); padding: var(--sp-2); }
+  .warn { color: var(--danger); font-size: var(--fs-12); }
+  .inp { width: 86px; }
+  .row-sub + .row-sub { margin-top: var(--sp-1); }
+  code { font-family: var(--font-mono); font-size: var(--fs-12); }
+  /* M-504：缓存分组行（名字+说明在左，大小和清理在右），跟本页其它 .row 同一套观感 */
+  #storList .row { border-top: 1px solid var(--line); }
+  #storList .stor-name { color: var(--text-3); }
+  #storList .stor-size { font-size: var(--fs-12); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #storList .stor-files { display: block; font-size: var(--fs-11); color: var(--text-4); text-align: right; }
+  /* M-506：缓存收纳块——默认收起只占一行，点开才展开明细 */
+  .stor-head { cursor: pointer; }
+  .stor-head .row-side { align-items: center; }
+  .stor-tog { transition: transform var(--t-fast) cubic-bezier(0.2, 0, 0.2, 1); }
+  .stor-tog[aria-expanded="true"] { transform: rotate(180deg); }
+  .stor-body {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 200ms cubic-bezier(0.2, 0, 0.2, 1), opacity 160ms cubic-bezier(0.2, 0, 0.2, 1);
+  }
+  .stor-body.is-open { max-height: 1400px; opacity: 1; }
+</style>
+
+</head>
+<body>
+  <!-- M-214：响度与预取原来挂在外壳的设置页里，设置统一交给模块自己写，就搬到这里，
+       键名沿用 dali:music-loud / dali:music-prefetch，外壳盯着这两个键（storage）跟着变 -->
+  <div class="list-block">
+    <!-- M-426：原来这两个开关（内嵌播放、音质优先）按用户要求删掉了——
+         播放只有一条路：模块里那块真页面 iframe，声音也由它自己出，不走取流、不走外嵌页。 -->
+    <!-- M-486：两个播放内核。开着＝挂 B 站真页面（画面和声音都由它出，以前唯一那条路）；
+         关着＝只取这一首的音频流播，不挂页面，切歌快得多。看画面时点播放条封面也能临时切过去。 -->
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">画面播放</div>
+        <div class="row-sub">关着（默认）只听声音：只取这一首的音频，不挂 B 站页面，切歌快。想看他画面时点播放条封面，那一首会临时切过去；开着就一直挂着 B 站页面。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swVideo" data-unknown role="switch" aria-checked="mixed" aria-label="画面播放"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">播放页底色</div>
+        <div class="row-sub">点播放条封面滑上来那一整页的底色。跟随系统就随深浅色一起变；也可以固定黑底或白底。</div>
+      </div>
+      <div class="row-side">
+        <div class="seg" id="segPlayBg" role="group" aria-label="播放页底色">
+          <button type="button" data-bg="auto" data-on="true" aria-pressed="true">跟随系统</button>
+          <button type="button" data-bg="dark">黑底</button>
+          <button type="button" data-bg="light">白底</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">画面屏蔽层</div>
+        <div class="row-sub">打开时画面收不到鼠标，B 站自己的悬浮操作条和中央播放键就不出来（画面也不能点，全靠我们的播放条）。关掉就能直接点它的画面。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swShield" data-unknown role="switch" aria-checked="mixed" aria-label="画面屏蔽层"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">播放条频谱</div>
+        <div class="row-sub">播放条上 ♡ 左边那条细动态条，按系统正在播放的声音实时起伏（不是跟着节拍编的）。关掉就完全不采集、不计算。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swSpec" data-unknown role="switch" aria-checked="mixed" aria-label="播放条频谱"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">响度归一化</div>
+        <div class="row-sub">播放时测每首歌的平均音量，偏大的按比例压下来，切歌时不忽轻忽响；不放大本来较轻的歌。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swLoud" data-unknown role="switch" aria-checked="mixed" aria-label="响度归一化"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">缓存</div>
+        <div class="row-sub">下面这几项是本地音频缓存那一组，<b>只在听歌模式有效</b>（只管出声、不加载 B 站网页那一档）；看画面模式下缓冲由 B 站页面自己管，不走这套。</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">预取接下来两首</div>
+        <div class="row-sub">当前这首放得顺时，后台把接下来两首提前存进本地缓存，切歌几乎立刻出声；预取的也是普通缓存，清理时会一起清掉。</div>
+        <div class="row-sub">仅听歌模式有效。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swPre" data-unknown role="switch" aria-checked="mixed" aria-label="预取接下来两首"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-title">允许完整缓存（离线听）</div>
+        <div class="row-sub">打开后，听过的歌会在本机留一份完整音频，没网也能听。<span class="warn">仅本地播放，不可导出。</span></div>
+        <div class="row-sub">关着的时候只边听边播，磁盘上不留整首；已经存下的不会因为关掉而删除。</div>
+      </div>
+      <div class="row-side">
+        <button class="switch" id="swFull" data-unknown role="switch" aria-checked="mixed" aria-label="允许完整缓存"><span class="trk"></span><span class="dot"></span></button>
+      </div>
+    </div>
+
+    <!-- M-506：整块缓存收进一个可展开的收纳块。默认只占一行（标题＋已用多少＋箭头），点开才展开明细 -->
+    <div class="row stor-head" id="storHead">
+      <div class="row-main">
+        <div class="row-title">缓存与存储</div>
+        <div class="row-sub" id="storSum">正在算…</div>
+      </div>
+      <div class="row-side">
+        <button class="btn btn-secondary is-sm" id="storRf">刷新</button>
+        <button class="icon-btn stor-tog" id="storTog" type="button" title="展开" aria-expanded="false" aria-controls="storBody">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="stor-body" id="storBody" aria-hidden="true">
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">已用缓存</div>
+          <div class="row-sub" id="use">读取中…</div>
+        </div>
+        <div class="row-side">
+          <button class="btn btn-secondary is-sm" id="clr">清理缓存</button>
+        </div>
+      </div>
+
+      <div id="storList"></div>
+
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">缓存上限</div>
+          <div class="row-sub">超过就从最久没听过的开始删。16 到 100000 MB。</div>
+        </div>
+        <div class="row-side">
+          <!-- M-559：真值（music_prefs_get）回来之前不画，is-pending 占位 -->
+          <input class="input inp is-pending" id="max" type="number" min="16" max="100000" step="100">
+          <span class="row-meta">MB</span>
+          <button class="btn btn-secondary is-sm is-pending" id="saveMax">保存</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-main">
+          <div class="row-title">缓存文件夹</div>
+          <div class="row-sub" id="dir">读取中…</div>
+        </div>
+        <div class="row-side">
+          <button class="btn btn-secondary is-sm" id="pick">更改</button>
+          <button class="btn btn-secondary is-sm" id="reset">默认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" id="say"></div>
+
+<script>
+(function () {
+  var prefs = { cacheDirCustom: '', cacheMaxMB: 800, cacheFull: false };
+  var LS_FULL = 'dali:music-cache-full';
+
+  // 和模块页面一样：按地址 /modules/<id>/ 认出自己是谁
+  var m = location.pathname.match(/\/modules\/([^\/]+)\//);
+  var MID = m ? decodeURIComponent(m[1]) : '';
+
+  function api(cmd, args) {
+    return fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: cmd, args: args || {} })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || d.ok !== true) throw new Error((d && d.error) || '调用失败');
+      return d.data;
+    });
+  }
+
+  function fmtMB(n) {
+    var b = Number(n) || 0;
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(0) + ' KB';
+    if (b < 1024 * 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + ' MB';
+    return (b / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+
+  function say(msg, bad) {
+    var s = document.getElementById('say');
+    s.textContent = msg || '';
+    s.className = bad ? 'warn' : 'note';
+  }
+
+  function paint() {
+    clearTimeout(maxTimer);
+    DaliSwitch.set(document.getElementById('swFull'), !!prefs.cacheFull);
+    var max = document.getElementById('max');
+    if (max) {
+      if (document.activeElement !== max) max.value = String(prefs.cacheMaxMB || 800);
+      max.placeholder = '';
+      max.disabled = false;
+      max.classList.remove('is-pending');
+    }
+    var sv = document.getElementById('saveMax');
+    if (sv) { sv.disabled = false; sv.classList.remove('is-pending'); }
+  }
+
+  // M-559：缓存上限的真值要问后端，500ms 没回来才退回未知态（空框、禁用、占位一个破折号）
+  var maxTimer = setTimeout(function () {
+    var max = document.getElementById('max'), sv = document.getElementById('saveMax');
+    if (max) { max.value = ''; max.disabled = true; max.placeholder = '—'; max.classList.remove('is-pending'); }
+    if (sv) { sv.disabled = true; sv.classList.remove('is-pending'); }
+  }, 500);
+
+  function readUse() {
+    api('music_cache_info').then(function (c) {
+      document.getElementById('use').textContent = (c.files || 0) + ' 首 · ' + fmtMB(c.bytes);
+    }).catch(function () { document.getElementById('use').textContent = '读取失败'; });
+  }
+
+  function readPrefs() {
+    return api('music_prefs_get').then(function (p) {
+      prefs = p || prefs;
+      paintDir(p);
+      paint();
+      readUse();
+    }).catch(function () { document.getElementById('dir').textContent = '读取失败'; });
+  }
+
+  // 默认目录不把「（默认）」塞进路径里，免得折行后看着像路径的一部分
+  function paintDir(p) {
+    var box = document.getElementById('dir');
+    box.textContent = '';
+    var path = document.createElement('div');
+    path.className = 'path';
+    path.textContent = p.cacheDir || '';
+    if (p.cacheDirCustom) {
+      box.appendChild(path);
+    } else {
+      var tag = document.createElement('div');
+      tag.className = 'nowrap';
+      tag.textContent = '使用默认目录';
+      box.appendChild(tag);
+      box.appendChild(path);
+    }
+  }
+
+  // 只改缓存相关那几项：其余字段原样带回去，别把用户别的设置冲掉
+  function save(extra) {
+    var a = {
+      cacheDir: prefs.cacheDirCustom || '',
+      cacheMaxMB: prefs.cacheMaxMB || 800
+    };
+    if (typeof prefs.cacheFull === 'boolean') a.cacheFull = prefs.cacheFull;
+    if (extra) for (var k in extra) a[k] = extra[k];
+    return api('music_prefs_set', a).then(function (p) {
+      prefs = p || prefs;
+      paint();
+      readUse();
+      try { localStorage.setItem(LS_FULL, prefs.cacheFull ? '1' : '0'); } catch (e) {}
+      return p;
+    }).catch(function (e) { say(e.message || '保存失败', true); });
+  }
+
+  document.getElementById('swFull').addEventListener('click', function () {
+    prefs.cacheFull = !prefs.cacheFull;
+    paint();
+    save().then(function (p) {
+      if (p) say(prefs.cacheFull ? '已打开：听过的歌会留一份在本机（仅本地播放，不可导出）' : '已关闭：只边听边播，磁盘上不留整首');
+    });
+  });
+
+  var LS_LOUD = 'dali:music-loud';
+  var LS_PREFETCH = 'dali:music-prefetch';
+
+  function pick(key, def) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? def : v === '1';
+    } catch (e) { return def; }
+  }
+  function setPick(key, on) {
+    try { localStorage.setItem(key, on ? '1' : '0'); } catch (e) {}
+  }
+  function paintPlayback() {
+    var l = document.getElementById('swLoud');
+    var p = document.getElementById('swPre');
+    // M-560：出厂默认改了——响度归一化默认开、预取默认关，跟 player.js 走同一套
+    var onL = pick(LS_LOUD, true);
+    var onP = pick(LS_PREFETCH, false);
+    DaliSwitch.set(l, onL);
+    DaliSwitch.set(p, onP);
+  }
+  paintPlayback();
+  document.getElementById('swLoud').addEventListener('click', function () {
+    var on = !pick(LS_LOUD, true);
+    setPick(LS_LOUD, on);
+    paintPlayback();
+    say(on ? '响度归一化已打开' : '响度归一化已关闭');
+  });
+  document.getElementById('swPre').addEventListener('click', function () {
+    var on = !pick(LS_PREFETCH, false);
+    setPick(LS_PREFETCH, on);
+    // M-505：预取要落盘得先有「完整缓存」，否则开关开着也白开——打开预取时顺手把它打开并说清楚
+    if (on && !prefs.cacheFull) {
+      prefs.cacheFull = true;
+      paint();
+      save().then(function () {
+        say('预取已打开；顺带打开了「允许完整缓存」，不然预下来的内容没地方存');
+      });
+      paintPlayback();
+      return;
+    }
+    paintPlayback();
+    say(on ? '预取已打开' : '预取已关闭');
+  });
+
+  // M-266：播放页底色三档（auto 跟随系统 / dark 黑底 / light 白底），模块页读同一个键当场换色
+  var LS_PLAYBg = 'dali:music-play-bg';
+  function playBgVal() {
+    var v = 'auto';
+    try { v = localStorage.getItem(LS_PLAYBg) || 'auto'; } catch (e) {}
+    return (v === 'dark' || v === 'light') ? v : 'auto';
+  }
+  function paintPlayBg() {
+    var cur = playBgVal();
+    var btns = document.querySelectorAll('#segPlayBg button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-bg') === cur;
+      btns[i].setAttribute('data-on', on ? 'true' : 'false');
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  paintPlayBg();
+  (function () {
+    var btns = document.querySelectorAll('#segPlayBg button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var v = this.getAttribute('data-bg') || 'auto';
+        try { localStorage.setItem(LS_PLAYBg, v); } catch (e) {}
+        paintPlayBg();
+        say(v === 'dark' ? '播放页固定黑底' : v === 'light' ? '播放页固定白底' : '播放页底色跟随系统深浅色');
+      });
+    }
+  })();
+
+  document.getElementById('clr').addEventListener('click', function () {
+    DSHDialog.show({
+      title: '清掉缓存的音频',
+      text: '下次听这些歌会重新取流。歌单和登录不受影响。',
+      ok: '清掉',
+      danger: true
+    }).then(function (yes) {
+      if (!yes) return;
+      api('music_cache_clear').then(function (r) {
+        say('清掉了 ' + (r.removed || 0) + ' 个文件');
+        readUse();
+      }).catch(function (e) { say(e.message || '清理失败', true); });
+    });
+  });
+
+  document.getElementById('saveMax').addEventListener('click', function () {
+    var v = Number(document.getElementById('max').value);
+    if (!isFinite(v) || v < 16 || v > 100000) { say('上限请填 16 到 100000 之间的数', true); return; }
+    prefs.cacheMaxMB = Math.round(v);
+    save().then(function (p) { if (p) say('上限已改成 ' + prefs.cacheMaxMB + ' MB'); });
+  });
+
+  document.getElementById('pick').addEventListener('click', function () {
+    api('music_cache_pick_dir').then(function (r) {
+      if (r && r.path) return save({ cacheDir: r.path }).then(function (p) { if (p) readPrefs(); });
+    }).catch(function (e) { say(e.message || '打不开选文件夹窗口', true); });
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    save({ cacheDir: '' }).then(function (p) { if (p) { prefs.cacheDirCustom = ''; readPrefs(); say('已回到默认缓存文件夹'); } });
+  });
+
+  // 外壳会把当前深浅色发过来
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'dali:theme') applyTheme(d.theme);
+  });
+
+  // 外壳发主题只在打开这一页时发一次；系统深浅色变了要跟着变，
+  // 所以直接盯着外壳根节点的 data-theme（同源，能读）
+  function followShellTheme() {
+    try {
+      var p = window.parent;
+      if (!p || p === window) return false;
+      var root = p.document.documentElement;
+      if (!root) return false;
+      applyTheme(root.dataset.theme);
+      new MutationObserver(function () { applyTheme(root.dataset.theme); })
+        .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  followShellTheme();
+
+  readPrefs();
+})();
+  // M-426：音质优先（外挂音轨）那个开关连同取流播放一起删了——
+  // 声音只由画面里的 B 站播放器出，音质在画面里自己选。
+  // M-486：画面播放开关（默认关＝只取音频流，不挂 B 站页面）。键名与 player.js 的 LS_VIDEO 一致。
+  var LS_VIDEO = 'dali:music-video';
+  function videoVal() {
+    try { return localStorage.getItem(LS_VIDEO) === '1'; } catch (e) { return false; }
+  }
+  function paintVideo() {
+    var b = document.getElementById('swVideo');
+    if (!b) return;
+    var on = videoVal();
+    DaliSwitch.set(b, on);
+  }
+  if (document.getElementById('swVideo')) {
+    document.getElementById('swVideo').addEventListener('click', function () {
+      var on = videoVal();
+      try { localStorage.setItem(LS_VIDEO, on ? '0' : '1'); } catch (e) {}
+      paintVideo();
+      say(on ? '画面播放已关：只听声音，切歌更快' : '画面播放已开：一直挂着 B 站页面');
+    });
+    paintVideo();
+  }
+  // M-268：画面屏蔽层开关（M-517 起默认开）。键名与 player.js 的 LS_SHIELD 一致，模块页听 storage 跟着变。
+  var LS_SHIELD = 'dali:music-shield';
+  function shieldVal() {
+    try {
+      var v = localStorage.getItem(LS_SHIELD);
+      if (v === '0') return false;
+      if (v === '1') return true;
+    } catch (e) {}
+    return true;   // 没存过值 → 默认开（存过就按存值，老用户选择不被覆盖）
+  }
+  function paintShield() {
+    var b = document.getElementById('swShield');
+    if (!b) return;
+    var on = shieldVal();
+    DaliSwitch.set(b, on);
+  }
+  if (document.getElementById('swShield')) {
+    document.getElementById('swShield').addEventListener('click', function () {
+      var on = shieldVal();
+      try { localStorage.setItem(LS_SHIELD, on ? '0' : '1'); } catch (e) {}
+      paintShield();
+      say(on ? '屏蔽层已关：可以直接点画面' : '屏蔽层已开：画面不接收鼠标操作');
+    });
+    paintShield();
+  }
+  // M-277：播放条频谱开关（默认开）。键名与 player.js 的 LS_SPEC 一致，模块页听 storage 跟着变。
+  var LS_SPEC = 'dali:music-spectrum';
+  function specVal() {
+    try { return localStorage.getItem(LS_SPEC) !== '0'; } catch (e) { return true; }
+  }
+  function paintSpec() {
+    var b = document.getElementById('swSpec');
+    if (!b) return;
+    var on = specVal();
+    DaliSwitch.set(b, on);
+  }
+  if (document.getElementById('swSpec')) {
+    document.getElementById('swSpec').addEventListener('click', function () {
+      var on = specVal();
+      try { localStorage.setItem(LS_SPEC, on ? '0' : '1'); } catch (e) {}
+      paintSpec();
+      say(on ? '播放条频谱已关：不再采集声音' : '播放条频谱已开');
+    });
+    paintSpec();
+  }
+
+  // M-504：缓存与存储——原侧栏那条「缓存」点开的弹层搬到这里。
+  // 内核 music_storage_info 给出按组占用（换盘临时区/正式缓存/听书音频/字幕…），
+  // 网页这边的字幕副本（localStorage）内核扫不到，前端自己数一份，合起来算总占用。
+  (function () {
+    var box = document.getElementById('storList');
+    var sum = document.getElementById('storSum');
+    var rf = document.getElementById('storRf');
+    if (!box || !sum) return;
+    var LS_SUB = 'dali.music.sub.';
+    var last = null;
+    var sig = '';
+
+    function call(cmd, args) {
+      return fetch('/__dali/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cmd: cmd, args: args || {} })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || d.ok !== true) throw new Error((d && d.error) || '调用失败');
+        return d.data;
+      });
+    }
+    function fmt(n) {
+      n = Number(n) || 0;
+      if (n >= 1024 * 1024 * 1024) return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+      if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+      if (n >= 1024) return Math.round(n / 1024) + ' KB';
+      return n + ' B';
+    }
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    // 这个块在页面 IIFE 外面，说一句话得自己写（同一个 #say 元素）
+    function note(msg, bad) {
+      var s = document.getElementById('say');
+      if (!s) return;
+      s.textContent = msg || '';
+      s.className = bad ? 'warn' : 'note';
+    }
+    function subUsage() {
+      var files = 0, bytes = 0;
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!k || k.indexOf(LS_SUB) !== 0) continue;
+          files++;
+          bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+      } catch (e) { /* 读不了就当没有 */ }
+      return { files: files, bytes: bytes, key: 'web' };
+    }
+    function groups() {
+      var d = last || {};
+      var gs = (d.groups || []).slice();
+      var web = subUsage();
+      gs.push({
+        key: 'web', label: '字幕缓存（网页）',
+        note: '听书字幕在页面里留的副本；清掉后重新读那一集还能回来',
+        files: web.files, bytes: web.bytes, clearable: true, reason: ''
+      });
+      return gs;
+    }
+    function paint() {
+      var gs = groups();
+      var bytes = 0, files = 0, html = '';
+      gs.forEach(function (g) {
+        bytes += g.bytes || 0; files += g.files || 0;
+        var empty = !(g.files);
+        var note = empty ? '现在没有东西' : (g.note || '');
+        if (!empty && !g.clearable && g.reason) note += '（' + g.reason + '）';
+        var btn = empty ? '<button class="btn btn-secondary is-sm" disabled>已清空</button>'
+          : (g.clearable
+            ? '<button class="btn btn-secondary is-sm" data-clr="' + esc(g.key) + '">清理</button>'
+            : '<button class="btn btn-secondary is-sm" disabled>不能清</button>');
+        html += '<div class="row">' +
+          '<div class="row-main"><div class="row-title">' + esc(g.label) + '</div>' +
+          '<div class="row-sub">' + esc(note) + '</div></div>' +
+          '<div class="row-side"><span class="stor-size">' + fmt(g.bytes || 0) +
+          '<span class="stor-files">' + (g.files ? (g.files + ' 个文件') : '空') + '</span></span>' + btn + '</div>' +
+          '</div>';
+      });
+      box.innerHTML = html;
+      // M-506：收起时这一行就是摘要，别把整条路径塞进来（路径放 title）
+      sum.textContent = '已用 ' + fmt(bytes) + ' · ' + files + ' 个文件';
+      sum.title = (last && last.root) || '';
+      [].forEach.call(box.querySelectorAll('[data-clr]'), function (b) {
+        b.onclick = function () { clear(b.getAttribute('data-clr')); };
+      });
+    }
+    function load(force) {
+      return call('music_storage_info').then(function (d) {
+        last = d;
+        var s = (d.files || 0) + '|' + (d.bytes || 0) + '|' + subUsage().files;
+        if (s === sig && !force) return;
+        sig = s;
+        paint();
+      }).catch(function () {
+        sum.textContent = '暂时读不到占用，点「刷新」再试一次';
+      });
+    }
+    function clear(key) {
+      var label = key, note = '';
+      groups().forEach(function (g) {
+        if (g.key === key) { label = g.label; note = g.note || ''; }
+      });
+      DSHDialog.show({
+        title: '清理' + label,
+        text: (note ? note + '\n' : '') + '清掉之后要用会重新生成，歌单、听书记录和登录都不受影响。',
+        ok: '清理'
+      }).then(function (ok) {
+        if (!ok) return;
+        if (key === 'web') {
+          var n = 0;
+          try {
+            var ks = [];
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf(LS_SUB) === 0) ks.push(k);
+            }
+            ks.forEach(function (k) { localStorage.removeItem(k); n++; });
+          } catch (e) { /* 读不了就算了 */ }
+          note('清掉了 ' + n + ' 份字幕缓存');
+          load(true);
+          return;
+        }
+        call('music_storage_clear', { key: key }).then(function (r) {
+          note('清掉了 ' + ((r && r.removed) || 0) + ' 个文件');
+          load(true);
+        }).catch(function (e) {
+          note('清不掉：' + ((e && e.message) || e), true);
+        });
+      });
+    }
+    // M-506：收纳块展开/收起。默认收起，第一次展开时才真算一次
+    var head = document.getElementById('storHead');
+    var tog = document.getElementById('storTog');
+    var body = document.getElementById('storBody');
+    function storOpen(open) {
+      if (!body || !tog) return;
+      body.classList.toggle('is-open', !!open);
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tog.title = open ? '收起' : '展开';
+      body.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) load(true);
+    }
+    if (tog) tog.addEventListener('click', function (e) {
+      e.stopPropagation();
+      storOpen(!body.classList.contains('is-open'));
+    });
+    if (head) head.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#storRf')) return;
+      storOpen(!body.classList.contains('is-open'));
+    });
+    if (rf) rf.addEventListener('click', function () { load(true); });
+    load(true);
+  })();
+</script>
+</body>
+</html>

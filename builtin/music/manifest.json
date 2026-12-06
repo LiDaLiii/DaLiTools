@@ -1,0 +1,18 @@
+{
+  "id": "music",
+  "uid": "dali.music",
+  "name": "音乐",
+  "desc": "登录自己的 B 站账号，搜歌直接听，界面是工具自己的播放器",
+  "icon": "音",
+  "version": "0.1.0",
+  "entry": "ui/index.html",
+  "settings": "ui/settings.html",
+  "window": {
+    "width": 620,
+    "height": 640,
+    "decorations": false,
+    "resizable": true,
+    "always_on_top": false
+  },
+  "permissions": ["net:http", "fs:user", "shell:open"]
+}

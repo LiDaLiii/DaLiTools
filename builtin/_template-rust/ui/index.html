@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<title>Rust 模块模板</title>
+<link rel="stylesheet" href="/design/tokens.css" />
+<script>
+  // 模块页跟着外壳/系统的主题走：外壳会发 dali:theme 消息；单独打开时读父窗口或系统。
+  (function () {
+    function apply(t) { document.documentElement.dataset.theme = (t === 'light' ? 'light' : 'dark'); }
+    function sysLight() {
+      try { return window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { return false; }
+    }
+    var parentTheme = null;
+    try {
+      var p = window.parent;
+      if (p && p !== window && p.document) parentTheme = p.document.documentElement.dataset.theme;
+    } catch (e) {}
+    if (parentTheme) apply(parentTheme);
+    else if (sysLight()) apply('light');
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'dali:theme') apply(e.data.theme);
+    });
+    try {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) {
+        apply(e.matches ? 'light' : 'dark');
+      });
+    } catch (e) {}
+  })();
+</script>
+<style>
+  /* 模块内只允许写布局，颜色/圆角/字号/时长一律用 design/tokens.css 的 var(--*) */
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font-ui);
+    font-size: var(--fs-13);
+    line-height: 1.45;
+    color: var(--fg-1);
+    /* M-226：模块正文自己铺 --bg-base，不要 body 全透（透了就露出外壳的 --bg-page） */
+    background: var(--bg-base);
+  }
+  .wrap { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); box-sizing: border-box; min-height: 100%; }
+  .row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .btn {
+    height: 28px;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-1);
+    background: var(--bg-input);
+    color: var(--fg-1);
+    font-family: inherit;
+    font-size: var(--fs-12);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .btn:hover { background: var(--bg-card-hover); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .btn.pri { background: var(--accent); border-color: transparent; color: var(--fg-invert); }
+  .btn.pri:hover { filter: brightness(1.08); }
+  .card {
+    padding: var(--sp-3);
+    background: var(--bg-card);
+    border: 1px solid var(--line-1);
+    border-radius: var(--r-2);
+    font-size: var(--fs-13);
+    line-height: 1.6;
+    color: var(--fg-1);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 72px;
+  }
+  .card.bad { border-color: var(--danger); color: var(--danger); }
+  .hint { color: var(--fg-3); font-size: var(--fs-11); }
+  #state { min-height: 1.4em; color: var(--fg-3); font-size: var(--fs-11); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <button class="btn pri" id="say">打个招呼</button>
+    <button class="btn" id="fail">故意出错</button>
+    <button class="btn" id="slow">慢命令（3 秒）</button>
+  </div>
+  <div class="hint">这个页面的按钮会转给这个模块自己的 Rust 后端（backend.exe），由主程序转发。</div>
+  <div id="out" class="card">还没点。</div>
+  <div id="state"></div>
+</div>
+<script>
+  // 模块页在自己的地址 /modules/<id>/ 下：直连内核 HTTP 接口，
+  // 内核按 Referer 认出是哪个模块（在卡片里当 iframe、或独立窗口都通用）。
+  const MID = (function () {
+    const m = location.pathname.match(/\/modules\/([^\/]+)\//);
+    if (m) return decodeURIComponent(m[1]);
+    return (window.__DALI__ && window.__DALI__.moduleId) || '_template-rust';
+  })();
+
+  function api(cmd, args) {
+    return fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: cmd, args: args || {} }),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error || '调用内核接口失败');
+        return d.data;
+      });
+  }
+
+  function callBackend(cmd, args) {
+    return api('module_call', { module: MID, cmd: cmd, args: args || {} });
+  }
+
+  const out = document.getElementById('out');
+  const state = document.getElementById('state');
+
+  // 错误只显示人话：去掉内核加的「错误码: 」前缀
+  function human(e) {
+    const raw = (e && (e.message || e.error || String(e))) || '';
+    const m = raw.match(/^[A-Z][A-Z0-9_]+:\s*([\s\S]+)$/);
+    return (m ? m[1] : raw) || '后端没有回话';
+  }
+
+  function show(text, cls) {
+    out.className = 'card' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+
+  function busy(on, tip) {
+    document.querySelectorAll('.btn').forEach(function (b) { b.disabled = on; });
+    state.textContent = on ? (tip || '等一下…') : '';
+  }
+
+  function run(btn, cmd, args, okText) {
+    btn.addEventListener('click', function () {
+      busy(true);
+      callBackend(cmd, args)
+        .then(function (d) { show(okText(d), ''); })
+        .catch(function (e) { show('后端报错了：' + human(e), 'bad'); })
+        .then(function () { busy(false); });
+    });
+  }
+
+  run(document.getElementById('say'), 'hello', { word: '点我' }, function (d) {
+    return (d && d.text ? d.text : '后端回来了，但没带 text') + (d && d.youSaid ? '\n你传的是：' + d.youSaid : '');
+  });
+  run(document.getElementById('fail'), 'fail', {}, function (d) { return '居然没报错：' + JSON.stringify(d); });
+  run(document.getElementById('slow'), 'slow', {}, function (d) { return '慢命令回来了：' + JSON.stringify(d); });
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "id": "toolbox",
+  "uid": "dali.toolbox",
+  "name": "工具箱",
+  "version": "0.2.0",
+  "icon": "工",
+  "desc": "格式转换、记事录与翻译",
+  "entry": "ui/index.html",
+  "window": {
+    "kind": "normal",
+    "width": 960,
+    "height": 640,
+    "transparent": false,
+    "alwaysOnTop": false,
+    "decorations": false,
+    "fullscreen": false
+  },
+  "backend": { "type": "none" },
+  "autostart": false,
+  "permissions": ["clipboard", "net:http"],
+  "windows": [
+    {
+      "id": "ov",
+      "name": "取词浮层",
+      "entry": "ui/overlay.html",
+      "window": {
+        "width": 480,
+        "height": 320,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "clickThrough": true
+      }
+    },
+    {
+      "id": "pick",
+      "name": "框选取词区域",
+      "entry": "ui/picker.html",
+      "window": {
+        "width": 800,
+        "height": 600,
+        "decorations": false,
+        "transparent": true,
+        "fullscreen": true,
+        "alwaysOnTop": true
+      }
+    }
+  ]
+}

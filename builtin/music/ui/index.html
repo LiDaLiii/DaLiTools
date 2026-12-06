@@ -1,0 +1,2230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<script src="/design/theme.js"></script>
+<script src="/design/uiscale.js"></script>
+<script src="/design/shellnav.js"></script>
+<script src="/design/dialog.js"></script>
+<style>
+  /* M-182：外观全交给 design/components.css + tokens.css。
+     这里只留三样：①整页骨架（app/main/side/pane 怎么摆）②组件层没有的模块自有内容
+     （歌单页头、导入/查失效/连续加歌面板、播放出错条、账号弹层、任务进度条）
+     ③两个窄宽度下的收法。颜色、字号、圆角、间距一律用 tokens，不写死。 */
+
+  html, body { height: 100%; }
+  /* tokens.css 给 html、body 都铺了 --bg-base；嵌进外壳卡片时那层会再压一块「内卡」底色，
+     这里把 html 那层让掉（单独开窗时 body 铺满，看不出差别） */
+  html { background: transparent; }
+  body { background: var(--bg-base); color: var(--text); overflow: hidden; }
+  /* M-226：模块正文必须自带 --bg-base（四层底色的「内容区」那层）。这里原来有一条
+     body.embedded { background: transparent }，嵌进外壳时把底色让给外壳的 --bg-page，
+     于是音乐正文色跟多功能/翻译对不上——按新规范删掉，四层一律由 token 说了算。 */
+
+  /* 播放条要坐到模块最底（M-183）：原来这里按 M-25 留了 14px（嵌入式 6px）边距，
+     现在整条占满底部，这段 padding 去掉，条的下沿就是模块下沿 */
+  .app {
+    /* M-229：宽度上限统一由 design/tokens.css 的 --content-max 提供（全站一处），
+       本模块不再自己定一个数。顶栏那组「搜索 + 账号」、页标题、表头、
+       工具栏、进度条、歌行、搜索页与「全部」列表都引用它，左右内壁对齐；
+       要更宽或铺满只改 tokens 那一个数。播放条是通宽的，不受它管。 */
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    background: transparent;
+    /* 顶栏窄宽度靠容器查询缩，窗口多宽它就跟多宽（M-184） */
+    container-type: inline-size;
+  }
+  .main { flex: 1 1 auto; display: flex; min-height: 0; }
+
+  /* 侧栏（M-228）：宽度、底色、贴边、滚动全走组件层 .mod-side 那一套，
+     这里只留音乐自己的东西（分组三角、新建歌单的 +） */
+  .nav-secrow { display: flex; align-items: center; margin-top: 8px; }
+  /* 分组标题自己带 8px 上边距（组件层 .mod-side .nav-sec），放进这一行会把标题压低 8px、
+     右边的 + 却垂直居中，看着就是 + 比「我的歌单」高半行；上边距挪到这一行身上，两者中心对齐 */
+  .nav-secrow .nav-sec { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+  .nav-add {
+    flex: 0 0 auto; width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale)); padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: var(--r-1); background: transparent;
+    color: var(--text-4); cursor: pointer;
+  }
+  .nav-add:hover { background: var(--bg-hover); color: var(--text-2); }
+  .nav-add:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+  .nav-add svg { width: calc(12px * var(--ui-scale)); height: calc(12px * var(--ui-scale)); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .nav-newrow { padding: 0 0 var(--sp-1); }
+  .nav-newrow .input { width: 100%; height: 30px; }
+
+  /* M-489：分组标题左边一枚「三横线 + 手柄」小图标（用户指名的那个），上下边距收小 */
+  .nav-secrow { margin-top: 0; }
+  .nav-sec > .nav-ico {
+    flex: 0 0 auto; width: calc(14px * var(--ui-scale)); height: calc(14px * var(--ui-scale));
+    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+  }
+  .nav-sec > span { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #secCat { margin-top: 0; }
+  /* M-539：用户要「我的歌单 / 特殊歌单」跟下面「我喜欢的音乐」「听书」那几条对齐——
+     那几条是 .nav-item（左内壁 --sp-1 × 3、图标 16px × scale、名字离图标 17.28），
+     分组标题原来只有 --sp-2 内壁 + 14px 图标 + 名字离图标 8.64。这里三样一次对齐，
+     量出来两边图标左缘 21.58、名字左缘 56.13 才算数。 */
+  .mod-side .nav-sec { padding-left: calc(var(--sp-1) * 3); column-gap: calc(var(--sp-2) * 2); }
+  .mod-side .nav-sec > .nav-ico { width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); }
+
+  /* M-499：六点柄直接盖在歌单封面上——hover 时封面变半透明底色、中间六个点，
+     整块就是「按住这里可以拖」。不参与排版，行高、封面位置、歌名都不动 */
+  .nav-item[data-pl] { position: relative; }
+  .nav-item .pl-grip {
+    position: absolute; left: var(--sp-2); top: 50%; transform: translateY(-50%);
+    /* 命中区仍是整张封面（好按），视觉只占中间六成，四周留出封面本身 */
+    width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale));
+    z-index: 2;
+    display: none; grid-template-columns: repeat(2, 2px); grid-auto-rows: 2px; gap: 2px; /* ui-lint-ignore 六点拖动柄点距 2px 才像「拖动柄」而不是一条线 */
+    align-content: center; justify-content: center;
+    cursor: grab;
+  }
+  /* 底色只铺中间一块：收起成 48px 图标列、封面只有 28px 时，也不能把封面盖满 */
+  .nav-item .pl-grip::before {
+    content: ""; position: absolute; inset: 20%;
+    border-radius: var(--r-1); background: var(--bg-scrim);
+  }
+  .nav-item .pl-grip:active { cursor: grabbing; }
+  .nav-item .pl-grip i { position: relative; z-index: 1; display: block; width: 2px; height: 2px; border-radius: 50%; background: var(--text-on-scrim); }
+  .nav-item[data-pl]:hover .pl-grip,
+  .nav-item[data-pl]:focus-visible .pl-grip { display: grid; }
+  .mod-side.is-rail .pl-grip { display: none; }
+  .nav-item.is-dragging { opacity: .4; }
+  /* M-490：拖动歌单时的落位占位——先让出一行的高度，松手才真正落进去 */
+  .pl-drop {
+    height: var(--row-h-nav);
+    margin-top: var(--nav-gap);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-1);
+    background: var(--bg-hover);
+  }
+
+  /* 收起成图标列时，歌单封面就是那一列里的图标 */
+  .mod-side.is-rail .nav-item-cover { display: inline-flex; }
+
+  /* M-168：B 站账号整套从外壳搬进来，这里是唯一入口（头像 + 昵称 + 模块内弹层） */
+  .sideAcct { position: relative; display: flex; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-2); }
+  .sideAcct .acct {
+    width: 28px; height: 28px; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--r-full);
+    background: var(--bg-active); color: var(--text-3);
+  }
+  .sideAcct .acct:hover { border-color: var(--line-strong); color: var(--text-2); }
+  .sideAcct .acct:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+  .sideAcct .acct img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sideAcct .acct .glyph { font-size: var(--fs-13); font-weight: 600; line-height: 1; }
+  /* M-559：登录态还没问回来时的未知态（压暗、点不动），规矩同 .switch[data-unknown] */
+  .sideAcct .acct[data-unknown] { opacity: .45; cursor: default; pointer-events: none; }
+  .acct-nm {
+    flex: 1 1 auto; min-width: 0; text-align: left;
+    padding: 0; border: 0; background: transparent; font: inherit;
+    font-size: var(--fs-12); color: var(--text-2); cursor: pointer;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .acct-nm:hover { color: var(--text); }
+  .acct-nm:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; }
+  .acctPop {
+    position: absolute; left: 0; bottom: calc(100% + 6px); z-index: var(--z-overlay);
+    width: calc(100% - var(--sp-2));
+    padding: var(--sp-1);
+    background: var(--bg-layer); border: 1px solid var(--line);
+    border-radius: var(--r-1); box-shadow: var(--shadow-pop);
+  }
+  .acctPop[hidden] { display: none; }
+  .acctPop .ap-hd {
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    border-bottom: 1px solid var(--line); margin-bottom: var(--sp-1);
+  }
+  .acctPop .ap-hd img {
+    width: 26px; height: 26px; border-radius: var(--r-full);
+    object-fit: cover; background: var(--bg-raised);
+  }
+  .acctPop .ap-nm {
+    flex: 1 1 auto; min-width: 0;
+    font-size: var(--fs-12); color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .acctPop .ap-row {
+    display: block; width: 100%; text-align: left;
+    border: 0; background: transparent; color: var(--text-2);
+    font: inherit; font-size: var(--fs-13); padding: var(--sp-2);
+    border-radius: var(--r-1); cursor: pointer;
+  }
+  .acctPop .ap-row:hover { background: var(--bg-hover); color: var(--text); }
+  .acctPop .ap-row.danger:hover { background: var(--danger); color: var(--text-invert); }
+  .acctPop .ap-row[disabled] { opacity: .5; cursor: default; }
+  .acctPop img[hidden], .acctPop .ap-row[hidden] { display: none; }
+
+  /* ── 右侧 ── */
+  /* 顶栏（M-184）：侧栏右缘到模块最右的一条，左搜索右账号；M-186 起底边不再画线，靠留白分开 */
+  .rightcol { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .topbar {
+    flex: 0 0 auto; display: flex; align-items: center; gap: var(--sp-3);
+    /* M-293：不再写死 46 高——上下各留一档 --sp-3，搜索框与账号不再贴模块顶；
+       高度由内容（搜索框 30）撑，实测 12 + 30 + 12 = 54，账号上沿距模块顶 13px */
+    padding: var(--sp-3) var(--sp-4);
+    /* M-225：跟内容区共用同一个宽度上限，搜索框左缘与歌名同一竖线、账号右缘与行尾同一竖线 */
+    width: 100%; max-width: var(--content-max); margin-inline: auto;
+  }
+  .topSearch { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; max-width: 420px; }
+  .topSearch #topQ { flex: 1 1 auto; min-width: 0; padding-left: calc(var(--sp-3) + 16px + var(--sp-1)); }
+  /* 放大镜在框里左侧：不吃点击（点图标位置聚焦的仍是输入框），颜色跟着框的聚焦态提一档 */
+  .topSearch .q-ico {
+    position: absolute; left: var(--sp-3); top: 50%;
+    width: 16px; height: 16px; margin-top: -8px;
+    fill: none; stroke: var(--text-3); stroke-width: 1.4;
+    stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .topSearch:focus-within .q-ico { stroke: var(--text-2); }
+  /* 顶栏里的账号：头像 + 昵称，弹层从下面往右展开 */
+  .topAcct { flex: 0 0 auto; margin-left: auto; padding-bottom: 0; }
+  .topAcct .acctPop {
+    left: auto; right: 0; bottom: auto; top: calc(100% + 6px);
+    width: 190px;
+  }
+
+  /* M-352：position:relative 给有声书歌单里的「第几 P」悬浮条做定位上下文 */
+  /* M-456：整页一起滚——页头（封面/标题/首数/按钮/说明行）、表头、歌行装在同一个滚动容器里，
+     滚的就是这一层；上面那条「搜索 + 账号」的顶栏在它外面，完全不跟滚。
+     滚动条槽沿用 M-240 的 stable（有没有滚动条宽度都一样，行宽不跳），
+     宽度仍守住 --content-max，所以滚动条还是贴在内容块右缘，不会跑到模块最右边。 */
+  .page {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column;
+    width: 100%; max-width: var(--content-max); margin-inline: auto;
+    overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable;
+  }
+  .pane { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+  /* M-266 / M-268：播放页整层。两个元素分工——
+     .play-clip 只负责「裁」：固定在内容区（上到模块顶、下到播放条上沿）并 overflow:hidden，
+     所以层起来时是从播放条上沿被「抽」出来的，不会先在播放条底下露一截；
+     .play-layer 只负责「滑」：translateY 100% → 0，240ms。
+    /* M-455：时长与曲线照网易云黑胶页那套（400ms、cubic-bezier(0.83, 0, 0.17, 1)，开合同一条）；
+       M-489：用户说落地还是慢、要更快——滑动收到 240ms，曲线换起步更快这条。
+       M-503 曾把展开/收起拆成 560ms / 380ms；M-507 用户说「变慢了，弄回之前那版速度」，
+       按 git（a140e23^）恢复成 240ms 一条曲线、开合同速。
+       M-287 的收口与 contain:paint 不动。 */
+  .play-clip {
+    position: fixed; left: 0; right: 0; top: 0;
+    bottom: calc(68px * var(--ui-scale));   /* M-498 = .player-bar 高（跟着缩放走），JS 起来后按实测校正 */
+    z-index: 40;                      /* 盖住模块侧栏与列表 */
+    overflow: hidden;
+    /* M-287：把「播放层让出来的那条带」划进这个裁切容器的重绘范围。
+       层带 will-change 时动画跑在合成器上，Chromium 只搬层、不重绘它盖过又让开的地方，
+       于是每帧的层边缘会留一行残影（120Hz 上间距约 27px，正好 962px/300ms/每帧）。
+       配合 player.js 的 playLayerSettle()（落地那一帧让容器重新合成一次）一起收口。 */
+    contain: paint;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 240ms;   /* M-507：跟 240ms 的滑动对齐 */
+  }
+  .play-clip.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s;
+  }
+  .play-layer {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    /* M-276：收口色跟播放条 .player-bar 同源（--play-foot 在 auto 档就是 --bg-layer），
+       渐层最下段与条子接缝处不留色差；强制底色档见 tokens.css 的说明 */
+    background-color: var(--play-foot);
+    background-image: linear-gradient(180deg,
+      color-mix(in oklab, var(--accent-player) 62%, var(--play-bg)) 0%,
+      color-mix(in oklab, var(--accent-player) 26%, var(--play-bg)) 40%,
+      var(--play-foot) 82%,
+      var(--play-foot) 100%);
+    color: var(--play-ink);
+    transform: translateY(100%);
+    transition: transform 240ms cubic-bezier(0.22, 0.72, 0.24, 1);   /* M-555：曲线回到用户认的那条。
+      用户 2026-12-05 看过 M-554 那条「两头都收」（0.33, 0, 0.67, 1）后说「不像我要的网易云
+      加速版」——他要的是「一推就走、快到位时轻轻收」，就是原来这条 0.22, 0.72, 0.24, 1。
+      代价：240ms 走满一屏，最陡一帧约 147px，看着是「推」不是「滑」，用户接受。
+      时长 240ms 是用户自己定的数，不许改；曲线的取舍见 docs/DESIGN.md 的 M-555 一条。 */
+    /* M-287：will-change 不再常驻，改由 JS 在展开/收起时切换（player.js 的 embedOpen / playLayerSettle）。
+       常驻会把整个播放层提成合成层赖着不走，收起后既占显存，也让底下的页面不重绘。 */
+  }
+  .play-clip.is-open .play-layer { transform: translateY(0); }
+  /* M-554：以前进整窗时播放层要从卡片矩形横向撑到整窗（.fw-card / .fw-ani + --fw-l/--fw-r），
+     现在播放层只在模块区里从下往上滑、不越界，这条撑开规则连同全窗层一起撤掉了。 */
+  /* M-540：强调色档的渐变要在深底上重算——原来 62% / 26% 是往白底上混，
+     落到 #1c1c1c 上会亮成一片、白字压不住；收到 34% / 15%，顶端仍是「一片歌的颜色」。
+     封面模糊档不画这条渐变（.is-coverbg），不受影响。 */
+  body[data-play-open="1"] .play-layer:not(.is-coverbg) {
+    background-image: linear-gradient(180deg,
+      color-mix(in oklab, var(--accent-player) 34%, var(--play-foot)) 0%,
+      color-mix(in oklab, var(--accent-player) 15%, var(--play-foot)) 40%,
+      var(--play-foot) 82%,
+      var(--play-foot) 100%);
+  }
+  /* M-540 返修：形态 A 播放层**铺满卡片**——试过「四周留一圈 + 四角圆角」那版，
+     用户一眼当成 bug（「播放层没铺满模块内容，出现边距了」），撤掉，恢复贴边。
+     下沿那格仍由 player.js 的 playLayerFit 实测补上（现在 top 是 0，算出来就是条高）。 */
+  /* M-491：播放层背景可在「强调色渐变」和「封面模糊」之间切。
+     模糊值只由 player.js 的 PLAY_BG_BLUR 一处写进 --play-bg-blur，CSS 不写死 18px；
+     模糊图铺在比层大一圈的容器里（inset:-32px），避免边缘透出底色；上面再压一层
+     从 --play-foot 调出来的暗色渐层，暗色下不会糊成一团黑、亮色下字也压得住。 */
+  .play-layer { --play-bg-blur: 18px; }
+  .play-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .play-bg::before {
+    content: ""; position: absolute; inset: -32px;
+    background-image: var(--play-bg-img, none);
+    background-size: cover; background-position: center;
+    filter: blur(var(--play-bg-blur, 18px));
+    transform: scale(1.03);
+    opacity: 0; transition: opacity 280ms var(--ease);
+  }
+  /* M-494：模糊到 150px 后整层接近一块平均色，暗色渐层上沿加重一点，标题/按钮压得住 */
+  .play-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(180deg,
+      color-mix(in oklab, var(--play-foot) 34%, transparent) 0%,
+      color-mix(in oklab, var(--play-foot) 76%, transparent) 100%);
+    opacity: 0; transition: opacity 280ms var(--ease);
+  }
+  .play-layer.is-coverbg .play-bg::before,
+  .play-layer.is-coverbg .play-bg::after { opacity: 1; }
+  .play-layer.is-coverbg { background-image: none; }
+  /* M-540：形态 A 的「封面模糊」档，顶上那层压暗要更重——模糊图取的是封面亮色时，
+     右上三点实测只有 4.0:1；压到 62% / 84% 之后回到 5 以上。沉浸态（M-494 口径）不动。 */
+  body[data-play-open="1"] .play-layer.is-coverbg .play-bg::after {
+    background-image: linear-gradient(180deg,
+      color-mix(in oklab, var(--play-foot) 62%, transparent) 0%,
+      color-mix(in oklab, var(--play-foot) 84%, transparent) 100%);
+  }
+  .play-stage { position: relative; z-index: 1; }
+  /* 层内两枚角标：左上「下潜」、右上「三点设置」。皮走 --bg-layer 实底
+     （背后是画面/模糊图，不能用叠色） */
+  /* M-524：不再给按钮外壳——层上只要图标本身。底色/描边/阴影全去掉，
+     颜色跟着当前主题的前景色走（浅色层上用深图标，深色层上用浅图标）。 */
+  .play-bgbtn, .play-dive {
+    position: absolute; top: calc(var(--sp-3) + var(--shell-top, 0px)); z-index: 3;   /* M-555：顶栏模式下往下让开顶栏，两枚按钮与顶栏矩形不相交；侧栏模式 --shell-top 是 0，位置不变 */
+    width: calc(32px * var(--ui-scale)); height: calc(32px * var(--ui-scale)); padding: 0; display: grid; place-items: center;
+    color: var(--scrim-ink); background: none;
+    filter: drop-shadow(0 1px 2px var(--scrim-shade));
+    border: 0; border-radius: 50%;
+    cursor: pointer;
+    transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .play-dive { left: var(--sp-3); }
+  .play-bgbtn { right: var(--sp-3); }
+  /* hover 只给一层淡淡的反相底当反馈，静止状态必须是纯图标 */
+  .play-bgbtn:hover, .play-dive:hover {
+    color: var(--scrim-ink);
+    background-color: var(--scrim-edge);
+  }
+  .play-bgbtn:focus-visible, .play-dive:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .play-bgbtn svg, .play-dive svg { width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  /* 三点的点是实心圆，不走上面那条「描边」的口径 */
+  .play-bgbtn .pb-dots circle { fill: currentColor; stroke: none; }
+  .play-bgbtn[aria-expanded="true"] { color: var(--scrim-ink); background-color: var(--scrim-edge); }
+  /* M-540（用户拍板「办法一」）：播放层一展开就一律暗底浅字——不管外壳浅色还是深色，
+     也不管形态 A 还是 B。这套皮原来只挂在外壳沉浸态上（M-524），开关现在挪到
+     body[data-play-open]，由 player.js 的 embedOpen / embedHide / embedMount 三处写。 */
+  body[data-play-open="1"] .play-layer,
+  body[data-play-open="1"] .player-bar {
+    color-scheme: dark;
+    --text: var(--scrim-ink);
+    --text-2: var(--scrim-ink-2);
+    --text-3: var(--scrim-ink-3);
+    --line: var(--scrim-line);
+    --bg-layer: var(--scrim-surface);
+    --bg-base: var(--scrim-base);
+    --bg-page: var(--scrim-page);
+    --bg-raised: var(--scrim-raised);
+    --play-foot: var(--scrim-base);   /* 必须不透明：带 alpha 会把下面模块自己那页透上来 */
+  }
+  /* M-540：形态 A（侧栏模式）里层自己的底与字也钉成深色——强制底色档（data-play-bg=light）
+     不再把它翻白。形态 B 沿用原来的 --play-bg（跟主题走），保证沉浸态一个像素不动。 */
+  body[data-play-open="1"] .play-layer {
+    --play-bg: var(--scrim-base);
+    --play-ink: var(--scrim-ink);
+  }
+  /* 播放条自带压暗底 + 上沿一条极淡分界，跟画面上沿分开 */
+  html body[data-play-open="1"] .player-bar {
+    position: relative; z-index: 2;
+    background: var(--play-foot);
+    /* 条上的默认字色也跟着这套走，否则从 .app 继承下来的是主题的深字 */
+    color: var(--text);
+    border-top: 1px solid var(--line);
+  }
+  /* 兜底：条子上沿往上 120px 从透明渐变到 60% 黑，白底视频/浅色封面也压得住字。只在沉浸态存在。 */
+  body[data-play-open="1"] .play-layer::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    height: calc(120px * var(--ui-scale));
+    background: linear-gradient(to top, var(--scrim-fade), transparent);
+    pointer-events: none;
+  }
+  /* M-497：三点键弹出的小面板——背景两档 + 画面播放开关，两个模式的区别与利弊写在下面 */
+  .play-menu {
+    position: absolute; z-index: 4;
+    /* M-498：跟着缩放走——上沿 = 内距 + 按钮高(32×系数) + 8 的内距，右边对齐再留一格内距 */
+    top: calc(var(--sp-3) + 32px * var(--ui-scale) + var(--sp-2));
+    right: var(--sp-3);
+    width: calc(264px * var(--ui-scale)); padding: var(--sp-3);
+    background-color: var(--bg-layer); color: var(--text);
+    border: 1px solid var(--line); border-radius: var(--r-2);
+    box-shadow: var(--shadow-pop);
+  }
+  .play-menu[hidden] { display: none; }
+  .play-menu-sec + .play-menu-sec { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+  .play-menu-lab { font-size: var(--fs-12); color: var(--text-2); }
+  .play-menu-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+  .play-menu-row .play-menu-lab { color: var(--text); }
+  .play-menu-seg { display: flex; gap: var(--sp-1); margin-top: var(--sp-2); }
+  .play-menu-opt {
+    flex: 1 1 0; min-width: 0; height: 28px; padding: 0 var(--sp-2);
+    border: 1px solid var(--line); border-radius: var(--r-1);
+    background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: var(--fs-12); cursor: pointer;
+  }
+  .play-menu-opt:hover { background: var(--bg-hover); color: var(--text); }
+  .play-menu-opt[data-on="true"] { background: var(--accent-soft); border-color: var(--accent-line); color: var(--text); font-weight: 600; }
+  .play-menu-note { margin: var(--sp-2) 0 0; font-size: var(--fs-11); line-height: 1.55; color: var(--text-2); }
+  .play-menu-note b { font-weight: 600; color: var(--text); }
+  /* M-539：用户要「画面播放」改成下拉框、两个模式、悬浮一句话说明；背景那块多一个模糊数值框 */
+  .play-menu-select {
+    flex: 0 0 auto; min-width: calc(108px * var(--ui-scale)); height: 28px;
+    padding: 0 var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-1);
+    background: var(--bg-field); color: var(--text); font-family: inherit;
+    font-size: var(--fs-12); cursor: pointer;
+  }
+  .play-menu-select:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+  .play-menu-num {
+    flex: 0 0 auto; width: calc(72px * var(--ui-scale)); height: 28px;
+    padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-1);
+    background: var(--bg-field); color: var(--text); font-family: inherit;
+    font-size: var(--fs-12); text-align: center;
+  }
+  .play-menu-unit { margin-left: var(--sp-1); font-size: var(--fs-11); color: var(--text-3); }
+  /* M-366 A：真页面模式下播放层底色回到「跟着封面取的第二强调色」那套渐变——M-364 返修里
+     把它收成纯黑是错的（用户口径：「背景的第二强调色你还原」）。画面帧本身由 M-367 的黑色
+     遮罩和页面侧的纯黑底负责，B 站页面里的元素照样藏着，还原这层底色不会又把它们露出来。 */
+
+  /* M-369：播放层不再有右上角那枚收起键（用户要「X 去掉」）——收起用 Esc、再点一次播放条封面，
+     壳层不吃鼠标的设置不变。原 .play-close 那套样式跟着删干净。 */
+  .play-stage {
+    flex: 1 1 auto; min-height: 0; display: flex;
+    align-items: center; justify-content: center;
+    padding: var(--sp-4);
+  }
+  /* 画面框：宽高由 JS 按「严格 16:9 + 内容区上限宽」算（M-268 起不再固定 84%）
+     M-497：阴影加深——两层语义阴影叠起来（浅色档 0 6 24 / 0 16 40，深色档更沉），
+     跟层里其它块拉开层次；不用硬边，颜色全由 tokens 的阴影档给 */
+  .play-box { position: relative; flex: 0 0 auto; box-shadow: var(--shadow-pop), var(--shadow-win); }
+  /* M-352：分P 选择已经搬进有声书歌单（.ab-pick），播放行里只剩画面一格，不再有左边的分P 栏，
+     position:relative 留给悬停按钮带（.play-hover）定位用。 */
+  .play-row { position: relative; display: flex; align-items: center; gap: var(--sp-4); max-width: 100%; }
+  /* M-357：有声书的「第几 P」条挪到正在放那一行的行尾、三枚按钮右边（M-352 摆在内容区中间偏右那版作废）。
+     它是行内的一格：跟三枚一起 hover / 聚焦才淡入，出现不推动文字；宽窗显示「第 3 P · 集名」，
+     窄窗收成「P3 ▾」短条（集名进弹层表头），歌名照旧省略、行里不出横向滚动。
+     弹层用 position:fixed + JS 算视口坐标（abPickPlace）：条子在 .list 的行里，absolute 会被 .list 的 overflow 裁掉。 */
+  .ab-pick {
+    position: relative; z-index: 5;
+    flex: 0 0 auto; margin-left: var(--sp-2);
+    display: flex; align-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity var(--t-fast) var(--ease);
+  }
+  .ab-pick[hidden] { display: none; }
+  .srow:hover .ab-pick,
+  .srow.is-hover .ab-pick,
+  .srow:focus-within .ab-pick,
+  .ab-pick:hover,
+  .ab-pick.is-open { opacity: 1; pointer-events: auto; }
+  .ab-pick-btn {
+    /* 没露出来的时候跟容器一起不吃鼠标：不然看不见的按钮会拦掉行尾那一下点击（本来该起播这一行） */
+    pointer-events: inherit; display: inline-flex; align-items: center; gap: var(--sp-2);
+    max-width: 220px; height: var(--row-h-nav); padding: 0 var(--sp-3);
+    border: 1px solid var(--line); border-radius: var(--r-2);
+    background: var(--bg-layer); box-shadow: var(--shadow-pop);
+    color: var(--text); font-size: var(--fs-13); cursor: pointer;
+  }
+  .ab-pick-btn:hover { background: var(--bg-hover); }
+  .ab-pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ab-pick-n { flex: 0 0 auto; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .ab-pick-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+  /* 窄窗短条：只剩「P3 ▾」，集名放弹层表头；按钮收窄一档，好让歌名还留得住 80px */
+  .ab-pick.is-short { margin-left: var(--sp-1); }
+  .ab-pick.is-short .ab-pick-t { display: none; }
+  .ab-pick.is-short .ab-pick-btn { gap: var(--sp-1); padding: 0 var(--sp-2); }
+  .ab-pick-x {
+    flex: 0 0 auto; width: 16px; height: 16px; color: var(--text-3);
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 160ms ease;
+  }
+  .ab-pick.is-open .ab-pick-x { transform: rotate(180deg); }
+  .ab-pick-pop {
+    pointer-events: auto; position: fixed; left: 0; top: 0; z-index: 40;
+    /* M-357：坐标全由 player.js 的 abPickPlace 按视口算，上下左右都夹在模块内容区里 */
+    width: calc(320px * var(--ui-scale)); max-width: min(calc(320px * var(--ui-scale)), calc(100vw - var(--sp-6)));
+    padding: var(--sp-2);
+    display: flex; flex-direction: column; gap: var(--sp-1);
+    background: var(--bg-layer); border: 1px solid var(--line);
+    border-radius: var(--r-2); box-shadow: var(--shadow-pop);
+  }
+  .ab-pick-pop[hidden] { display: none; }
+  .ab-pick-hd { padding: 0 var(--sp-2); font-size: var(--fs-12); color: var(--text-3); }
+  .ab-pick-list { max-height: 288px; min-height: 0; flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; }
+  .ab-pick-row {
+    display: flex; align-items: center; gap: var(--sp-2);
+    height: var(--row-h-lite); padding: 0 var(--sp-2);
+    border: 0; border-radius: var(--r-1); background: none;
+    color: var(--text); font-size: var(--fs-13); text-align: left; cursor: pointer;
+  }
+  .ab-pick-row:hover { background: var(--bg-hover); }
+  .ab-pick-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ab-pick-row.is-current { background: var(--accent-soft); }
+  .ab-pick-p { flex: 0 0 auto; width: 40px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .ab-pick-row.is-current .ab-pick-p { color: var(--accent); font-weight: 600; }
+  .ab-pick-c { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ab-pick-d { flex: 0 0 auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  /* M-371：AI 字幕入口。跟着「第 N P」条摆在同一格（行尾），但它**不吃 hover 那套淡入**：
+     不 hover 也要看得见这一集有字幕 / 没字幕 / 得先登录这档事。三态只换字和颜色，不加图标角标。
+     弹层还是 position:fixed + JS 算视口坐标（subPlace），原因同分P 弹层：.list 有 overflow。 */
+  .sub-pick {
+    position: relative; z-index: 6;
+    flex: 0 0 auto; margin-left: var(--sp-1);
+    display: flex; align-items: center;
+  }
+  .sub-pick[hidden] { display: none; }
+  /* M-391：导出进度小条挂在「全文」按钮右边同一行，一开导出就常驻，跑完显示「已导出 N 集」几秒再收 */
+  .tr-chip {
+    margin-left: var(--sp-2); max-width: 132px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--text-3); font-size: var(--fs-12);
+    font-variant-numeric: tabular-nums;
+  }
+  .tr-chip[hidden] { display: none; }
+  .sub-pick-btn {
+    display: inline-flex; align-items: center; gap: var(--sp-1);
+    height: var(--row-h-nav); padding: 0 var(--sp-2);
+    border: 1px solid var(--line); border-radius: var(--r-2);
+    background: var(--bg-layer); box-shadow: var(--shadow-pop);
+    color: var(--text-3); font-size: var(--fs-12); cursor: pointer;
+  }
+  .sub-pick-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .sub-pick-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sub-pick.is-on .sub-pick-btn { color: var(--accent); }
+  .sub-pick.is-on .sub-pick-btn:hover { background: var(--bg-hover); }
+  .sub-pick-i {
+    flex: 0 0 auto; width: 14px; height: 14px;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  }
+  .sub-pop {
+    pointer-events: auto; position: fixed; left: 0; top: 0; z-index: 42;
+    width: calc(420px * var(--ui-scale)); max-width: min(calc(420px * var(--ui-scale)), calc(100vw - var(--sp-6)));
+    padding: var(--sp-2);
+    display: flex; flex-direction: column; gap: var(--sp-1);
+    background: var(--bg-layer); border: 1px solid var(--line);
+    border-radius: var(--r-2); box-shadow: var(--shadow-pop);
+    overflow: hidden;
+  }
+  .sub-pop[hidden] { display: none; }
+  .sub-hd { padding: 0 var(--sp-2); font-size: var(--fs-12); color: var(--text-3); }
+  .sub-find { padding: 0 var(--sp-1); }
+  .sub-inp { width: 100%; height: var(--row-h-nav); }
+  .sub-list {
+    max-height: 320px; min-height: 90px; flex: 1 1 auto;
+    overflow-y: auto; display: flex; flex-direction: column;
+    overflow-anchor: none;   /* M-409：追加正文时不许浏览器自己挪滚动位置，位置一律不动 */
+  }
+  .tr-more { opacity: .65; }
+  .sub-row {
+    display: flex; align-items: flex-start; gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    border: 0; border-radius: var(--r-1); background: none;
+    color: var(--text); font-size: var(--fs-13); text-align: left; cursor: pointer;
+  }
+  .sub-row:hover { background: var(--bg-hover); }
+  .sub-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .sub-row.is-cur { background: var(--accent-soft); }
+  .sub-t {
+    flex: 0 0 auto; width: 52px; color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .sub-row.is-cur .sub-t { color: var(--accent); font-weight: 600; }
+  .sub-c { flex: 1 1 auto; min-width: 0; }
+  .sub-c mark { background: var(--accent-soft); color: var(--text); border-radius: var(--r-1); }
+  .sub-empty { padding: var(--sp-2); color: var(--text-3); font-size: var(--fs-13); }
+  .sub-foot { display: flex; justify-content: flex-end; padding: 0 var(--sp-1); }
+  .sub-foot[hidden] { display: none; }
+  .sub-retry {
+    height: var(--row-h-nav); padding: 0 var(--sp-3);
+    border: 1px solid var(--line); border-radius: var(--r-2);
+    background: var(--bg-layer); color: var(--text); font-size: var(--fs-13); cursor: pointer;
+  }
+  .sub-retry:hover { background: var(--bg-hover); }
+  /* M-390：整本全文（只属于听书）。弹层、行、搜索框全沿用 .sub-* 那套，只多三样：
+     分集小标题、命中的那一条（带前后句）、底部读取进度条。机器码右上角那枚「全文」也沿用 .sub-pick。 */
+  .tr-list { max-height: 400px; }
+  .tr-ep {
+    padding: var(--sp-2) var(--sp-2) var(--sp-1);
+    color: var(--text-3); font-size: var(--fs-12);
+    position: sticky; top: 0; z-index: 1;
+    background: var(--bg-layer);
+  }
+  .tr-hit { display: block; }
+  /* M-391：全部分P 一条一行（像分P 列表），点开的那一条下面接它自己的时间戳 */
+  .tr-p {
+    display: flex; align-items: center; gap: var(--sp-2);
+    width: 100%; text-align: left;
+  }
+  .tr-p .tr-p-t {
+    flex: 1 1 auto; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .tr-p .tr-p-n { flex: none; color: var(--text-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  /* M-412：每一集的真时长（音频流量出来的）。比表里短一截的标红并挂「无音频」徽标——
+     不许只靠颜色：颜色 + 文字徽标 + 悬停说明，色弱和深浅色都读得出来。 */
+  .tr-p .tr-p-d {
+    flex: none; display: inline-flex; align-items: center; gap: var(--sp-1);
+    margin-left: var(--sp-1);
+    color: var(--text-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums;
+  }
+  .tr-p .tr-p-d.is-short { color: var(--danger-ink); }
+  .tr-p .tr-p-tag {
+    padding: 0 var(--sp-1); border-radius: var(--r-1);
+    border: 1px solid currentColor;
+    font-size: var(--fs-11); font-weight: 600; line-height: 16px;
+  }
+  /* M-412：落在真时长之后的那几句——整行淡红、行首一根红竖条 */
+  .sub-row.is-mute { position: relative; }
+  /* M-446：这几句点了也没声音，直接不给点（不当按钮、不响应悬停） */
+  .sub-row[disabled] { cursor: default; }
+  .sub-row[disabled]:hover { background: none; }
+  .sub-row.is-mute .sub-t, .sub-row.is-mute .sub-c { color: var(--danger-ink); }
+  .sub-row.is-mute::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+    border-radius: var(--r-1); background: var(--danger);
+  }
+  .tr-p.is-current .tr-p-t { color: var(--accent); }
+  /* M-391：这一 P B 站没字幕——照样一行，右边挂个「空」标志 */
+  .tr-p.is-empty .tr-p-t { color: var(--text-3); }
+  .tr-p .tr-p-empty {
+    flex: none; padding: 0 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--text-3); font-size: var(--fs-12); line-height: 18px;
+  }
+  .tr-p.is-open { background: var(--bg-hover); }
+  .tr-lines { padding: 0 0 var(--sp-1) var(--sp-3); }
+  /* M-445：全文里点某一 P，翻到它自己那一页（跟「字幕」页一样：一句一行、滚到底续读） */
+  .tr-view { display: flex; flex-direction: column; min-height: 0; }
+  .tr-view[hidden] { display: none; }
+  .tr-view-hd { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-1) var(--sp-1); }
+  .tr-view .tr-back { flex: none; height: 26px; padding: 0 var(--sp-2); font-size: var(--fs-12); }
+  .tr-view-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: var(--fs-12); }
+  /* M-445：落在真时长之后的那几句，除了红字＋行首竖条，还要有一句人话说明后面没声音了 */
+  .tr-mute-note { padding: var(--sp-1) var(--sp-2); color: var(--danger-ink); font-size: var(--fs-12); }
+  .tr-ctx {
+    display: block; padding: 0 var(--sp-1) var(--sp-1);
+    color: var(--text-3); font-size: var(--fs-12);
+  }
+  .tr-hit .sub-row { padding-bottom: 0; }
+  /* M-401：命中行分三层——徽标＋时间 / 原句（关键词上色）/ 上一句下一句 */
+  .tr-row { flex-direction: column; align-items: stretch; gap: var(--sp-1); }
+  .tr-top { display: flex; align-items: center; gap: var(--sp-2); }
+  .tr-badge {
+    flex: none; padding: 0 var(--sp-1); border-radius: var(--r-1);
+    background: var(--accent-soft); color: var(--accent);
+    font-size: var(--fs-11); font-weight: 600; line-height: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tr-top .sub-t { width: auto; }
+  .tr-plen { color: var(--text-3); font-size: var(--fs-11); }
+  .tr-ctx-line { display: block; }
+  .tr-bar {
+    height: 3px; border-radius: 999px; overflow: hidden;
+    background: var(--line);
+  }
+  .tr-bar[hidden] { display: none; }
+  .tr-bar > i {
+    display: block; height: 100%; width: 0;
+    background: var(--accent);
+    transition: width 120ms linear;
+  }
+  /* M-391：搜索框下面一行两个按钮——一个真去取 B 站 AI 字幕、一个先空着（点了只说没接好）。
+     导出时底部那条棒是「已取第 X / N 集」，棒下面一行小字说结果（导完 / 哪几集没有 / 到哪儿就没了）。 */
+  .tr-acts { display: flex; gap: var(--sp-2); padding: 0 var(--sp-2) var(--sp-1); }
+  .tr-act { flex: 1 1 0; }
+  .tr-act[disabled] { opacity: .55; cursor: default; }
+  .tr-note { padding: 0 var(--sp-2) var(--sp-2); color: var(--text-3); font-size: var(--fs-13); }
+  .tr-note[hidden] { display: none; }
+  .play-box iframe {
+    display: block; width: 100%; height: 100%; border: 0;
+    border-radius: var(--r-2); background: var(--play-bg);
+  }
+  /* M-488：取流模式点封面只摆这一首的封面大图——不挂页面、不出画面。
+     等比缩放、居中，多出来的地方露播放层的底色，不拉伸也不裁切。 */
+  .play-art {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; border-radius: var(--r-2); background: var(--play-bg);
+  }
+  .play-art[hidden] { display: none; }
+  /* 屏蔽层：盖在画面上吃掉所有鼠标事件（B 站自己的 hover 控制条、边角按钮就不出来）。
+     M-268 起默认关掉——用户要自己操作画面；要打开只改一处：player.js 的 SHIELD_ON。 */
+  .play-shield { position: absolute; inset: 0; border-radius: var(--r-2); }
+  .play-shield[hidden] { display: none; }
+  /* M-367 / M-368：切视频/进播放层那一瞬，B 站原页面还没被「只留视频」的样式藏好，会闪一下顶栏和评论。
+     所以先在画面位置上盖一层**不透明纯黑**（不吃强调色，绝不许透）；M-368 起视频在被遮住期间保持
+     暂停，等「页面就绪 + 有 video + 皮肤样式已在 + 网址是这一首」都成立，先起播、再**直接撤掉**遮罩
+     （不再淡出，用户要「裁完样式才出现并播放」）；6 秒等不到就留着遮罩，只写一句人话。
+     遮罩只盖画面那一格，不挡播放条。 */
+  /* ui-lint-ignore M-367 过渡遮罩必须是纯黑：这一层要盖住 B 站原页面，不能跟封面取色 */
+  .play-mask {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--r-2);
+    background: #000; /* ui-lint-ignore M-367 遮罩纯黑，见上 */
+    color: var(--text-on-scrim);
+    font-size: var(--fs-12);
+    opacity: 1;
+  }
+  /* M-368：撤遮罩不再淡出——盖上就是黑的、撤掉就是画面（原 .is-off 过渡已删干净） */
+  .play-mask[hidden] { display: none; }
+  .play-mask-t { pointer-events: none; }
+  /* M-281 / M-298：画面**内部**的悬浮按钮容器（「打开原视频」）——摆在底部中间、
+     距底边 12px。M-320 起绝对定位在 .play-row（整个播放行，含左边分P 栏）里左右撑满：
+     按钮带永远横在播放区正中，不跟着画面挪（有声书时画面偏右，带子不偏）；
+     单P / 普通歌单行宽=画面宽，和以前一模一样。不参与排版，出现时画面一格都不动。
+     吃鼠标的只有按钮本身：容器**永远** pointer-events:none，否则这条整行宽的带子会把两侧
+     的点击也吃掉，画面就点不回暂停/继续了。
+     按钮本身的皮（高度、字号、实底、悬停叠色）走组件层 .media-pin-btn，模块里不再写一份。 */
+  .play-hover {
+    position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .play-hover .media-pin-btn { pointer-events: auto; }
+  .play-hover.is-on { opacity: 1; transform: none; }
+  .play-hover[hidden] { display: none; }
+  /* 投币气泡（M-268）：我们自己的小卡片，摆在这颗按钮上方；只有「确定」才真扣币 */
+  .coin-pop {
+    position: fixed; z-index: 60;
+    width: calc(236px * var(--ui-scale)); padding: var(--sp-3);
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    box-shadow: var(--shadow-pop);
+    color: var(--text);
+  }
+  .coin-pop-t {
+    font-size: var(--fs-13); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .coin-pop-n { display: flex; gap: var(--sp-2); }
+  .coin-opt {
+    flex: 1 1 0; height: 32px; padding: 0 var(--sp-3);
+    font-family: inherit; font-size: var(--fs-13); line-height: 1;
+    color: var(--text-2); cursor: pointer;
+    background: var(--bg-side); border: 1px solid var(--line); border-radius: var(--r-1);
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .coin-opt:hover { background: var(--bg-base); }
+  .coin-opt[data-on="true"] {
+    color: var(--accent-raw); border-color: var(--accent-raw);
+    background: color-mix(in oklab, var(--accent) 10%, var(--bg-layer));
+  }
+  .coin-pop-a { display: flex; gap: var(--sp-2); justify-content: flex-end; }
+  .coin-yes, .coin-no {
+    height: 30px; padding: 0 var(--sp-3);
+    font-family: inherit; font-size: var(--fs-13); line-height: 1;
+    border-radius: var(--r-1); cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .coin-yes {
+    color: var(--accent-raw); font-weight: 600;
+    background: color-mix(in oklab, var(--accent) 12%, var(--bg-layer));
+    border: 1px solid color-mix(in oklab, var(--accent) 48%, var(--line));
+  }
+  .coin-yes:hover { background: color-mix(in oklab, var(--accent) 20%, var(--bg-layer)); }
+  .coin-yes:disabled { opacity: .6; cursor: default; }
+  .coin-no {
+    color: var(--text-3); background: transparent; border: 1px solid var(--line);
+  }
+  .coin-no:hover { color: var(--text); background: var(--bg-side); }
+
+  .head { padding: var(--sp-4) var(--sp-4) var(--sp-3); flex: 0 0 auto; }
+  .hd { display: flex; align-items: flex-end; gap: var(--sp-3); }
+  .collage {
+    width: 92px; height: 92px; flex: 0 0 auto;
+    border-radius: var(--r-3); overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    background: var(--bg-raised);
+  }
+  .collage img { width: 100%; height: 100%; object-fit: cover; }
+  .collage.one { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .hd .info { min-width: 0; flex: 1 1 auto; }
+  .hd .h1 { font-size: var(--fs-20); font-weight: 700; color: var(--text);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hd .sub { font-size: var(--fs-12); color: var(--text-3); margin-top: var(--sp-1); }
+  .hd .acts { display: flex; gap: var(--sp-2); flex: 0 0 auto; }
+
+  /* M-520：歌单页头——账户头像（顶栏那份）原样不动；封面 92 → 184（两倍宽高）；
+     右栏四行：标题 / 本歌单 N 首 / B 站网址 / 创建时间与收藏夹提示；
+     页头底部一行「播放全部（强调色 --accent-pick）＋ 更多」，加歌、批量、删除、
+     替换封面、还原默认封面都收进「更多」。
+     TODO(图)：间距、字号等参考图到位后再对一遍。 */
+  .hd.pl-hd { align-items: stretch; gap: var(--sp-4); position: relative; }
+  .pl-hd .collage { align-self: flex-start; width: 184px; height: 184px; border-radius: var(--r-3); }
+  .pl-hd .info { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; padding-top: var(--sp-1); }
+  .pl-hd .h1 { white-space: normal; overflow: visible; }
+  .pl-hd .pl-sub { font-size: var(--fs-12); color: var(--text-3); }
+  .pl-hd .pl-src { display: block; margin: 0; max-width: 100%; }
+  .pl-hd .pl-created-row {
+    display: flex; align-items: center; gap: var(--sp-3);
+    min-width: 0; font-size: var(--fs-11); color: var(--text-4);
+  }
+  .pl-acts {
+    position: relative; display: flex; align-items: center; gap: var(--sp-2);
+    margin-top: auto; padding-top: var(--sp-2);
+  }
+  .pl-hd .pl-playall {
+    background-image: linear-gradient(var(--accent-pick), var(--accent-pick));
+    color: var(--text-invert);
+  }
+  .pl-morewrap { position: relative; display: inline-flex; }
+  .pl-hd .pl-more {
+    flex: 0 0 auto; width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: var(--r-2); background: none;
+    color: var(--text-3); cursor: pointer;
+  }
+  .pl-hd .pl-more:hover,
+  .pl-hd .pl-more[aria-expanded="true"] {
+    color: var(--text); background-image: linear-gradient(var(--bg-hover), var(--bg-hover));
+  }
+  .pl-hd .pl-more svg { width: 18px; height: 18px; fill: currentColor; }
+  .pl-menu {
+    position: absolute; right: 0; top: calc(100% + var(--sp-1)); z-index: 6; min-width: 148px;
+    padding: var(--sp-1); display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--line); border-radius: var(--r-2);
+    background: var(--bg-layer); box-shadow: var(--shadow-pop);
+  }
+  .pl-menu-item {
+    text-align: left; padding: var(--sp-2) var(--sp-3);
+    border: 0; border-radius: var(--r-1); background: none;
+    color: var(--text-2); font-size: var(--fs-13); cursor: pointer;
+  }
+  .pl-menu-item:hover { color: var(--text); background-image: linear-gradient(var(--bg-hover), var(--bg-hover)); }
+  .pl-cover-pick {
+    position: absolute; right: 0; top: calc(100% + var(--sp-1)); z-index: 6;
+    width: 340px; max-width: min(340px, calc(100vw - 2 * var(--sp-4))); max-height: 260px; overflow: auto;
+    padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-2);
+    background: var(--bg-layer); box-shadow: var(--shadow-pop);
+  }
+  .pl-pick-head { font-size: var(--fs-12); color: var(--text-3); margin-bottom: var(--sp-2); }
+  .pl-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: var(--sp-2); }
+  .pl-pick {
+    padding: 0; aspect-ratio: 1; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-raised);
+  }
+  .pl-pick:hover { border-color: var(--accent-pick); }
+  .pl-pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [hidden].pl-menu, [hidden].pl-cover-pick { display: none; }
+
+  .toolbar { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-4) var(--sp-2); }
+  #q, #plName { flex: 1 1 auto; }
+
+  /* 新建歌单：点一下就地变成名字输入，建好直接进连续加歌 */
+  .toolbar > .plnewbar { display: flex; align-items: center; gap: var(--sp-2); width: 100%; }
+  .plnewbar .plnewhint { font-size: var(--fs-12); color: var(--text-4); }
+  .plnewbar .plnewform { display: flex; align-items: center; gap: var(--sp-2); flex: 1 1 auto; min-width: 0; }
+  .plnewbar .plnewform #plName { flex: 1 1 auto; min-width: 0; }
+  .plnewbar .plnewform .btn { flex: 0 0 auto; }
+
+  /* 连续加歌面板：一行一个歌名，回车加一首 */
+  .addwrap { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line);
+             background: var(--bg-raised); border-radius: var(--r-2); padding: var(--sp-2); }
+  .addhd { display: flex; align-items: baseline; gap: var(--sp-2); }
+  .addhd .adt { font-size: var(--fs-12); font-weight: 600; color: var(--text); }
+  .addhd .ads { flex: 1 1 auto; font-size: var(--fs-11); color: var(--text-4);
+                overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .addhd .lnk { font: inherit; font-size: var(--fs-12); color: var(--text-3);
+                background: transparent; border: 0; cursor: pointer; padding: 0; }
+  .addhd .lnk:hover { color: var(--text); }
+  .addin { display: flex; align-items: flex-end; gap: var(--sp-2); margin-top: var(--sp-1); }
+  .addin textarea { flex: 1 1 auto; min-width: 0; resize: none; }
+  .addlog { margin-top: var(--sp-1); max-height: 132px; overflow-y: auto; }
+  .adrow { display: flex; align-items: baseline; gap: var(--sp-1); font-size: var(--fs-12); color: var(--text-2); }
+  .adrow .adi { flex: 0 0 auto; width: 14px; text-align: center; color: var(--text-4); }
+  .adrow .adt { flex: 0 0 auto; max-width: 42%; overflow: hidden; text-overflow: ellipsis;
+                white-space: nowrap; color: var(--text); }
+  .adrow .adm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+                white-space: nowrap; color: var(--text-3); }
+  .adrow.ok .adi { color: var(--success); }
+  .adrow.ok .adm { color: var(--text-2); }
+  .adrow.dup .adi { color: var(--text-4); }
+  .adrow.none .adi, .adrow.err .adi { color: var(--danger); }
+  .adrow.search .adi { color: var(--accent-raw); }
+
+  /* M-240：滚动条槽固定占位（有没有滚动条都一样宽），右缘对齐才稳定
+     M-456：滚动搬到 .pane 那一层了（页头、表头一起滚），这里不再自己滚，只当普通内容块往下排 */
+  .list { flex: 0 0 auto; overflow: visible; min-height: 0; }
+
+  /* M-182：首页那种「卡片里排歌行」的容器（.card-body 自带 gap 12）会把行距撑到 14，
+     行与行之间只留 --row-gap（2px）；卡片里不是歌行的东西（脚注按钮等）照旧隔开 */
+  .list .card-body { gap: 0; }
+  .list .card-body > * + *:not(.srow) { margin-top: var(--sp-3); }
+
+  /* 表头跟歌行用同一套列宽（歌行左右各有 8px 留白，表头靠 sp-4 对齐），不然「时长」会跟内容错开 */
+  /* 表头与行共用同一组不可伸缩的列宽（M-184）：内容多长都不参与分配，
+     时长是 6:59:02 这种长串时列也不会错位，装不下就走省略。 */
+  /* 行尾三枚按钮（M-348 第四版，用户口径）：按钮跟着歌名走——
+     ① 歌名最宽约 20 个字（20em ≈ 280px），放不下单行省略，不再无限拉长；
+     ② 三枚按钮紧贴歌名右边，中间留一档正常间距（sp-2），不再占列、不 margin-left: auto；
+     ③ 时长靠行尾：`margin-left: auto` 把中间剩下的空白全部吃掉。
+     这样宽窗口不会在歌名、按钮、时长之间甩出大块空白，窄窗口歌名自己缩、按钮也不会被挤出去。 */
+  .list .srow-main, .list-head > .lh-main { max-width: 30em; }
+  .list-head > .lh-act { display: none; }
+  .list-head > .lh-dur, .list .srow-when { flex: 0 0 44px; min-width: 0; max-width: 44px; white-space: nowrap; }
+  .list-head > .lh-dur { margin-left: auto; text-align: right; }
+
+  /* M-492：歌单资料区——改名铅笔、创建时间、批量选择条与勾选框 */
+  .hd .h1 { display: flex; align-items: center; gap: var(--sp-1); }
+  .h1-edit {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; padding: 0;
+    border: 0; border-radius: var(--r-1);
+    background: transparent; color: var(--text-4); cursor: pointer;
+  }
+  .h1-edit:hover { color: var(--text-2); background: var(--bg-hover); }
+  .h1-edit:focus-visible { outline: 2px solid var(--text-3); outline-offset: 1px; }
+  .h1-edit svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round; }
+  .pl-created { color: var(--text-4); }
+  .batchbar {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 40;
+    bottom: calc(68px * var(--ui-scale) + var(--sp-3));
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-raised); border: 1px solid var(--line-strong);
+    border-radius: var(--r-2); box-shadow: var(--shadow-pop);
+  }
+  .batchbar .bb-n { font-size: var(--fs-12); color: var(--text-2); margin-right: var(--sp-2);
+    white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .srow-chk {
+    flex: 0 0 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .srow-chk i {
+    width: 16px; height: 16px; border-radius: var(--r-1);
+    border: 1.5px solid var(--line-strong); background: var(--bg-layer);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .srow-chk svg { width: 11px; height: 11px; fill: none; stroke: var(--bg-layer);
+    stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .srow-chk.is-on i { background: var(--accent); border-color: var(--accent); }
+  .srow-chk.is-on svg { opacity: 1; }
+  .srow.is-sel { background: var(--bg-hover); }
+  .list.is-batch .srow-act, .list.is-batch .srow-deadbox { display: none; }
+  .list .srow-when { margin-left: auto; text-align: right; }
+  /* M-440：听书那页的时长是整本总长（52:37:00、483:03:00 这种），44px 装不下会顶出卡片右缘；
+     只把听书这一页的表头与行内那一格放宽，并给省略兜底，别页仍是 44。 */
+  .list-head.is-books > .lh-dur, .list.is-books .srow-when {
+    flex: 0 0 76px; min-width: 0; max-width: 76px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* M-348：行尾是「歌名（最宽 30 字）→ 三枚按钮 → 时长」三段，按钮跟着歌名走、时长靠行尾；
+     原来为「原视频列」写的那套 order/margin（M-295 / M-325）连同列本身一起删了，
+     任何宽度下位置都不跳。 */
+  /* 内容区（M-184 起回到有上限、居中；M-225 起宽度上限只由 --content-max 一个变量说了算）：
+     页标题 / 工具栏 / 进度条 / 表头 / 歌行全引用它，顶栏那组「搜索 + 账号」也是同一个值；
+     只有播放条是通宽的，见下面 .player-bar */
+  .head, .toolbar, #job, .list-head, .list {
+    width: 100%; max-width: var(--content-max); margin-inline: auto;
+  }
+  .head, .toolbar, #job, .list-head { flex: 0 0 auto; }
+  /* 播放条横跨整个模块底部（M-184）：从最左缘到最右缘，左端压住侧栏下面那块 */
+  /* M-372：这里必须给**显式宽度**。组件层 `.player-bar` 带 `container-type: inline-size`
+     （它自己就是容器查询的容器），这种元素的行内固有尺寸按 0 算——只写 `width: auto` 时
+     宽度完全由父级决定；一旦它被摆进一个 flex 行（父级是 .main 而不是 .app 的列），
+     flex-basis:auto 拿到 0，最后只剩左右各 16px 内边距 = 32px，整条就塌到那一行的最右端去。
+     写 width:100% 不管父级是列还是行都不会塌（行里就是整行宽），底板永远看得见。 */
+  .player-bar { flex: 0 0 auto; width: 100%; max-width: none; margin-inline: 0; }
+  /* M-280：进播放层后播放条底色跟着「第二强调色」走；退层把内联色摘掉，自动回落 */
+  /* M-554：底色跟滑动同一条时长/曲线（原来 220ms ease 比滑动慢半拍，边界上像晚一拍变色） */
+  .player-bar { transition: background-color 240ms cubic-bezier(0.22, 0.72, 0.24, 1); }
+  /* M-282：收起落地那一帧要「同帧回落」，不能在落地后再花 220ms 慢慢褪回系统色 */
+  body.pa-snap .player-bar { transition: none; }
+  /* M-280：进播放层后「第二强调色」生效——播放条底色跟着变，
+     同时把收口色 --play-foot 也改成同一个派生值，渐变末段与播放条接缝仍然同色（M-276 那条不变）。
+     M-282：模块内的强调色按钮/图标/选中态也一起改指第二强调色（模块里只用 --accent，
+     所以这一行就够；焦点环 --accent-line 不动），收起落地后整块失效、逐字节回系统色。 */
+  body.pa-on {
+    --accent: var(--accent-2);
+    /* M-294：面积色走 --accent-raw，进播放层时同样跟到第二强调色，别掉回系统色 */
+    --accent-raw: var(--accent-2);
+    --play-foot: color-mix(in oklab, var(--accent-2) 22%, var(--play-foot-base));
+  }
+  body.pa-on .player-bar {
+    background: var(--play-foot);
+  }
+  /* M-475：播放列表面板——贴在播放条上沿、右对齐「播放列表」那颗按钮，只显示内部播放顺序
+     M-476：高度固定（单曲循环只有两首时下面留白，不许整块缩下去） */
+  .qpanel {
+    position: fixed; z-index: 60;
+    width: min(92vw, 380px); height: 565px; max-height: calc(100vh - 24px);
+    display: flex; flex-direction: column;
+    background: var(--bg-raised); border: 1px solid var(--line);
+    border-radius: var(--r-3); box-shadow: var(--shadow-pop); overflow: hidden;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .qpanel.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .qpanel { transition: none; } }
+  .qhead { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-3) var(--sp-3) 0 var(--sp-4); }
+  .qtab {
+    border: 0; background: none; color: var(--text-3); cursor: pointer;
+    font-size: var(--fs-14); font-weight: 600; padding: var(--sp-2) 0;
+    border-bottom: 2px solid transparent;
+  }
+  .qtab + .qtab { margin-left: var(--sp-4); }
+  .qtab.is-on { color: var(--text-2); border-bottom-color: var(--accent-raw); }
+  .qtab .qn { margin-left: 4px; font-size: var(--fs-11); color: var(--text-3); vertical-align: super; }
+  .qpanel .qx { margin-left: auto; }
+  .qmode { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4) var(--sp-2); }
+  /* M-476：模式那行不再是「药丸」——无边框、无底色、无圆角，就是一行「图标 + 文字」 */
+  .qpill {
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+    border: 0; background: none; border-radius: 0; padding: var(--sp-1) 0;
+    color: var(--text-2); cursor: pointer; font-size: var(--fs-12);
+  }
+  .qpill:hover { color: var(--text); }
+  .qpill .qi { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
+  .qpill .qi svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .qon { font-size: var(--fs-11); color: var(--text-3); }
+  .qlist { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 0 var(--sp-2); }
+  .qrow {
+    display: flex; align-items: center; gap: var(--sp-2); width: 100%;
+    border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+    padding: var(--sp-2) var(--sp-4); position: relative;
+  }
+  .qrow:hover { background: var(--bg-hover); }
+  .qrow .qn-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-13); }
+  .qrow .qn-s { flex: 0 0 auto; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); color: var(--text-3); }
+  .qrow .qn-d { flex: 0 0 auto; font-size: var(--fs-11); color: var(--text-3); font-variant-numeric: tabular-nums; }
+  /* M-476：正在播放这行改成整行淡底 + 歌名强调色加粗，不再用左侧竖条 */
+  .qrow.is-cur { background: var(--accent-soft); }
+  .qrow.is-cur:hover { background: var(--accent-soft); }
+  .qrow.is-cur .qn-t { color: var(--accent-raw); font-weight: 600; }
+  .qrow.is-dead .qn-t, .qrow.is-dead .qn-s { color: var(--text-3); }
+  /* M-490：已播放的那些首不抢眼，但还看得清 */
+  .qrow.is-played .qn-t { color: var(--text-3); }
+  .qrow.is-played .qn-s, .qrow.is-played .qn-d { opacity: .8; }
+  /* M-497：队列里的「已失效」也跟强调色走 */
+  .qrow .qdead { flex: 0 0 auto; font-size: var(--fs-11); color: var(--accent-raw); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--r-1); padding: 0 4px; }
+  .qempty { padding: var(--sp-4); font-size: var(--fs-12); color: var(--text-3); }
+  .player-bar #queue { order: 0; }
+  @media (max-width: 820px) { .qrow .qn-s { max-width: 38%; } }
+  /* 时间挪到右侧后中间只剩五个按钮：间距一致，播放键比别的大一号 */
+  .player-mid { gap: var(--sp-3); }
+  .player-bar #playBtn { width: calc(40px * var(--ui-scale)); height: calc(40px * var(--ui-scale)); }
+  .player-bar #playBtn svg { width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); }
+  /* M-303：播放模式右边那颗「音质」档位按钮。跟同排一样大（24×24 档），
+     只放一个字（高／普）——两字放不下，完整说法在 hover 提示里；
+     跟播放模式之间收成 4px（玩家的间距是 12，靠负边距收回来） */
+  .player-mid #playHq { margin-left: calc(var(--sp-1) - var(--sp-3)); }
+  /* 窄窗口时播放条会按比例压按钮（图标能缩，字不能截），给它一个「一个字宽」的下限 */
+  .player-hq { min-width: calc(var(--fs-11) + var(--sp-1)); }
+  .player-hq .hq-txt {
+    font-size: var(--fs-11);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--text);
+  }
+  .player-hq.is-normal .hq-txt { font-weight: 600; color: var(--text-3); }
+  .player-time-sep { font-size: var(--fs-11); color: var(--text-4); margin-inline: 0; }
+  /* 播放不可用（M-252）：一句话盖在这条上，不遮上面的页面、不弹窗。
+     底色跟条本身一样，像是条自己在说话；点了没反应的那颗播放键同时置灰 */
+  .player-note {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding-inline: var(--sp-4);
+    background: var(--bg-layer);
+    font-size: var(--fs-13); color: var(--text-3);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .player-note[hidden] { display: none; }
+
+  /* 搜索页：空框引导 / 「我的歌曲」分隔 / 搜索中 / 无结果 */
+  .sguide { padding: var(--sp-6) var(--sp-4) var(--sp-5); }
+  .sguide .sg-t { font-size: var(--fs-14); font-weight: 600; color: var(--text); }
+  .sguide .sg-s { margin-top: var(--sp-1); font-size: var(--fs-12); color: var(--text-3); line-height: 1.6; }
+  .ssec {
+    display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap;
+    padding: var(--sp-2) var(--sp-4) var(--sp-1); border-top: 1px solid var(--line);
+  }
+  .ssec .ss-t { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+  .ssec .ss-n { font-size: var(--fs-11); color: var(--text-4); }
+  .searching {
+    display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+    padding: var(--sp-8) var(--sp-4); font-size: var(--fs-12); color: var(--text-3);
+  }
+  .searching .spn {
+    flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--accent-raw);
+    animation: sspin .7s linear infinite;
+  }
+  @keyframes sspin { to { transform: rotate(360deg); } }
+  .sempty { padding: var(--sp-8) var(--sp-4); text-align: center; }
+  .sempty .se-t { font-size: var(--fs-14); color: var(--text-2); }
+  .sempty .se-s { margin-top: var(--sp-2); font-size: var(--fs-12); color: var(--text-4); line-height: 1.6; }
+
+  /* ── 播放条：形状全按组件层 .player-bar；这里只把模块自己的尺寸说清 ── */
+  /* 播放键比两边的图标大一号，按下去有明显的落点 */
+  .player-bar #playBtn { width: calc(40px * var(--ui-scale)); height: calc(40px * var(--ui-scale)); }
+  .player-bar #playBtn svg { width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); fill: currentColor; stroke: none; }
+  /* M-343：缓冲超过 500ms 就在播放键里转一圈（盖住原图标、不换 DOM，各处直接写 innerHTML 也不打架） */
+  .player-bar #playBtn { position: relative; }
+  .player-bar #playBtn.is-buf svg { opacity: 0; }
+  .player-bar #playBtn.is-buf::after {
+    content: '';
+    position: absolute; left: 50%; top: 50%;
+    width: 16px; height: 16px; margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--accent-raw);
+    animation: sspin .7s linear infinite;
+  }
+  /* 左右两组等宽，中间那五个按钮才是真正居中的（不然会随两边宽窄左右偏） */
+  /* M-443：左右两组都吃余量（basis 都是 300，grow 相等 → 中间那五个键仍然居中）。
+     以前左边写死 `flex: 0 0 300px`，窗口拉宽也不让位，歌名只剩一百多 px，十几个字就被省略了。 */
+  .player-bar .player-left { flex: 1 1 300px; min-width: 0; position: relative; }
+  /* M-489：封面能点开播放层，hover 给一圈明确的可点反馈 */
+  .player-bar #cover {
+    cursor: pointer;
+    transition: filter 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+  .player-bar #cover:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--accent-raw) 55%, transparent);
+  }
+  /* M-489：播放模式图标与「第 N P」不再用强调色，跟普通文字一个色 */
+  .player-bar #playMode.on { color: var(--text-2); }
+  .player-bar #pgBadge { background: var(--bg-active); color: var(--text-2); }
+  /* 加载中转圈（M-254）：盖在封面上，不占位、不把歌名推走；只有「等数据」时才出现 */
+  .player-bar .player-spin {
+    position: absolute; left: 12px; top: 50%; margin-top: -8px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--line); border-top-color: var(--accent-raw);
+    animation: sspin .7s linear infinite;
+    pointer-events: none;
+  }
+  .player-bar .player-spin[hidden] { display: none; }
+  .player-bar .player-right { flex: 1 1 300px; min-width: 0; justify-content: flex-end; }
+  /* 点赞 / 投币（M-272）：歌名右边、横排两枚，数字在各自按钮右侧。
+     歌名用 flex 让位（min-width:0 + 省略号），窄档也保得住 ≥160 */
+  .player-bar .player-meta { flex: 1 1 auto; min-width: 0; }
+  /* M-439：「第 N P」徽标跟歌名同一行（左侧），歌名照旧省略、不许被挤到第二行 */
+  .player-bar .player-trow {
+    display: flex; align-items: center; gap: var(--sp-1); min-width: 0;
+  }
+  /* M-444：歌名固定最多显示 10 个字（多出来省略），不再跟着窗口无限拉长；
+     整块（歌名 + UP 行）也跟着收窄，点赞/投币就贴在这块右边，不甩到最右端去 */
+  .player-bar .player-trow .player-name { min-width: 0; flex: 0 1 auto; max-width: 10em; }
+  .player-bar .player-meta { flex: 0 1 auto; min-width: 0; max-width: 13em; }
+  /* M-444 返修：播放量跟 UP 名同一行（第二行）、在名字右边，跟歌单行/歌卡同一套 .card-views */
+  .player-bar .player-by-name {
+    display: block; min-width: 0; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .player-bar .player-by .card-views { margin-left: var(--sp-1); flex: 0 0 auto; }
+  .player-bar .player-views[hidden] { display: none; }
+  .player-bar .player-vote { margin-left: var(--sp-2); }
+  .player-bar .player-pg {
+    flex: none; padding: 0 var(--sp-1); border-radius: var(--r-1);
+    background: var(--accent-soft); color: var(--accent);
+    font-size: var(--fs-11); font-weight: 600; line-height: 18px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .player-bar .player-pg[hidden] { display: none; }
+  .player-bar .player-vote {
+    flex: 0 0 auto; display: flex; flex-direction: row;
+    align-items: center; gap: var(--sp-2);
+  }
+  .player-bar .vote-item { display: flex; align-items: center; gap: var(--sp-1); }
+  .player-bar .vote-btn { width: 26px; height: 26px; }
+  .player-bar .vote-btn svg { width: 15px; height: 15px; }
+  .player-bar .vote-n {
+    font-size: var(--fs-11); color: var(--text-3); line-height: 1;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  @container (max-width: 680px) {
+    .player-bar .player-right { flex-basis: auto; }
+  }
+  /* ≤520 时组件层把整个 .player-left 藏掉（只剩中间三个键）；这两枚是功能，不能跟着消失 */
+  @container (max-width: 520px) {
+    .player-bar .player-left { display: flex; flex: 0 0 auto; }
+    .player-bar .player-left .player-art,
+    .player-bar .player-left .player-meta,
+    .player-bar .player-left .player-spin { display: none; }
+  }
+  /* 音量（M-578）：播放条上只留喇叭一颗，横条退成隐藏的数据源；真正调音量的是点喇叭弹出的气泡，
+     气泡里一根竖向滑块（往上拖=变响），外观跟播放列表面板同一套 */
+  .music-vol { display: flex; align-items: center; flex: 0 0 auto; }
+  .music-vol .range { display: none; }
+  .volpop {
+    position: fixed; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-2) var(--sp-2);
+    background: var(--bg-raised); border: 1px solid var(--line);
+    border-radius: var(--r-3); box-shadow: var(--shadow-pop);
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .volpop.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .volpop { transition: none; } }
+  .volpop-rail {
+    position: relative; width: 6px; height: calc(96px * var(--ui-scale));
+    border-radius: var(--r-full);
+    /* 轨道用不透明色，浅色深色都看得清；不靠半透明叠底 */
+    background: var(--text-4);
+    cursor: pointer; touch-action: none;
+  }
+  .volpop-rail:focus-visible { outline: 2px solid var(--accent-raw); outline-offset: 3px; }
+  .volpop-fill {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+    border-radius: var(--r-full); background: var(--accent-raw);
+  }
+  .volpop-knob {
+    position: absolute; left: 50%; bottom: calc(100% - 6px);
+    /* ui-lint-ignore 12px 滑块在 6px 轨道上左右各外挂 3px，-6px 是自身半宽、纯做居中 */
+    width: 12px; height: 12px; margin-left: -6px;
+    border-radius: var(--r-full);
+    /* 一圈背景色描边：深色下跟已填充段分开，不糊成一片 */
+    background: var(--text); border: 2px solid var(--bg-raised);
+    cursor: pointer;
+  }
+  .volpop-rail.is-hover .volpop-knob,
+  .volpop-rail.is-drag .volpop-knob { background: var(--accent-raw); }
+  /* 真页面模式下还没接管播放时跟原来那条横条同一个口径：灰着、不能拖 */
+  .volpop-rail.is-off { opacity: .45; cursor: default; }
+  .volpop-rail.is-drag,
+  .volpop-rail.is-drag .volpop-knob { cursor: grabbing; }
+  .volpop-num { font-size: var(--fs-11); color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .volpop-mute {
+    display: flex; align-items: center; justify-content: center;
+    width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale));
+    padding: 0; border: 0; border-radius: var(--r-full);
+    background: none; color: var(--text-2); cursor: pointer;
+  }
+  .volpop-mute:hover { background: var(--bg-hover); color: var(--text); }
+  .volpop-mute.on { color: var(--accent-raw); }
+  .volpop-mute svg {
+    width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale));
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ── M-339 真页面模式：画面直接是 B 站视频页，声音/进度/音量都在它自己身上，我们管不到。
+     管不到的三处就别装样子：音质那颗（走我们自己取流的）整颗隐藏；音量滑块置灰、不给拖；
+     进度条不吃鼠标（点了给一句提示，见 player.js）。 ── */
+  /* M-339/M-340：真页面模式——音质那颗（走我们取流的）不适用，整颗隐藏；
+     音量滑块与进度条在「还没装上事件推送」时先灰着，装上（data-realctl="1"）就恢复正常可用。 */
+  :root[data-realpage="1"] #playHq { display: none; }
+  :root[data-realpage="1"][data-realctl="0"] .music-vol .range { opacity: .45; cursor: default; }
+  /* M-561：真页面模式下还没接管播放时进度条也拖不动，光标要跟音量滑块一样是「默认」；
+     透明热区（::before）同样要压住，不然线不能拖、热区却显示手形，等于骗人 */
+  :root[data-realpage="1"][data-realctl="0"] .player-bar .player-prog,
+  :root[data-realpage="1"][data-realctl="0"] .player-bar .player-prog::before { cursor: default; }
+
+  /* ── 播放条频谱（M-277）：一条 96×12 的细条，绝对定位在 ♡ 收藏键左边。
+     绝对定位是为了不占 flex、不把现有按钮推开、也不改播放条高度；left/top 由 JS 按 #like 实测换算。
+     12 根：每段宽 4、间距 4、圆角 1px、底色透明；能量是内核实测的真实频段（内核 24 段按比例重采样到 12 根），不是跟着节拍编的。 ── */
+  .player-bar .spec {
+    position: absolute; display: flex; align-items: flex-end;
+    /* ui-lint-ignore 96×12 是 M-277 卡里定死的尺寸：12×4 段 + 11×4 间距 = 92，两端各留 2 */
+    gap: 4px; width: 96px; height: 12px; padding: 0 2px;
+    pointer-events: none; z-index: 1;
+    /* 把重绘范围锁在这 96×12 里：不加的话每改一次段高，整页（含内嵌画面）都跟着重算样式 */
+    contain: layout paint style;
+  }
+  .player-bar .spec[hidden] { display: none; }
+  .player-bar .spec i {
+    /* ui-lint-ignore M-277 卡里定死的细条：段宽 4、1px 圆角 */
+    flex: 0 0 4px; width: 4px; height: 12px; border-radius: 1px;
+    background: var(--accent-raw); opacity: .85;
+    /* 高度用 transform: scaleY 做，不写 height：改 height 会触发布局（还会带动里面的
+       内嵌画面重排），实测把开频谱的 CPU 推到 +58%；scaleY 只走合成，几乎不花 CPU。 */
+    transform-origin: 50% 100%; transform: scaleY(0.167); will-change: transform;
+    /* 150ms 补间只补 transform：合成层上跑，不触发布局、不重排页面，把 150ms 一次的取数
+       补成看着连续；**永远别改成 transition: height / width**（布局动画，实测能推到 +58%）。 */
+    transition: transform 150ms linear;
+  }
+
+  /* ── 播放层频谱（M-508）：贴播放条上沿、铺满整条宽度。
+     竖条数量由 JS 按宽度算（≈每 5px 一根），这里只管位置与开关动画；
+     canvas 只画竖条（M-510 起光晕删除），所以这一层不吃鼠标事件、也不占布局。 ── */
+  .play-spec {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    /* canvas 是替换元素：只写 left/right 会让它按自己的固有宽（300px）落，铺不满，
+       必须显式 width:100% 才吃满整条；height 给死，位图尺寸由 JS 按设备像素比另设。 */
+    width: 100%;
+    display: block;
+    height: calc(88px * var(--ui-scale));
+    pointer-events: none; opacity: 0;
+    transition: opacity 240ms var(--ease);
+    /* 把重绘锁在这条里：不加的话每画一帧，后面的画面帧也要跟着重算 */
+    contain: layout paint style;
+  }
+  .play-clip.is-open .play-spec { opacity: 1; }
+  /* 收起时（无 is-open）直接不画，省电；JS 那边同时会停掉取数 */
+
+  /* ── 播放出错 / 缓存损坏提示：贴在底栏上沿的细条 ── */
+  .playwarn {
+    position: relative; z-index: 6;
+    flex: 0 0 auto; display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4); font-size: var(--fs-12);
+    color: var(--text-2); background: var(--bg-raised);
+    border-top: 1px solid var(--line);
+  }
+  .playwarn .pw-t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .playwarn .pw-b {
+    flex: 0 0 auto; font: inherit; color: var(--accent-raw);
+    background: transparent; border: 1px solid var(--line-strong);
+    border-radius: var(--r-2); padding: var(--sp-1) var(--sp-2); cursor: pointer;
+  }
+  .playwarn .pw-b:hover { border-color: var(--accent); }
+  .playwarn .pw-x {
+    flex: 0 0 auto; font: inherit; color: var(--text-3);
+    background: transparent; border: 0; padding: 0 var(--sp-1); cursor: pointer;
+  }
+  .playwarn .pw-x:hover { color: var(--text); }
+
+  /* 底栏「+」的歌单选择 */
+  /* M-380：宽 420（窄窗按内容区收），列表区最高 420 超出滚动；
+     行宽/分隔线在本面板里由 .pllist .row 吃满父宽（不写进组件层——那里会把别处的行撑出 8px） */
+  .dialog.plcard { width: min(420px, 100%); }
+  .pllist { max-height: 420px; overflow: auto; margin: 0 calc(-1 * var(--sp-4)); border-top: 1px solid var(--line); }
+  /* M-380：这一列行高收到 44（组件层默认 48 起），封面 32 刚好放得下，一屏能多看两行；
+     加歌面板的行是 <button>，父容器不拉伸就按 fit-content 排、各自长短不一，这里只在本面板里吃满 */
+  .pllist .row { width: 100%; min-height: 44px; padding-top: var(--sp-1); padding-bottom: var(--sp-1); }
+  .plnew { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
+  /* 听书记录（M-319）：拖动条横贯弹层，条下的「几点几分·哪本书哪集·听到第几秒」跟着动 */
+  .ablog-tl { padding: var(--sp-2) 0 var(--sp-3); }
+  .ablog-tl input[type="range"] {
+    width: 100%; height: var(--sp-4); accent-color: var(--accent);
+    cursor: pointer; background: transparent; border: 0;
+  }
+  .ablog-tl .hint { margin-top: var(--sp-1); min-height: 1.5em; }
+  .ablog-spacer { flex: 1 1 auto; }
+  /* 贴收藏夹链接（M-195）：输入框吃掉剩余宽度，「读取」跟在后面 */
+  .favlink { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); }
+  .favlink .input { flex: 1 1 auto; min-width: 0; }
+  /* 歌单详情页里那行来源网址（M-195）：11px、最淡那档灰、超长就省略号
+     （比歌名歌手还弱，只是「这是从哪个收藏夹来的」这条线索）。
+     M-520 起它单独占页头**最后一行**、靠左对齐（用户 2026-12-04 定的规矩：
+     网址永远排在标题 / 首数 / 创建时间之后，不许再像 M-195 那样被 margin-left:auto 甩到右边）。 */
+  .hd .pl-src {
+    flex: 0 1 auto; min-width: 0;
+    font-size: var(--fs-11); color: var(--text-4); text-decoration: none;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .hd .pl-src:hover { color: var(--text-3); text-decoration: underline; }
+  /* 收藏夹歌单没同步到新收藏时的那一条（M-245）：一句话 + 一个可点入口，
+     跟在「本歌单 N 首」后面同一行；不铺底色、不弹窗，跟别的灰字一样弱 */
+  .hd .pl-note {
+    display: flex; align-items: center; gap: var(--sp-2);
+    flex: 0 1 auto; min-width: 0;
+    font-size: var(--fs-11); color: var(--text-3);
+  }
+  .hd .pl-note-x {
+    flex: 0 0 auto; border: 0; background: none; padding: 0 0 0 var(--sp-1);
+    font-size: var(--fs-11); color: var(--accent); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .hd .pl-note-x:hover { color: var(--accent); opacity: .82; }
+  /* 重新搜索的候选源气泡（M-194）：挂在 body 下的 fixed 浮层，位置由 JS 摆在这一行旁边；
+     滚列表时跟着行走、不消失；底/边/阴影跟 #ctx 菜单同一套，不另写颜色 */
+  .rsbox {
+    position: fixed; z-index: var(--z-menu);
+    width: calc(560px * var(--ui-scale)); max-width: calc(100vw - var(--sp-6));
+    max-height: 60vh; overflow: auto;
+    background: var(--bg-raised); border: 1px solid var(--line);
+    border-radius: var(--r-1); box-shadow: var(--shadow-pop);
+  }
+  .rsbox .rs-hd {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3); font-size: var(--fs-12); color: var(--text-3);
+    background: var(--bg-raised); border-bottom: 1px solid var(--line);
+  }
+  .rsbox .rs-hd .grow { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rsbox .rs-note { padding: var(--sp-2) var(--sp-4); font-size: var(--fs-12); color: var(--text-3); }
+  /* 候选框顶部那个搜索词（M-190）：默认是「歌名 歌手」，改一下能按别名再搜一次 */
+  .rsbox .rs-hd .rs-key { flex: 0 0 auto; width: 220px; }
+  /* 气泡里每一行都直接把「应用」摆出来：列表行的按钮默认悬停才显形，气泡是浮层、要一眼看到能做什么。
+     M-348 起外面那格是 200px 弹性列，气泡里收成内容宽、靠右贴边。 */
+  .rsbox .srow-act {
+    flex: 0 0 auto;
+    margin-left: auto;
+    opacity: 1; pointer-events: auto;
+  }
+  .hint.bad { color: var(--danger); }
+  .catlist { padding: var(--sp-2) 0; }
+  .catbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+  .catbar .hint { font-size: var(--fs-12); color: var(--text-3); margin-left: auto; }
+  /* 分类页的下拉框（M-187）：宽度跟着选项文字走，四字「纯音乐 / 未分类」整句看得见，
+     右边给原生箭头留位置不压字；行高与别的列都不受影响 */
+  .catbar > .select { width: auto; min-width: 6.5em; max-width: 11em; padding-right: var(--sp-6); }
+  .catlist .srow-when { flex: 0 0 auto; max-width: none; text-align: right; }
+  .catlist .srow-when .select { width: auto; min-width: 6.5em; max-width: 11em; padding-right: var(--sp-6); }
+  /* 分类页的行没有「原视频」，那一格空着只会白占 200px、窄窗口把整行顶出横向滚动（M-187） */
+  .catlist .srow-video:empty { display: none; }
+  /* 窄窗口（约 620）时这行有 28 + 封面 40 + 按钮 116 + 下拉 96 共 280 固定宽，
+     歌名那一格让出组件层 160 的下限，靠省略号收，别把整行顶出去 */
+  @container (max-width: 620px) {
+    .catlist .srow-main { min-width: 0; }
+  }
+  /* 窄档（M-348 起行尾只有 3 枚 36 按钮 = 116，任何宽度都塞得下，不再藏按钮）：
+     序号与时长两列整列不渲染（播放条和宽档都有），歌名这才回到宽档 160 的下限。 */
+  @container (max-width: 620px) {
+    /* 歌行的序号与时长整列不生成（player.js 的 srow() 窄档直接不拼这两段），
+       表头这两格跟着一起收，否则「#」会压在封面上、标题列错位 */
+    .list .srow-idx, .list .srow-when,
+    .list-head > .lh-idx, .list-head > .lh-dur { display: none; }
+    /* 歌卡抽屉那排同理（M-261）：窄档卡片封面只剩约 166，五枚 28 + 四道 12 的缝要 188，
+       整排会顶出封面右侧被裁掉。只留点赞 / 投币 / 更多三枚（3×28 + 2×12 = 108），
+       喜欢与加入歌单在播放条、详情里有入口。 */
+    .song-card-acts .song-card-act[data-card-act="like"],
+    .song-card-acts .song-card-act[data-card-act="pladd"] { display: none; }
+    /* M-296：只剩三枚时按三格等分算边长（组件层默认按五格算，这里覆盖） */
+    .song-card-acts { --act-size: min(28px, calc((100% - 2 * var(--sp-1)) / 3)); }
+  }
+  /* M-296：再窄连一枚 24 的正方按钮都放不下——封面只剩五十几像素，扣掉左右各 8 的
+     内距可用只有三十几，一枚 24 + 一道 4 的缝就要 28，五枚要 5×24 + 4×4 = 136。
+     与其缩成 7px 的点点、顶不到命中框下限，不如整排不画：点赞 / 投币 / 喜欢 /
+     加入歌单 / 更多在播放条与详情里都有入口。 */
+  @container (max-width: 480px) {
+    .song-card-acts { display: none; }
+  }
+  /* 首页：B 站热歌榜 */
+  .rkbar {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
+  .rknav { display: flex; gap: var(--sp-2); }
+  .rkheat { font-size: var(--fs-11); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sepline {
+    padding: var(--sp-3) var(--sp-4) var(--sp-2); font-size: var(--fs-11);
+    color: var(--text-4); border-bottom: 1px solid var(--line);
+  }
+  /* 推荐页（M-203）：一页两段、整页左对齐——上「精选推荐」（新歌速递 + 音乐榜各约 380 并排），
+     下「音乐区分类」（一张通栏卡：标签 + 这一栏的榜）。卡片定高，多出来的行在卡里滚，
+     不再有「查看全部」按钮、也不跳二级页 */
+  .home {
+    /* M-240：右侧内距减掉滚动条槽那 8px（.list 的 scrollbar-gutter 稳定占位），
+       这样正文右缘和顶栏账号块的右缘落在同一条竖线上 */
+    padding: var(--sp-4) calc(var(--sp-4) - 8px) var(--sp-4) var(--sp-4);
+    display: flex; flex-direction: column; gap: var(--sp-4);
+    align-items: stretch;
+  }
+  .home-sec-title {
+    font-size: var(--fs-13); font-weight: 600; color: var(--text-2);
+    margin-bottom: var(--sp-2);
+  }
+  /* 小卡网格（M-208 引入，M-234 取消每行张数上限）：卡宽固定 300、卡距 16，
+     每行放几张完全由可用宽度算出来（auto-fill）——宽了多放一张、窄了少放，一律从左往右排，
+     卡片不拉伸去铺满整行。不再写 1130 / 816 那种按列数降级的断点：
+     1440 内容区能放 4 张，以前被硬卡在 3 张、右边空一截。整页不设宽度上限，用多少排多少 */
+  .home-grid {
+    /* M-500：卡宽也跟着界面缩放走——只放大字不放大卡，120 档下卡头标题会被挤成竖排 */
+    display: grid; grid-template-columns: repeat(auto-fill, calc(300px * var(--ui-scale)));
+    justify-content: start; gap: var(--sp-4);
+    align-items: start;
+  }
+  /* 再窄连一张 300 都放不下时让卡跟着缩，别顶出窗口（内容区 < 300 → app < 500） */
+  @container (max-width: 500px) {
+    .home-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* 每张卡正好 5 行、一屏装下，卡里不滚（M-208） */
+  .home-card { display: flex; flex-direction: column; }
+  /* 卡头右侧的「全部」（M-212）：纯文字按钮，无边框无底色，悬停只变深；
+     音乐榜那张卡头右边本来就有上一期/下一期，两者一起收进 .card-head-acts 靠右排 */
+  .card-head-acts { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--sp-2); flex: 0 1 auto; min-width: 0; }
+  .card-split-all {
+    border: 0; background: none; padding: 0;
+    font-family: inherit; font-size: var(--fs-13); font-weight: 400; line-height: 1;
+    color: var(--text-3); cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+  }
+  .card-split-all:hover { color: var(--text); }
+  /* 全量列表（M-212）：一条返回栏 + 整页可滚的行，行样式与卡内精简行同一套 */
+  .all-bar {
+    display: flex; align-items: center; gap: var(--sp-3);
+    min-height: var(--row-h-lite); padding: 0 var(--sp-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .all-back {
+    border: 0; background: none; padding: 0;
+    font-family: inherit; font-size: var(--fs-13); line-height: 1;
+    color: var(--text-3); cursor: pointer; white-space: nowrap; flex: 0 0 auto;
+  }
+  .all-back:hover { color: var(--text); }
+  .all-title {
+    font-size: var(--fs-13); font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .all-count { margin-left: auto; font-size: var(--fs-12); color: var(--text-4); white-space: nowrap; }
+  .all-list { display: flex; flex-direction: column; gap: var(--row-gap); padding: var(--sp-3) var(--sp-2); }
+  .all-list > .lrow { margin-inline: 0; }
+  /* 卡里的精简行：序号 24 + 封面 28 + 歌名歌手 + 一个数字，行高 46，
+     没有原视频 / UP 主 / 时长（M-199：卡窄了以后一屏能多看几条）。
+     M-209：歌名列吃满剩余宽度（长歌名照旧省略号），播放量 margin-left:auto 顶到行尾，
+     右缘永远落在卡右缘 -16，位数多少都不左右晃（M-199「紧跟内容」那版被这条顶掉）。
+     行的左右内距 8 + 外边距 8 = 从卡左缘起 16，正好跟卡头文字同一条竖线；
+     外边距留着是为了悬停底色左右各内缩 8，不顶到卡片内壁 */
+  .lrow {
+    display: flex; align-items: center; gap: var(--sp-2);
+    min-height: var(--row-h-lite); padding: var(--sp-1) var(--sp-2);
+    margin-inline: var(--sp-2); border-radius: var(--r-1);
+    color: var(--text); cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .lrow + .lrow { margin-top: var(--row-gap); }
+  .lrow:hover { background: var(--bg-hover); }
+  .lrow.is-current { background: var(--bg-layer); box-shadow: var(--shadow-row); }
+  .lrow-idx {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    flex: 0 0 24px; width: 24px;
+    gap: 4px; height: 28px; font-size: var(--fs-11); color: var(--text-3);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  /* 带名次的那张（音乐榜）左边留出「名次 + 升降」的位子（M-209：62 → 32，
+     名次「10」+「↑18」挤得下，不压封面）；名次贴左，有没有箭头左边缘都在一条线上 */
+  .lrow.has-rank .lrow-idx {
+    flex: 0 0 32px; width: 32px;
+    justify-content: flex-start; gap: 0;
+  }
+  /* 名次固定占 13（两位数字也放得下），后面紧跟箭头，32 刚好塞满「10↑18」 */
+  .lrow.has-rank .lrow-idx .num { min-width: 13px; }
+  .lrow-play {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    border: 0; padding: 0; border-radius: var(--r-full);
+    background: transparent; color: var(--text-2); cursor: pointer;
+  }
+  .lrow-play svg { width: 10px; height: 12px; fill: currentColor; }
+  .lrow:hover .lrow-play { display: flex; }
+  .lrow:hover .lrow-idx .num,
+  .lrow:hover .lrow-trend { visibility: hidden; }
+  .lrow-trend { font-size: var(--fs-11); font-variant-numeric: tabular-nums; }
+  .lrow-trend.up { color: var(--danger); }
+  .lrow-trend.down { color: var(--success); }
+  .lrow-art { position: relative; flex: 0 0 calc(28px * var(--ui-scale)); }
+  .lrow-art img {
+    display: block; width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale)); border-radius: 6px;
+    object-fit: cover; background: var(--bg-input);
+  }
+  /* M-211：没有名次列的卡（新歌速递 + 8 张分类卡），悬停的 ▶ 盖在封面正中：
+     28×28 半透明黑底 + 白三角，跟行底色一起出现；点了就播 */
+  .lrow-art .lrow-play {
+    border-radius: var(--r-1);
+    background: var(--bg-scrim); color: var(--text-on-scrim);
+  }
+  .lrow-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .lrow-name {
+    font-size: var(--fs-13); line-height: 1.35; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lrow.is-current .lrow-name { color: var(--accent-raw); font-weight: 600; }
+  .lrow-sub {
+    /* M-292：这行现在是「徽标 + 名字」，用 flex 让图标和字同一行居中、长名字只省略字 */
+    display: flex; align-items: center; min-width: 0;
+    font-size: var(--fs-11); color: var(--text-3);
+    overflow: hidden; white-space: nowrap;
+  }
+  .lrow-num {
+    /* M-209：播放量贴行尾（margin-left:auto），位数变化不左右晃 */
+    flex: 0 0 auto; margin-left: auto; display: flex; align-items: center;
+    font-size: var(--fs-11); color: var(--text-3); white-space: nowrap;
+  }
+  /* 行尾那个「＋」只在悬停时冒出来，平时不占视觉 */
+  .lrow-add {
+    display: none; border: 0; padding: 0 var(--sp-1); background: transparent;
+    font-size: var(--fs-12); line-height: 1; color: var(--text-3);
+    cursor: pointer; border-radius: var(--r-1);
+  }
+  .lrow:hover .lrow-add { display: inline-block; }
+  .lrow-add:hover { color: var(--text); background: var(--bg-hover); }
+  /* 卡里的行：缝隙交给容器 gap，行自己不带外边距（组件层 .list .card-body > * 那条
+     会给非 .srow 的孩子补 12px 上边距，首页这里要的是紧凑的 2px） */
+  .home .card-list {
+    display: flex; flex-direction: column; gap: var(--row-gap);
+    padding: var(--sp-2) 0;
+  }
+  .home .card-list > *:not(.srow) { margin-block: 0; }
+  /* 导入页底部的动作条（M-198：上下留白 12 → 16，跟卡片区段同口径） */
+  .impfoot { display: flex; gap: var(--sp-2); padding: var(--sp-4); flex-wrap: wrap; }
+  /* 动作按钮贴着它的输入区，不往卡片右上角跑；换行时也只会落到输入框下面 */
+  .impfoot.end { justify-content: flex-end; }
+  .impfoot .btn { flex: 0 0 auto; }
+  .impfoot .input { flex: 1 1 200px; }
+  /* M-432：匹配结果底部的动作条——左边写勾了几首，右边是建单按钮 */
+  .impbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-3); flex-wrap: wrap;
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid var(--line);
+  }
+  .impbar-n { color: var(--text-3); font-size: var(--fs-13); }
+  .impbar .btn { flex: 0 0 auto; }
+  .seg { margin: var(--sp-3) var(--sp-4) 0; }
+  .txtwrap { padding: var(--sp-3) var(--sp-4); }
+  .txtwrap textarea { width: 100%; min-height: 132px; resize: vertical; }
+  .row.imp .th {
+    width: 34px; height: 34px; flex: 0 0 auto;
+    border-radius: 6px; object-fit: cover; background: var(--bg-input);
+  }
+  .row.imp .th.noimg { display: block; }
+  .row .cd { flex: 0 0 auto; color: var(--text-4); font-size: var(--fs-11); font-variant-numeric: tabular-nums; }
+  /* 导入结果：上面是原歌单里的歌名，下面是 B 站找到的那首 */
+  .row.imp { align-items: flex-start; }
+  .row.imp .ip { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+  .row.imp .ip1 { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+  .row.imp .ot {
+    font-size: var(--fs-13); font-weight: 600; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .row.imp .oa {
+    flex: 0 0 auto; max-width: 30%; font-size: var(--fs-11); color: var(--text-3);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .row.imp .ip2 { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+  .row.imp .th.sm { width: 22px; height: 22px; border-radius: 6px; }
+  .row.imp .mt {
+    flex: 0 1 auto; min-width: 0; font-size: var(--fs-12); color: var(--text-2);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .row.imp .mt.mut { color: var(--text-4); }
+  .row.imp .mu {
+    flex: 0 1 auto; min-width: 0; max-width: 26%; font-size: var(--fs-11); color: var(--text-3);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  /* 行内改名 */
+  .c-title input.rn {
+    flex: 1 1 auto; min-width: 0;
+    font: inherit; font-size: var(--fs-13); color: var(--text);
+    background: var(--bg-input); border: 1px solid var(--accent);
+    border-radius: var(--r-1); padding: 0 var(--sp-1); outline: none;
+  }
+  /* ── 任务进度条（导入建歌单时用） ── */
+  .job {
+    flex: 0 0 auto; display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-layer);
+    font-size: var(--fs-12); color: var(--text-2);
+  }
+  .job .jt { flex: 0 0 auto; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .job .jb { flex: 1 1 auto; height: 5px; border-radius: 6px; background: var(--bg-active); overflow: hidden; }
+  .job .jb i { display: block; height: 100%; width: 0; background: var(--accent-raw); transition: width .18s linear; }
+  .job .jn { flex: 0 0 auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  /* M-459：读取页第一排的进度条——和上面那条任务条同一套视觉，宽度自己吃 */
+  .impbar.top { border-top: 0; border-bottom: 1px solid var(--line); }
+  .shotprog {
+    flex: 1 1 160px; min-width: 120px;
+    display: flex; align-items: center; gap: var(--sp-2);
+    font-size: var(--fs-12); color: var(--text-2);
+  }
+  .shotprog .sb { flex: 1 1 auto; height: 5px; border-radius: 6px; background: var(--bg-active); overflow: hidden; }
+  .shotprog .sb i { display: block; height: 100%; width: 0; background: var(--accent-raw); transition: width .18s linear; }
+  .shotprog .sn { flex: 0 0 auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  /* M-461：「导入 / 读取」放到标题下面并放大（原来挤在页头右边太小，用户说看不见） */
+  .imp-tabs {
+    display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .imp-tab {
+    border: 1px solid var(--line); background: var(--bg-field); color: var(--text-2);
+    cursor: pointer; font-family: inherit; font-size: var(--fs-14);
+    padding: 8px var(--sp-4); border-radius: 10px;
+  }
+  .imp-tab:hover { color: var(--text); border-color: var(--line-strong); }
+  .imp-tab.is-on { background: var(--bg-active); color: var(--text); font-weight: 600; border-color: transparent; }
+  .imp-tab-n {
+    margin-left: var(--sp-2); font-size: var(--fs-12); font-weight: 400;
+    color: var(--text-3); background: var(--bg-card); border-radius: var(--r-full); padding: 0 var(--sp-2);
+  }
+  /* M-461：一种来源一张有底色的卡片，四张之间留 12 的缝，别糊成一片白 */
+  .impcards { display: flex; flex-direction: column; gap: var(--sp-3); padding: 0 var(--sp-4) var(--sp-4); }
+  .impcard {
+    background: var(--bg-field); border: 1px solid var(--line);
+    border-radius: 10px; padding: var(--sp-4);
+  }
+  .impcard-h { margin-bottom: var(--sp-3); }
+  .impcard .impfoot { padding: 0; }
+  .impcard .txtwrap { padding: 0; }
+  /* 读取列表里播放量跟在 UP 名右边，跟歌行同一套 .card-views */
+  .row.imp .ip2 .card-views { margin-left: var(--sp-2); }
+
+  /* M-504：缓存面板（.cachecard / .crow）随弹层一起搬进音乐设置页，这里不再需要 */
+
+  /* M-504：用户要两组歌单标题「上面的边距变成 0」——只在本模块收口，
+     不动组件层 .nav-sec + .nav-group 的通用间距（别的模块还按全局走）。 */
+  #plGroup, #catGroup { margin-top: 0; }
+
+  /* 窄宽度：620 上下还放得下，再窄也不会塌——音量横条 M-578 起已经不占位置了，
+     播放条本身由组件层的容器查询接管，不会横滚 */
+
+  /* 窄宽度（M-184）：顶栏收窄、账号只留头像，搜索框吃掉剩下的宽度 */
+  @container (max-width: 700px) {
+    .topAcct #acctName { display: none; }
+    .topSearch { max-width: none; }
+    /* 窄窗口标题行只剩一条缝：来源网址这会儿只会挤出「http…」几个点，干脆不显（M-195） */
+    .hd .pl-src { display: none; }
+  }
+
+  /* 歌单页头换行（M-352 返修）：一行放不下封面 92 + 标题 + 四颗按钮（286）——
+     620 档实测按钮右缘越出面板 38px、标题被压到按钮底下。窄档让按钮单独占一行贴左，
+     第一行只留封面和标题，封面顶上不再有东西压着 */
+  @container (max-width: 700px) {
+    .hd { flex-wrap: wrap; row-gap: var(--sp-2); }
+    .hd .info { min-width: 0; }
+    .hd .acts { flex: 1 1 100%; justify-content: flex-start; }
+    /* M-520：窄窗封面收一档，别把标题挤成一条缝 */
+    .pl-hd .collage { width: 120px; height: 120px; }
+  }
+
+  [hidden] { display: none !important; }
+
+  button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+  /* M-316 / M-353：有声书卡——B 站那种宽大卡。封面 16:9 撑满卡宽，
+     卡上只留居中那枚播放钮和右下角时长；没有黑渐变、没有播放量一行。
+     标题最多两行，下面一行左边 UP 名、右边「添加」（这一页的主要作用是挑书，不是起播） */
+  .song-card.is-ab .song-card-cover { aspect-ratio: 16 / 9; }
+  .song-card.is-ab .song-card-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: clamp(28px, 26%, 40px); height: auto; aspect-ratio: 1; margin: 0; padding: 0;
+    border: 0; border-radius: 50%;
+    background: var(--bg-layer); color: var(--text);
+    box-shadow: var(--shadow-pop);
+    opacity: .94; cursor: pointer;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  .song-card.is-ab .song-card-play:hover { opacity: 1; }
+  .song-card.is-ab .song-card-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .song-card.is-ab .song-card-play .song-card-playico { width: 16px; height: 16px; }
+  .song-card.is-ab .song-card-durbadge {
+    position: absolute; right: var(--sp-2); bottom: var(--sp-2);
+    display: inline-block; height: 18px; line-height: 18px;
+    padding: 0 var(--sp-1); border-radius: var(--r-1);
+    background: var(--bg-scrim); color: var(--text-on-scrim);
+    font-size: var(--fs-11); font-variant-numeric: tabular-nums;
+  }
+  .song-card.is-ab .song-card-name {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    white-space: normal; overflow: hidden; line-height: 1.45;
+  }
+  .song-card.is-ab .song-card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-2); min-width: 0;
+  }
+  /* M-363：UP 徽标 + 播放量并成一组，跟着左对齐；UP 名先省略，播放量不收缩，右端「添加」钉住不动 */
+  .song-card.is-ab .song-card-meta .card-by {
+    display: flex; align-items: center; gap: var(--sp-2); min-width: 0;
+  }
+  .song-card.is-ab .song-card-meta .card-by > .fbadge { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  .song-card.is-ab .song-card-meta .fbadge { min-width: 0; overflow: hidden; }
+  .song-card.is-ab .song-card-meta .card-views { flex: 0 0 auto; overflow: hidden; }
+  .song-card.is-ab .ab-add { flex: 0 0 auto; }
+  /* 已添加：退回灰底一档，还能看出是那颗按钮，但点不动了 */
+  .song-card.is-ab.is-added .ab-add { background: var(--bg-field); color: var(--text-3); border-color: transparent; }
+</style>
+</head>
+<body class="mod-body" data-shell-nav="side">
+<div class="app">
+  <div class="main">
+    <div class="mod-side">
+      <div class="mod-side-scroll">
+      <nav class="nav" id="sideNav">
+        <!-- M-502：用户说「发现」那个小标题多余，删掉；首页/精选两条照旧 -->
+        <!-- M-235：小房子挪到最上面这条「首页」，原来的「推荐」改名「精选」并换了个星芒图标 -->
+        <button class="nav-item is-current" data-view="home">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 7.2 8 3l5.2 4.2V13a.8.8 0 0 1-.8.8H3.6a.8.8 0 0 1-.8-.8z"/><path d="M6.4 13.8V9.6h3.2v4.2"/></svg>
+          <span class="nav-item-name">首页</span>
+        </button>
+        <button class="nav-item" data-view="pick">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.3 2.4l1.1 2.8 2.8 1.1-2.8 1.1-1.1 2.8-1.1-2.8-2.8-1.1 2.8-1.1z"/><path d="M12.2 9.4l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/><path d="M3.3 11.3l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/></svg>
+          <span class="nav-item-name">精选</span>
+        </button>
+        <!-- M-203：音乐区并进推荐页，原来「发现」组里那条「音乐区排行」入口撤掉了 -->
+
+        <!-- M-205：这里原来是一行「我的音乐」小标题，用户说多余，改成一条 1px 极浅横线分界 -->
+        <div class="mod-side-hr" role="separator" aria-hidden="true"></div>
+        <button class="nav-item" data-view="like">
+          <!-- M-539：用户「把我喜欢音乐的 svg 改实心」——心形换成实心路径，fill 走 currentColor、不再描边 -->
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="nav-ic-solid" style="fill: currentColor; stroke: none"><path d="M8 13.35S2.65 10.08 2.65 6.62A2.86 2.86 0 0 1 8 5.05a2.86 2.86 0 0 1 5.35 1.57c0 3.46-5.35 6.73-5.35 6.73z"/></svg>
+          <span class="nav-item-name">我喜欢的音乐</span>
+        </button>
+        <!-- M-379：听书——跟「我喜欢的音乐」同一套导航项（左边图标 + 名字），点进去是列表行。
+             它不是歌单行：不进「我的歌单」列表、没有删除/改名；数据仍承载在唯一一本 kind:'audio' 的固定歌单上 -->
+        <button class="nav-item" data-view="listen">
+          <!-- M-382：用户说「额外听书模块 图标改成之前那本书的图标」，搬回 M-316 有声书那条的书图标（耳机 icon 只在加歌面板里用） -->
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 3.2h4.1a1.1 1.1 0 0 1 1.1 1.1v8.5a1.1 1.1 0 0 0-1.1-1.1H2.8z"/><path d="M13.2 3.2H9.1A1.1 1.1 0 0 0 8 4.3v8.5a1.1 1.1 0 0 1 1.1-1.1h4.1z"/></svg>
+          <span class="nav-item-name">听书</span>
+        </button>
+
+        <div class="nav-secrow">
+          <button class="nav-sec" id="secPl" aria-expanded="true" aria-controls="plGroup">
+            <svg class="nav-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 4h6.2M2.4 8h6.2M2.4 12h6.2"/><path d="M12.4 3v5.2"/><circle cx="12.4" cy="11.4" r="1.5"/></svg>
+            <span>我的歌单</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+          </button>
+          <button class="nav-add" id="plNew" type="button" title="新建歌单" aria-label="新建歌单">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.6v6.8M2.6 6h6.8"/></svg>
+          </button>
+        </div>
+        <div class="nav-group" id="plGroup"></div>
+
+        <button class="nav-sec" id="secCat" aria-expanded="true" aria-controls="catGroup">
+          <svg class="nav-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 4h6.2M2.4 8h6.2M2.4 12h6.2"/><path d="M12.4 3v5.2"/><circle cx="12.4" cy="11.4" r="1.5"/></svg>
+          <span>特殊歌单</span>
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+        </button>
+        <div class="nav-group" id="catGroup"></div>
+      </nav>
+      </div>
+      <!-- M-504：用户要「导入和分类保持之前那样固定底部」——这两条从列表里退回贴底那一组
+           （.mod-side-foot 在 .mod-side-scroll 外面，列表滚它不滚，沿用 components.css 的现成样式）；
+           「缓存」那条不再留侧栏，功能整块搬进音乐模块设置页的「缓存与存储」。 -->
+      <div class="mod-side-foot">
+        <button class="nav-item" id="importShot" type="button" title="导入歌单">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.4V3.4"/><path d="M5.3 6.1 8 3.4l2.7 2.7"/><path d="M3 11.6v1a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-1"/></svg>
+          <span class="nav-item-name">导入歌单</span>
+        </button>
+        <!-- M-299：歌单分类跟导入歌单同一组、紧跟其后（用户当时定的位置不变） -->
+        <button class="nav-item" data-view="cat" type="button" title="歌曲分类">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.8" y="2.8" width="4.4" height="4.4" rx="1"/><rect x="8.8" y="2.8" width="4.4" height="4.4" rx="1"/><rect x="2.8" y="8.8" width="4.4" height="4.4" rx="1"/><rect x="8.8" y="8.8" width="4.4" height="4.4" rx="1"/></svg>
+          <span class="nav-item-name">歌曲分类</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rightcol" id="rightcol">
+      <!-- 顶栏（M-184）：左搜索、右账号，从侧栏右缘铺到模块最右；搜索回车就跳搜索页 -->
+      <div class="topbar">
+        <div class="topSearch">
+          <!-- M-224：放大镜进框内左边（纯图标、不占位、不可点），框外那只按钮删了 -->
+          <svg class="q-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.2"/><path d="M10.4 10.4 13.6 13.6"/></svg>
+          <input class="input" type="text" id="topQ" placeholder="搜索" autocomplete="off" aria-label="搜索">
+        </div>
+        <div class="sideAcct topAcct">
+          <!-- M-559：不写 data-on 当默认值——真值（登录态）由 player.js 的 sideAcct 问回来再画 -->
+          <button class="acct is-pending" id="acctBtn" type="button" title="正在读取登录状态">
+            <img id="acctImg" alt="" hidden>
+            <span class="glyph" id="acctGlyph" aria-hidden="true">B</span>
+          </button>
+          <button class="acct-nm is-pending" id="acctName" type="button" title="正在读取登录状态"></button>
+          <div class="acctPop" id="acctPop" hidden>
+            <div class="ap-hd">
+              <img id="apImg" alt="" hidden>
+              <span class="ap-nm" id="apName">未登录 B 站</span>
+            </div>
+            <button class="ap-row" id="apLogin" type="button">登录 B 站</button>
+            <button class="ap-row danger" id="apOut" type="button" hidden>退出账号</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane">
+      <!-- M-456：页头 + 表头 + 歌行装在同一个滚动容器里，整页一起滚（顶栏在上面，不跟滚） -->
+      <div class="page" id="page">
+      <div class="head" id="head"></div>
+      <div class="job" id="job" hidden>
+        <span class="jt" id="jobTxt">正在加歌</span>
+        <span class="jb"><i id="jobFill"></i></span>
+        <span class="jn" id="jobNum">0/0</span>
+      </div>
+      <div class="toolbar" id="toolbar" hidden></div>
+      <div class="list-head" id="thead" hidden>
+        <div class="lh-idx">#</div>
+        <div class="lh-art"></div>
+        <div class="lh-main">歌名 / 歌手</div>
+        <div class="lh-act"></div>
+        <div class="lh-dur">时长</div>
+      </div>
+      <div class="list" id="list"></div>
+      </div>      <!-- M-357：有声书的「第几 P」条。这是列表里「正在放那一行」的行尾一格（player.js 的 abPickSync
+           每回合把它插到该行 .srow-act 后面），只有「正在放的是多P 长音频」时才显示，跟入口无关。
+           宽窗显示「第 3 P · 集名」，窄窗收成「P3 ▾」；点开是那一集的名字、时长列表。 -->
+      <div class="ab-pick" id="abPick" hidden>
+        <button class="ab-pick-btn" id="abPickBtn" type="button" aria-haspopup="listbox" aria-expanded="false" title="选择第几 P">
+          <span class="ab-pick-n" id="abPickN">第 1 P</span>
+          <span class="ab-pick-t" id="abPickT"></span>
+          <svg class="ab-pick-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
+        <div class="ab-pick-pop" id="abPickPop" hidden>
+          <div class="ab-pick-hd" id="abPickH"></div>
+          <div class="ab-pick-list" id="abPickList" role="listbox" aria-label="选择分P"></div>
+        </div>
+      </div>
+      <!-- M-371：这一集的 AI 字幕入口。跟「第 N P」条摆在同一格（行尾），但它**不跟着 hover 淡出**——
+           不 hover 也看得见这一集是有字幕、没字幕、还是得先登录；点开是 420 宽的句子列表弹层。 -->
+      <div class="sub-pick" id="subPick" hidden>
+        <button class="sub-pick-btn" id="subBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="sub-pick-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16"/><path d="M4 12h10"/><path d="M4 17.5h13"/></svg>
+          <span id="subBtnT">字幕</span>
+        </button>
+        <div class="sub-pop" id="subPop" hidden role="dialog" aria-label="这一集的 AI 字幕">
+          <div class="sub-hd" id="subHd"></div>
+          <div class="sub-find"><input class="input sub-inp" id="subQ" type="search" placeholder="搜这一集的字幕" autocomplete="off" aria-label="搜索字幕"></div>
+          <div class="sub-list" id="subList" role="list"></div>
+          <div class="sub-foot" id="subFoot" hidden><button class="sub-retry" id="subRetry" type="button">重试</button></div>
+        </div>
+      </div>
+      <!-- M-390：整本全文入口，摆在「字幕」右边，样式/三态跟字幕一致。
+           用户口径：字幕和全文都只属于「听书」这个栏目，正常歌单不出现（player.js 里按 S.view 判断）。
+           点开是 420 宽面板：上面搜整本，下面按集续读（滚到底再要下一页/下一集），读取时底部一条进度。 -->
+      <div class="sub-pick tr-pick" id="trPick" hidden>
+        <button class="sub-pick-btn" id="trBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <svg class="sub-pick-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v12H7.5A2.5 2.5 0 0 1 5 16.5z"/><path d="M8 8h6"/><path d="M8 11.5h6"/></svg>
+          <span id="trBtnT">全文</span>
+        </button>
+        <span class="tr-chip" id="trExpChip" hidden></span>
+        <div class="sub-pop tr-pop" id="trPop" hidden role="dialog" aria-label="听书全文">
+          <div class="sub-hd" id="trHd"></div>
+          <div class="sub-find"><input class="input sub-inp" id="trQ" type="search" placeholder="搜整本全文" autocomplete="off" aria-label="搜索全文"></div>
+          <div class="tr-acts">
+            <button class="sub-retry tr-act" id="trExpBtn" type="button">导出全文字幕</button>
+            <button class="sub-retry tr-act" id="trExpM" type="button">模型导出文字（不准）</button>
+          </div>
+          <div class="sub-list tr-list" id="trList" role="list"></div>
+          <!-- M-445：点某一 P 不再就地展开，而是翻到这一页（跟「字幕」那页一样：一句一行、滚到底续读） -->
+          <div class="tr-view" id="trView" hidden>
+            <div class="tr-view-hd">
+              <button class="sub-retry tr-back" id="trBack" type="button">‹ 全部 P</button>
+              <span class="tr-view-t" id="trViewT"></span>
+            </div>
+            <div class="sub-list tr-list tr-lines" id="trLines" role="list"></div>
+          </div>
+          <div class="tr-note" id="trNote" hidden></div>
+          <div class="tr-bar" id="trBar" hidden><i id="trBarIn"></i></div>
+        </div>
+      </div>
+      </div>
+      <!-- 首页那枚「换一换」（M-288）：卡片块现在顶满内容最大宽度，按钮不再挤在网格里，
+           而是贴在内容块右侧的空白里（`.home-rail` 绝对定位在 .rightcol 上，JS 算位） -->
+      <div class="home-rail" id="homeRail" hidden></div>
+    </div>
+  </div>
+
+  <!-- M-266 / M-268：播放页整层。常驻在页面里（收起时滑到下面被裁掉，iframe 不搬不重载），
+       点播放条封面从播放条上沿往上抽出来；画面用内容区上限宽居中。 -->
+  <div class="play-clip" id="playClip" aria-hidden="true">
+    <div class="play-layer" id="playLayer">
+      <!-- M-491：封面模糊那一档的背景图（强调色档藏着），以及左右两枚角标 -->
+      <div class="play-bg" id="playBg" aria-hidden="true"></div>
+      <!-- M-497：左上「下潜」——样式照「我的歌单」右边那枚三角，点了收起整层（等同 Esc / 再点一次封面） -->
+      <button class="play-dive" id="playDive" type="button" aria-label="收起播放层" title="收起播放层">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 6l4.4 4.4L12.4 6"/></svg>
+      </button>
+      <div class="play-stage" id="playStage">
+        <!-- M-352：分P 选择已搬进有声书歌单（#abPick），这里只剩画面，不再有左边的分P 栏 -->
+        <div class="play-row" id="playRow">
+          <div class="play-box" id="playBox">
+          <!-- M-345：这里**不给** fullscreen 授权。给了之后 B 站画面里的全屏按钮会把整个界面顶掉
+               （它一进全屏，外壳和播放条全被压在下面，Esc 在跨域页里我们接不到，只能重启）。
+               播放层自己已经有展开/收起，不需要借它的全屏。 -->
+          <!-- M-347 第二道防线：沙箱。缺省给脚本、同源、表单、弹窗，**不给** allow-top-navigation
+               ——B 站想改顶层地址时浏览器自己就拒绝（点推荐、自动连播、广告位、活动页全算），
+               不靠我们逐条链接去补；内核那边还有 NavigationStarting 校验与自愈兜底。 -->
+          <iframe id="embedFrame" title="B 站播放画面" allow="autoplay" referrerpolicy="origin"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+          <!-- M-488：取流模式点封面看的就是它（封面大图，等比居中）；页面模式下永远藏着 -->
+          <img class="play-art" id="playArt" alt="" hidden>
+          <div class="play-shield" id="playShield" aria-hidden="true" hidden></div>
+          <!-- M-367：切视频时先盖住 B 站原页面，等皮肤注入好再淡出（见 player.js 的 maskBegin） -->
+          <div class="play-mask" id="playMask" aria-hidden="true" hidden><span class="play-mask-t" id="playMaskT"></span></div>
+          </div>
+          <!-- M-281 / M-298 / M-320：悬停按钮带（底部中间、距底 12），鼠标停在画面上才出来；
+               M-320 起挪进 .play-row（相对整个播放行居中，不跟着画面挪），皮走组件层 .media-pin-btn -->
+          <div class="play-hover" id="playHover" hidden>
+            <button class="media-pin-btn" id="playHoverOpen" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+              打开原视频
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- M-508：播放层底部那条频谱（铺满整条宽度；M-510 起光晕删除，开关只管画不画频谱） -->
+      <canvas class="play-spec" id="playSpec" aria-hidden="true"></canvas>
+      <!-- M-497：右上角三点键弹设置面板（背景两档 + 画面播放开关），替掉原来「点一下直接切背景」 -->
+      <button class="play-bgbtn" id="playBgBtn" type="button" aria-label="播放层设置" aria-haspopup="dialog" aria-expanded="false" title="播放层设置">
+        <svg class="pb-dots" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.4" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="8" cy="12.6" r="1.4"/></svg>
+      </button>
+      <div class="play-menu" id="playMenu" role="dialog" aria-label="播放层设置" hidden>
+        <div class="play-menu-sec">
+          <div class="play-menu-lab">背景</div>
+          <div class="play-menu-seg" id="segPlayBg2">
+            <button class="play-menu-opt" id="playBgAccent" type="button" data-playbg="accent" aria-pressed="false">强调色</button>
+            <button class="play-menu-opt" id="playBgCover" type="button" data-playbg="cover" aria-pressed="false">封面模糊</button>
+          </div>
+          <!-- M-539：用户要一个背景模糊度的数值框，默认 80px（原来写死 100） -->
+          <div class="play-menu-row" style="margin-top: var(--sp-2)">
+            <span class="play-menu-lab" id="playBlurLab">模糊</span>
+            <span>
+              <input class="play-menu-num" id="inpBgBlur" type="number" min="0" max="200" step="4" value="80"
+                     aria-labelledby="playBlurLab" title="封面模糊半径，0 最清楚、200 最糊；默认 80px">
+              <span class="play-menu-unit">px</span>
+            </span>
+          </div>
+        </div>
+        <div class="play-menu-sec">
+          <div class="play-menu-row">
+            <span class="play-menu-lab" id="playVidLab">画面播放</span>
+            <!-- M-539：开关改成下拉框，两个模式 + 悬浮一句话说明 -->
+            <select class="play-menu-select" id="selPlayVid" aria-labelledby="playVidLab"
+                    title="听歌模式：只听音乐，流畅稳定。视频模式：加载视频画面，加载没那么流畅。">
+              <option value="0" title="只听音乐，流畅稳定">听歌模式</option>
+              <option value="1" title="加载视频画面，加载没那么流畅">视频模式</option>
+            </select>
+          </div>
+          <p class="play-menu-note" id="playVidHint">只听音乐，流畅稳定。</p>
+        </div>
+        <div class="play-menu-sec">
+          <div class="play-menu-row">
+            <span class="play-menu-lab" id="playGlowLab">频谱</span>
+            <button class="switch" id="swSpecGlow" data-on="true" role="switch" aria-checked="true" aria-labelledby="playGlowLab"><span class="trk"></span><span class="dot"></span></button>
+          </div>
+          <p class="play-menu-note">
+            播放层底部那条跟着声音起伏的频谱。关掉就整条不画（<b>画布全空</b>），打开才出现竖条。
+          </p>
+        </div>
+        <div class="play-menu-sec">
+          <div class="play-menu-lab">脉冲强度</div>
+          <div class="play-menu-seg" id="segSpecPulse">
+            <button class="play-menu-opt" id="pulseOff" type="button" data-pulse="0" aria-pressed="false">关</button>
+            <button class="play-menu-opt" id="pulseLow" type="button" data-pulse="0.25" aria-pressed="false">弱</button>
+            <button class="play-menu-opt" id="pulseMid" type="button" data-pulse="0.45" aria-pressed="true">中</button>
+            <button class="play-menu-opt" id="pulseHigh" type="button" data-pulse="0.7" aria-pressed="false">强</button>
+          </div>
+          <p class="play-menu-note">
+            鼓点砸下来时整条往上抬一下，抬的是<b>显示高度</b>、不改数据。数字越大抬得越高；<b>关</b> 就只做限幅、不做抬升。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="playwarn" id="playWarn" hidden>
+    <span class="pw-t" id="playWarnTxt"></span>
+    <button class="pw-b" id="playWarnGo">重新下载</button>
+    <button class="pw-x" id="playWarnClose" title="关闭">✕</button>
+  </div>
+
+  <!-- M-475：播放列表面板（贴播放条上沿弹出；页面里只显示，不参与播放决策） -->
+  <div class="qpanel" id="qpanel" hidden>
+    <div class="qhead">
+      <button class="qtab is-on" id="qtabNow" type="button">当前播放<span class="qn" id="qNowN"></span></button>
+      <button class="qtab" id="qtabHist" type="button">历史播放</button>
+      <button class="icon-btn qx" id="qClose" title="关闭">✕</button>
+    </div>
+    <div class="qmode">
+      <button class="qpill" id="qMode" type="button" title="点一下切下一个播放模式"><span class="qi" id="qModeIco"></span><span id="qModeName">列表循环</span></button>
+      <span class="qon" id="qModeOn">已开启</span>
+    </div>
+    <div class="qlist" id="qList"></div>
+  </div>
+
+  <!-- M-492：歌单批量选择条；勾了歌才出现，固定贴着播放条上沿 -->
+  <div class="batchbar" id="plBatchBar" hidden>
+    <span class="bb-n" id="plBatchN">已选 0 首</span>
+    <button class="btn btn-ghost" id="plBatchAll" type="button">全选</button>
+    <button class="btn" id="plBatchTo" type="button">添加到歌单</button>
+    <button class="btn btn-danger" id="plBatchRm" type="button">从本歌单移除</button>
+    <button class="btn btn-ghost" id="plBatchCancel" type="button">取消</button>
+  </div>
+
+  <div class="player-bar" id="bar">
+    <div class="player-prog" id="pbar"><i id="pfill"></i></div>
+    <!-- 播放不可用时的那一句话（M-252）：盖在播放条上，不弹窗、不写日志 -->
+    <div class="player-note" id="barNote" hidden></div>
+    <!-- 播放条频谱（M-277）：12 根竖条，数据取自内核 24 段按比例重采样；绝对定位在 ♡ 左边，不参与 flex、不推按钮 -->
+    <div class="spec" id="specBar" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="player-left">
+      <img class="player-art" id="cover" alt="">
+      <!-- 加载中只在左边转一圈，不写「连接中」这类字（M-254） -->
+      <i class="player-spin" id="pSpin" hidden></i>
+      <div class="player-meta">
+        <!-- M-439：多P 的书，歌名左边挂一枚「第 N P」（跟全文面板那颗 .tr-badge 同套样式）；单 P 不出现 -->
+        <div class="player-trow">
+          <div class="player-name" id="title">未播放</div>
+        </div>
+        <!-- M-444 返修：播放量跟 UP 名同一行（第二行）、在名字右边；没有数字就整块不显示 -->
+        <div class="player-by"><span class="player-by-name" id="author"></span><span class="player-views" id="views" hidden></span></div>
+      </div>
+      <!-- 点赞 / 投币（M-272）：歌名右边，数字就在各自按钮右侧；中间仍是五枚 -->
+      <div class="player-vote">
+        <div class="vote-item">
+          <button class="srow-btn vote-btn" id="bLike" title="点赞" aria-label="点赞">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 9V5.6a2.6 2.6 0 0 0-2.6-2.6l-3.4 7.6v10h9.1a2 2 0 0 0 2-1.7l1.2-7a2 2 0 0 0-2-2.3z"/><path d="M8.5 20.6H6a2 2 0 0 1-2-2v-6.6a2 2 0 0 1 2-2h2.5"/></svg>
+          </button>
+          <span class="vote-n" id="likeNum">–</span>
+        </div>
+        <div class="vote-item">
+          <button class="srow-btn vote-btn" id="bCoin" title="投币" aria-label="投币">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2h4.8M9.6 12h4.8M12 9.2v6.4"/></svg>
+          </button>
+          <span class="vote-n" id="coinNum">–</span>
+        </div>
+      </div>
+    </div>
+    <div class="player-mid">
+      <button class="srow-btn" id="like" title="喜欢" aria-label="喜欢">
+        <svg class="ico-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>
+      </button>
+      <button class="srow-btn" id="prev" title="上一首" aria-label="上一首">
+        <svg viewBox="0 0 24 24"><path d="M19 5v14L9 12z"/><path d="M5 5v14"/></svg>
+      </button>
+      <button class="srow-btn" id="playBtn" title="播放 / 暂停" aria-label="播放 / 暂停">
+        <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+      </button>
+      <button class="srow-btn" id="next" title="下一首" aria-label="下一首">
+        <svg viewBox="0 0 24 24"><path d="M5 5v14l10-7z"/><path d="M19 5v14"/></svg>
+      </button>
+      <button class="srow-btn player-mode" id="playMode" title="播放模式：列表循环" aria-label="播放模式">
+        <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+      <!-- M-444 返修：「第 N P」从歌名左边挪到播放模式（播放顺序）右边 -->
+      <span class="player-pg" id="pgBadge" hidden></span>
+      <!-- M-426：音质档位那颗（高／普）删了——声音只由画面里的 B 站播放器出，音质在画面里自己选 -->
+    </div>
+    <div class="player-right">
+      <span class="player-time" id="cur">0:00</span>
+      <span class="player-time-sep">/</span>
+      <span class="player-time" id="dur">0:00</span>
+      <button class="srow-btn" id="addlib" title="加入歌单" aria-label="加入歌单">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+      <!-- M-475：播放列表（把内部播放顺序可视化，只显示不参与播放决策） -->
+      <button class="srow-btn" id="queue" title="播放列表" aria-label="播放列表">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.2 8.8 9 4 11.8z" fill="currentColor" stroke="none"/><path d="M10.8 9h9.2"/><path d="M4 14.6h16"/><path d="M4 20.2h16"/></svg>
+      </button>
+      <button class="srow-btn" id="share" title="复制链接" aria-label="复制链接">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+      </button>
+      <div class="music-vol player-vol">
+        <button class="srow-btn" id="mute" title="音量" aria-label="音量">
+          <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/></svg>
+        </button>
+        <!-- M-578：横条不再摆在播放条上，退成藏起来的数据源（值仍由它拿），真正的滑块在气泡里 -->
+        <input class="range" type="range" id="vol" min="0" max="100" value="100" aria-label="音量">
+      </div>
+    </div>
+  </div>
+
+  <!-- M-578：声音气泡——点喇叭弹出，一根竖向滑块按住上下拖；外观跟播放列表面板同一套 -->
+  <div class="volpop" id="volPop" hidden>
+    <div class="volpop-rail" id="volRail" role="slider" tabindex="0" aria-label="音量"
+         aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+      <i class="volpop-fill" id="volFill"></i>
+      <i class="volpop-knob" id="volKnob"></i>
+    </div>
+    <span class="volpop-num" id="volNum">100</span>
+    <button class="volpop-mute" id="volMute" type="button" title="静音" aria-label="静音">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/></svg>
+    </button>
+  </div>
+
+  <div class="scrim" id="plPickMask" hidden>
+    <div class="dialog plcard">
+      <div class="card-head"><span id="plPickTitle">加入歌单</span>
+        <button class="icon-btn" id="plPickClose" title="关闭">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="hint" id="plPickHint">加进哪个歌单？</div>
+        <div class="pllist" id="plPickList"></div>
+        <div class="plnew" id="plPickNew" hidden>
+          <input class="input" type="text" id="plPickNewName" autocomplete="off" placeholder="新歌单名字，比如：晚上开车听">
+          <button class="btn btn-primary" id="plPickNewOk">建好并加入</button>
+        </div>
+      </div>
+      <div class="card-foot">
+        <button class="btn" id="plPickCancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M-352：有声书的分P 选择改成歌单里那条「第几 P」悬浮条（#abPick），点书行直接续播，不再弹这个框 -->
+  <!-- M-319：听书记录。时间轴拖动条 + 明细，点一行就从那一秒接着听 -->
+  <div class="scrim" id="abLogMask" hidden>
+    <div class="dialog plcard">
+      <div class="card-head"><span>听书记录</span>
+        <button class="icon-btn" id="abLogClose" title="关闭">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="ablog-tl">
+          <input type="range" id="abLogSlider" min="0" max="0" value="0" step="1">
+          <div class="hint" id="abLogInfo"></div>
+        </div>
+        <div class="pllist" id="abLogList"></div>
+      </div>
+      <div class="card-foot">
+        <button class="btn btn-danger" id="abLogClear">清空记录</button>
+        <span class="ablog-spacer"></span>
+        <button class="btn" id="abLogCancel">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu" id="ctx" hidden></div>
+
+  <!-- M-504：原来这儿的「缓存与存储」弹层整块搬进了音乐模块设置页（settings.html），
+       侧栏那条入口一并撤掉，这里不再保留外壳 -->
+
+  <div class="scrim" id="bvMask" hidden>
+    <div class="dialog">
+      <div class="card-head"><span>换 BV 号</span>
+        <button class="icon-btn" id="bvClose" title="关闭">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="lbl" id="bvCur">现在这首</div>
+        <input class="input" type="text" id="bvNew" autocomplete="off" spellcheck="false" placeholder="新的 BV 号，比如 BV1xx411c7mD">
+        <div class="hint" id="bvHint">
+          换的是这首歌背后的视频：歌名、收藏、在歌单里的位置都不动，所有歌单一起换。
+          新的视频取不到信息就整体不动。
+        </div>
+      </div>
+      <div class="card-foot">
+        <button class="btn" id="bvCancel">取消</button>
+        <button class="btn btn-primary" id="bvOk">换源</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部提示条（M-257）：未登录这类一句话提示，能自己消失，也能手动关 -->
+  <div class="tipbar" id="tipTop" hidden>
+    <span class="tipbar-text" id="tipTopText"></span>
+    <button class="tipbar-x" id="tipTopX" type="button" title="关闭" aria-label="关闭">✕</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <!-- M-345（临时调试，验证完删）：真页面里每次下发「归零」都弹一条，看归零的时机对不对 -->
+  <div class="ztip" id="ztip" aria-hidden="true">
+    <div class="ztip-a" id="ztipA"></div>
+    <div class="ztip-b" id="ztipB"></div>
+  </div>
+</div>
+<script src="/design/sidebar.js"></script>
+<script src="videoau.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

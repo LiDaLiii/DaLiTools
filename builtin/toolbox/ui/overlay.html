@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>取词浮层</title>
+<link rel="stylesheet" href="/design/tokens.css" />
+<style>
+  /* 整窗透明，只有气泡是实心的：
+     一串英文配一个黑底气泡，贴在它原来的位置上，中间的空隙可以看见底下的界面。
+     注意窗口本身是「鼠标穿透」的，底下的东西照样点得动。
+
+     这一层压在任何程序（浅色网页、深色 IDE、白底文档）上，所以气泡刻意用绝对的黑底白字，
+     不跟随主题变量 —— 跟随了反而会在某些背景上看不清。逐行 ui-lint-ignore 说明这一点。 */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body {
+    font-family: var(--font-ui);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #stage { position: absolute; inset: 0; }
+
+  .ln {
+    position: absolute;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0 var(--sp-1);
+    background: #000; /* ui-lint-ignore 浮层压在任何程序上，气泡必须绝对黑底 */
+    color: #fff;      /* ui-lint-ignore 同上，绝对白字 */
+    font-size: var(--fs-12);
+    line-height: 1;
+    border-radius: var(--r-1);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); /* ui-lint-ignore 同上，暗描边让气泡在浅色背景上也有边界 */
+  }
+  /* 原文对照：灰一点，一眼看出这是英文 */
+  .ln.src { color: #b9c0cc; } /* ui-lint-ignore 同上，压黑底上的次级灰，主题灰会太暗 */
+
+  .empty {
+    position: absolute; left: var(--sp-1); top: var(--sp-1);
+    padding: var(--sp-1) var(--sp-2);
+    background: #000; /* ui-lint-ignore 浮层压在任何程序上，提示条必须绝对黑底 */
+    color: #d0d6e0;   /* ui-lint-ignore 同上，黑底上的正文灰 */
+    font-size: var(--fs-12);
+    line-height: 1.4;
+    border-radius: var(--r-1);
+  }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script src="/modules/toolbox/ui/ov.js"></script>
+</body>
+</html>

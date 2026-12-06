@@ -1,0 +1,20 @@
+{
+  "id": "_template",
+  "name": "模块模板",
+  "version": "0.1.0",
+  "icon": "模",
+  "entry": "ui/index.html",
+  "settings": "ui/settings.html",
+  "window": {
+    "kind": "normal",
+    "width": 520,
+    "height": 420,
+    "transparent": false,
+    "alwaysOnTop": false,
+    "clickThrough": false,
+    "decorations": true
+  },
+  "backend": { "cmd": "backend.js" },
+  "permissions": [],
+  "autostart": false
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>模块占位</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<style>
+  html, body { height: 100%; }
+  body {
+    display: grid; place-items: center;
+    background: var(--bg-base);
+    color: var(--text-3);
+  }
+  .box { text-align: center; display: flex; flex-direction: column; gap: var(--sp-2); align-items: center; }
+  .ico {
+    width: 52px; height: 52px; border-radius: var(--r-3);
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent-raw);
+    font-size: var(--fs-20); font-weight: 600;
+  }
+  h1 { margin: 0; font-size: var(--fs-16); color: var(--text); font-weight: 600; }
+  p { margin: 0; font-size: var(--fs-12); color: var(--text-4); }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ico" id="ico">·</div>
+  <h1 id="name">模块</h1>
+  <p>这里还没有内容 —— 开发中</p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var name = q.get('name') || '模块';
+  document.getElementById('name').textContent = name;
+  document.getElementById('ico').textContent = name.slice(0, 1);
+
+  function apply(t) {
+    document.documentElement.dataset.theme = (t === 'light' ? 'light' : 'dark');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('dali:theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') apply(saved);
+  else {
+    try {
+      if (window.parent && window.parent.document)
+        apply(window.parent.document.documentElement.dataset.theme);
+    } catch (e) {}
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'dali:theme') apply(e.data.theme);
+  });
+})();
+</script>
+</body>
+</html>

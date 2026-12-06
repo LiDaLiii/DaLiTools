@@ -1,0 +1,2473 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaLiTools</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../design/components.css">
+<script src="../design/accent.js"></script>
+<script src="../design/uiscale.js"></script>
+<script src="../design/modrail.js"></script>
+<script src="../design/modicons.js"></script>
+<style>
+  /* ═══ 外壳骨架：浅灰画布 + 白卡。颜色/字号/圆角/间距一律走 design/tokens.css ═══ */
+  html, body {
+    height: 100%; overflow: hidden;
+    /* 外壳最外层 = 四层里的第 1 层（--bg-page）。用 --bg-base 会让骨架和模块正文同色，
+       模块 iframe 铺满卡片后外面那圈也就看不见了（M-226 追加二）。 */
+    background: var(--bg-page);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--fs-13);
+  }
+
+  /* 浏览器默认给按钮 13.33px 的字，这里统一收进 token 档位 */
+  button { font-family: inherit; font-size: inherit; }
+
+  .app {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    background: var(--bg-page);
+    color: var(--text);
+    font-size: var(--fs-13);
+    overflow: hidden;
+  }
+
+  /* ══ 顶栏：整条可拖；右端窗口按钮平时无底色 ══
+     M-522（用户修正）：顶栏高度 = 34 的按钮区 + 原卡片上留白 --sp-2，两态恒定。
+     以前 34 只在 A 态，B 态卡片贴顶栏下沿（paneTop 43→34），切形态时整块往上顶、
+     看上去顶栏「变矮了」。现在把那段留白并进顶栏本身，.stage 上留白两态都是 0。 ══ */
+  .top {
+    /* M-538（用户「切换模式时模块先闪一下」）：顶栏两态都浮在内容之上，不再靠 flex 占位。
+       以前 A 态它是占位元素、B 态变 absolute 脱流，data-nav 一改内容就在同一帧里整体
+       上移 42.64px，之后 260ms 才走左右 —— 那一下就是用户看到的「闪」。
+       现在纵向位移交给 .stage 的 padding-top 过渡，和左右同一条时间轴。 */
+    height: calc(34px + var(--sp-2));
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center;
+    /* M-522 修订：顶栏底色跟着形态走——A 态 = 页面底（卡片是浮在 230 上的白块，本来就该分层），
+       B 态 = 卡片白（卡片满铺，顶栏跟它连成一片，不再上灰下白割一条硬线）；换形态时一路过渡。 */
+    background: var(--bg-page);
+    transition: background-color var(--nav-t) var(--nav-ease);
+    -webkit-app-region: drag;
+    user-select: none;
+  }
+  /* B 态跟模块内容同一档（--bg-base）：卡片满铺时顶栏和内容是一张纸，不再上白下灰。 */
+  /* M-522：B 态顶栏跟内容同色（浅 244 / 深 20）、交界不画线——「融合」是没有那条线。
+     上一版把顶栏压到 236 想靠色差托起选中块，用户看了说不用，选中块靠白底 + 小影 + 1px 边就够。 */
+  body[data-nav="top"] .top { background: var(--bg-base); }
+  .top-sp { flex: 1 1 auto; height: 100%; -webkit-app-region: drag; }
+  .wbtns { display: flex; align-items: stretch; -webkit-app-region: no-drag; }
+  .wbtn {
+    /* 按钮本身仍是 34 高，靠 .top 的 align-items:center 落在 42.64 的顶栏中线上。
+       别写成 height:100%——.top 的 align-items 是 center，.wbtns 不会被拉伸，
+       百分比会退化成内容高度（实测 16px，悬停底块和点击区一起缩水） */
+    width: 42px; height: 34px;
+    display: grid; place-items: center;
+    border: 0; background: transparent;
+    color: var(--text-2); cursor: pointer;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .wbtn:hover { background: var(--bg-hover); color: var(--text); }
+  .wbtn[data-on="true"] { color: var(--accent-raw); }
+  .wbtn[data-danger="true"]:hover { background: var(--danger); color: var(--text-invert); }
+
+  /* ══ 主体：左边窄栏（顶栏下面），右边白色圆角卡片 ══ */
+  /* M-538（用户「模块先闪一下才动」）：顶栏两态都浮在上面，A 态的位置由这里让出来。
+     以前 A 态顶栏是 flex 占位元素、B 态 absolute 脱流，切形态时内容在同一帧里整体跳 42.64px。 */
+  .body {
+    flex: 1 1 auto; min-height: 0; display: flex; flex-direction: row;
+    /* ui-lint-ignore 34 = 顶栏 34 按钮区，与 .top 的 height 同一档 */
+    padding-top: calc(34px + var(--sp-2));
+    transition: padding-top var(--nav-t) var(--nav-ease);
+  }
+  body[data-nav="top"] .body { padding-top: 0; }
+  /* M-548：换形态那 260ms 由 JS 逐帧驱动（见 driveNavPad），这时候不能让 CSS 过渡再平滑一遍，
+     否则两边各平滑一次、节奏对不上。跑完就把这个类摘掉，回到 CSS 过渡那条兜底路。 */
+  body.is-nav-drive .body { transition: none; }
+
+  .rail {
+    width: var(--rail-w); flex: 0 0 var(--rail-w);
+    display: flex; flex-direction: column;
+    /* M-207：图标列回到从上往下排，顶部留常规内距就行 */
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .rail-list {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--sp-1);
+    overflow-x: hidden; overflow-y: auto;
+    /* M-531：左右内距取 0，图标在整条 --rail-w 里居中——它的中心正好落在 --icon-line 上，
+       跟顶栏那颗切换键、模块收起列里那排图标同一条竖线（见 tokens.css 的 --icon-line）。 */
+    padding: var(--sp-2) 0;
+    /* M-241：原生滚动条一律不占位、不画——它一进来就吃 8px，把图标整体挤到 x=27，
+       和底下 ☰ 的 32 差 5px，用户看着就是「没居中」。滚动的可视提示由自绘的 .rail-bar 负责 */
+    scrollbar-width: none;
+  }
+  .rail-list::-webkit-scrollbar { width: 0; height: 0; }
+  /* M-207：M-205 那套「整列垂直居中」（auto 外边距）用户不要了，已撤——
+     现在第一个图标紧贴顶栏下沿下方依次往下排，窗口再高也不往下挪。 */
+  .rail-list > .rail-empty { margin: var(--sp-4) 0; }
+  /* 图标多到要滚动时，底部给 ☰ 留出位置，最后一条不会滑到它下面 */
+  .rail-list.is-scroll { padding-bottom: calc(var(--sp-4) * 4); }
+  /* 侧栏图标多到装不下时用全局那一根细滚动条（M-215），这里只管槽位，底部还有一层渐隐 */
+  .rail-list { scrollbar-gutter: stable; }
+  .rail-fade {
+    position: absolute; left: 0; right: 0; height: var(--sp-4);
+    z-index: 2; pointer-events: none; opacity: 0;
+    transition: opacity var(--t-fast) var(--ease);
+    background: linear-gradient(to bottom, transparent, var(--bg-page));
+  }
+  .rail-fade[data-on="true"] { opacity: 1; }
+  /* 自绘的细滚动条：WebView2 的滚动条是浮层、不滚的时候看不见，自己画一根才算“看得见的提示” */
+  .rail-bar {
+    position: absolute; right: 2px; width: 4px; z-index: 2;
+    border-radius: var(--r-full); background: var(--bg-hover);
+    display: none; pointer-events: none;
+  }
+  .rail-bar[data-on="true"] { display: block; }
+  .rail-bar i {
+    display: block; width: 100%; border-radius: var(--r-full);
+    background: var(--text-4);
+  }
+  .rail-btn {
+    width: var(--rail-btn); height: var(--rail-btn); flex: 0 0 var(--rail-btn);
+    display: grid; place-items: center;
+    border: 0; background: transparent;
+    border-radius: var(--r-1);
+    color: var(--text-2); cursor: pointer;
+    touch-action: none;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .rail-btn .ri {
+    font-size: var(--fs-20); font-weight: 600; line-height: 1;
+    pointer-events: none;
+  }
+  /* M-562：内置模块的图标是 SVG（汉字图标仍是文字），两者都占同一个 18 的框，
+     半径/描边/颜色都跟着按钮的 color 走，选中态不用二次处理 */
+  /* M-565：用户嫌小，图标列 19→28.5px（1.5 倍）。44px 的方块里还剩 7.75px 边距，仍居中。 */
+  .rail-btn .ri svg { width: 28.5px; height: 28.5px; display: block; }
+  .rail-btn .ri { display: flex; align-items: center; justify-content: center; }
+  /* 装坏的模块：图标右上角一个小「坏」，不用点进去才知道 */
+  .rail-btn { position: relative; }
+  .rail-btn .rbadge {
+    position: absolute; top: 1px; right: 1px;
+    min-width: 16px; height: 16px; padding: 0 var(--sp-1);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--r-full);
+    background: var(--danger); color: var(--text-invert);
+    font-size: var(--fs-11); font-weight: 700; line-height: 1;
+    pointer-events: none;
+  }
+  .rail-btn:hover { background: var(--bg-hover); }
+  .rail-btn:active { background: var(--bg-active); }
+  /* M-522：当前模块那一颗「浮起来」——白圆角底 + 最轻一档阴影，未选中完全透明。
+     这是全软件「选中态」的口径：层次来自当前项浮起，不是给所有卡片加影子。 */
+  .rail-btn[data-on="true"] {
+    /* M-522 修订：这块要「浮」在 230 的侧栏底上——白底 + --shadow-lift（比卡片那档重，
+       外圈扩散 24px、另带 1px 描边收边）。2026-12-04 用户说之前太轻、等于没做。 */
+    background: var(--bg-layer);
+    color: var(--text);
+    box-shadow: var(--shadow-lift);
+  }
+  .rail-btn.dragging { opacity: .55; cursor: grabbing; }
+  .rail-list.sorting { cursor: grabbing; }
+  /* 拖动排序：被拖的那个跟手飞起来，原位留半透明占位格，别的图标平滑让位 */
+  .rail-list.sorting .rail-btn:not(.rail-lift) {
+    transition: transform var(--t-base) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .rail-btn.rail-lift {
+    position: fixed; z-index: 40; margin: 0;
+    transform: scale(1.04);
+    background: var(--bg-layer); color: var(--text);
+    box-shadow: var(--shadow-pop);
+    transition: box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+    pointer-events: none; cursor: grabbing;
+    will-change: transform;
+  }
+  .rail-btn.rail-land { transition: transform var(--t-slow) var(--ease); }
+  .rail-ph {
+    width: 44px; height: 44px; flex: 0 0 44px;
+    border-radius: var(--r-1);
+    background: var(--bg-hover);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .rail-empty {
+    width: 100%; padding: var(--sp-2) 0; text-align: center;
+    font-size: var(--fs-11); color: var(--text-3);
+  }
+
+  .rail-foot {
+    /* M-205：☰ 改成贴着底边浮在图标列上方，不再占一行把图标列挤高——
+       它一占位，图标列就只能在「顶栏下沿→☰ 上沿」里居中，比右侧卡片低 30 多像素。 */
+    position: absolute; left: 0; right: 0; bottom: var(--sp-3);
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-1);
+    /* M-207：☰ 跟上面那列图标对齐到同一个中心（32），不跟着 rail 的 28 偏左 */
+    padding-left: var(--sp-2);
+  }
+  .rav {
+    width: 44px; height: 44px; flex: 0 0 44px;
+    display: grid; place-items: center;
+    border: 0; padding: 0; background: transparent; border-radius: var(--r-full);
+    color: var(--text-2); cursor: pointer;
+    transition: background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  /* M-241：悬停只把图标颜色提亮一档，不铺圆环、不放大——用户嫌那颗悬浮圆圈丑 */
+  .rav:hover { color: var(--text); }
+  .rav:active { transform: scale(.98); }
+  /* M-243：用户要「点完之后也不要那个圈」。原来 data-on="true" 画的是
+     `box-shadow: 0 0 0 2px var(--line-strong)`，菜单一打开就等于给按钮套了个圆环，
+     点完菜单回收之前一直亮着。现在打开态只把图标提亮到 --text，任何状态都不画圈：
+     焦点圈（键盘 Tab）也压掉，键盘可见性靠颜色 + 右侧菜单本身。 */
+  .rav[data-on="true"] { color: var(--text); }
+  .rav:focus,
+  .rav:focus-visible { outline: none; }
+  .rav:focus-visible { color: var(--text); }
+  .rav { -webkit-tap-highlight-color: transparent; }
+  .rav svg { width: var(--fs-20); height: var(--fs-20); }
+
+  /* ══ 有新版本时，菜单按钮右上角亮一颗 12px 小圆点（M-138 的云搬到这里） ══ */
+  .rav[data-hasupd="true"] { position: relative; color: var(--accent-raw); }
+  .rav .upd-dot {
+    position: absolute; top: 8px; right: 8px; width: 12px; height: 12px;
+    border-radius: var(--r-full); background: var(--accent-raw);
+    box-shadow: 0 0 0 2px var(--bg-page);
+  }
+  .rav .upd-dot[hidden] { display: none; }
+  /* 下载/安装时圆点慢慢呼吸，标题里能看到百分比 */
+  .rav.busy { cursor: progress; }
+  .rav.busy .upd-dot { animation: updpulse .9s ease-in-out infinite; }
+  @keyframes updpulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* ══ 卡片：小圆角、四周露 8px 灰边
+     M-204：这层是「模块内容区」，不再是白卡——底色走 --bg-page（极浅灰），
+     也不留 1px 线；模块里的白卡（components.css 的 .card）靠这层灰底浮出来。 ══ */
+  .stage {
+    flex: 1 1 auto; min-width: 0;
+    /* M-522：上留白并进顶栏了（两态都是 0），左右和下面照旧 8px */
+    padding: 0 var(--sp-2) var(--sp-2);
+    display: flex;
+  }
+  /* M-522（用户澄清）：阴影只给「当前选中/启用」的那一项，灌在整张卡片上是错的理解。
+     所以外壳大卡 `.pane` 是平的（靠四层底色区分），浮起感只出现在选中的图标和 tab 上。 */
+  .pane {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column;
+    /* 卡片面用「内容区」那一档（--bg-base），不是页面底：B 态顶栏和内容同色连成一张纸，
+       任何 0.5px 的缝也跟内容同色，不会露出一条灰线。 */
+    background: var(--bg-base);
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .pane-body { flex: 1 1 auto; min-height: 0; position: relative; }
+
+  /* 外壳自己画的页面（首页/设置/关于）：跟着 tokens 走，深浅自动切。
+     M-226：这层是「模块内容区」，底色跟模块正文同一档 --bg-base（浅 244 / 深 20），
+     比外壳骨架 --bg-page（230 / 37）亮（深色更暗）一档，白卡再压在上面。 */
+  #frame {
+    position: absolute; inset: 0;
+    overflow: auto;
+    background: var(--bg-base);
+  }
+  #frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* M-537 同页挂载：模块挂在这一块里，里面是它自己的影子树（样式隔离）。
+     大小跟 iframe 一样铺满，模块自己的排版（侧栏 + 内容）照旧。 */
+  .mod-host { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+  /* 常驻模块（音乐）：切走只隐藏，不销毁，音乐不停 */
+  .hold { position: absolute; inset: 0; display: none; }
+  .hold iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* 设置页（M-214）：主窗里原地切页，底下模块 iframe 不销毁，只藏起来 */
+  /* M-214：设置是主窗里浮起的一张居中卡片（气泡感），后面主界面虚化；
+     点卡片外面或按 Esc 关。不用截屏图，直接 backdrop-filter 模糊。 */
+  .set-mask {
+    /* M-217：顶栏（34px 那条窗口条）不参与虚化、不变暗，所以浮层从顶栏下沿往下盖；
+       上沿高度由 JS 量 .top 的真实高度写进 --set-top（不写死猜的值），卡片仍在这块里居中 */
+    position: fixed; inset: var(--set-top, 0px) 0 0 0; z-index: 60;
+    display: none; align-items: center; justify-content: center;
+    padding: var(--sp-6);
+    background: var(--bg-mask);
+    -webkit-backdrop-filter: blur(var(--blur-mask)) saturate(.98);
+    backdrop-filter: blur(var(--blur-mask)) saturate(.98);
+    opacity: 0; transition: opacity var(--t-fast) var(--ease);
+  }
+  .set-mask.is-on { opacity: 1; }
+  .set-card {
+    width: min(860px, 100%); height: min(78vh, 620px);
+    display: flex; min-height: 0;
+    border-radius: var(--r-2); overflow: hidden;
+    background: var(--bg-layer);
+    box-shadow: var(--shadow-card);
+    transform: translateY(6px) scale(.994);
+    transition: transform var(--t-fast) var(--ease);
+  }
+  .set-mask.is-on .set-card { transform: none; }
+  .set-card iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  @media (max-width: 720px) {
+    .set-mask { padding: var(--sp-3); }
+    .set-card { height: min(84vh, 560px); border-radius: var(--r-1); }
+  }
+
+  /* ══ 首页：模块卡片 ══ */
+  .mods {
+    padding: var(--sp-2) var(--sp-4) var(--sp-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: var(--sp-2);
+    align-content: start;
+  }
+  /* M-204：模块入口也是卡片，跟着组件层「白面不描边」走——底色靠内容区那档灰衬出来 */
+  .mcard {
+    display: flex; align-items: flex-start; gap: var(--sp-3);
+    padding: var(--sp-3);
+    text-align: left;
+    background: var(--bg-layer);
+    border: 0;
+    border-radius: var(--r-1);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .mcard:hover { background: var(--bg-card-hover); }
+  .mcard .mi {
+    flex: 0 0 auto;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--r-1);
+    background: var(--accent-soft); color: var(--accent-raw);
+    font-size: var(--fs-16); font-weight: 600;
+  }
+  .mcard .mb { display: block; min-width: 0; }
+  .mcard .mh { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+  .mcard .mn {
+    display: block;
+    flex: 0 1 auto; min-width: 0;
+    font-size: var(--fs-13); font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mcard .mbadge {
+    flex: 0 0 auto;
+    height: 16px; padding: 0 var(--sp-1);
+    display: flex; align-items: center;
+    border-radius: var(--r-full);
+    background: color-mix(in oklab, var(--danger) 14%, transparent);
+    color: var(--danger);
+    font-size: var(--fs-11); font-weight: 600; line-height: 1;
+  }
+  /* 反复崩溃被停下的模块：一眼看出「停了」，不是坏了 */
+  .rail-btn .rbadge.stop { background: var(--warning); }
+  .mcard .mbadge.stop {
+    background: color-mix(in oklab, var(--warning) 14%, transparent);
+    color: var(--warning);
+  }
+  .mcard .md {
+    display: block;
+    margin-top: var(--sp-1); font-size: var(--fs-11); color: var(--text-3);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ══ 空状态 ══ */
+  .empty {
+    height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: var(--sp-2); padding: var(--sp-6); color: var(--text-3);
+  }
+  .empty h1 { margin: 0; font-size: var(--fs-16); font-weight: 600; color: var(--text); }
+  .empty p { margin: 0; font-size: var(--fs-11); color: var(--text-3); text-align: center; line-height: 1.7; }
+  .empty code {
+    font-family: var(--font-mono); font-size: var(--fs-11);
+    background: var(--bg-raised); border: 1px solid var(--line);
+    padding: 0 var(--sp-1); border-radius: var(--r-1); color: var(--text-2);
+  }
+  /* 模块装坏了的样子：说人话，给一个「重新扫描」 */
+  .empty .bwhy {
+    font-family: var(--font-mono); font-size: var(--fs-11); color: var(--warning);
+    background: color-mix(in oklab, var(--warning) 10%, transparent);
+    border: 1px solid color-mix(in oklab, var(--warning) 26%, transparent);
+    border-radius: var(--r-1);
+    padding: var(--sp-1) var(--sp-2); max-width: 460px; word-break: break-all; line-height: 1.6;
+  }
+  .ebtn {
+    font: inherit; font-size: var(--fs-11); height: 30px; padding: 0 var(--sp-3);
+    border-radius: var(--r-1);
+    border: 1px solid var(--line-strong); background: var(--bg-layer); color: var(--text);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease);
+  }
+  .ebtn:hover { background: var(--bg-raised); }
+  .ebtn.pri { background: var(--text); border-color: var(--text); color: var(--bg-layer); }
+  .ebtn.pri:hover { background: color-mix(in oklab, var(--text) 88%, var(--bg-layer)); border-color: color-mix(in oklab, var(--text) 88%, var(--bg-layer)); }
+
+  /* ══ 权限确认（M-41）：第一次打开带越界权限的模块，先问一次 ══ */
+  .cw {
+    height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--sp-6);
+    background: var(--bg-scrim);
+  }
+  .cbox {
+    width: 100%; max-width: 430px;
+    background: var(--bg-layer); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: var(--shadow-win);
+    padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  }
+  .cbox h1 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); font-weight: 600; color: var(--text); }
+  .cbox p { margin: 0 0 var(--sp-3); font-size: var(--fs-11); line-height: 1.7; color: var(--text-3); }
+  .cbox .plist { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+  .cbox .plist li {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+    padding: var(--sp-2); border-radius: var(--r-1); background: var(--bg-raised); margin-bottom: var(--sp-1);
+    font-size: var(--fs-11); color: var(--text-2);
+  }
+  .cbox .plist code { font-family: var(--font-mono); font-size: var(--fs-11); color: var(--text-3); }
+  .cbox .cbtns { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+
+  /* ══ 设置页 / 关于 ══ */
+  .page { max-width: 640px; margin: 0 auto; padding: var(--sp-4) var(--sp-4) var(--sp-6); }
+  .page h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-20); font-weight: 600; color: var(--text); }
+  .page .lead { margin: 0 0 var(--sp-4); font-size: var(--fs-11); color: var(--text-3); }
+  .sec { margin-bottom: var(--sp-6); }
+  .sec-t {
+    font-size: var(--fs-11); font-weight: 600;
+    color: var(--text-3);
+    margin-bottom: var(--sp-1); padding-left: var(--sp-4);
+  }
+  .opt-row { display: flex; gap: var(--sp-2); }
+  .opt {
+    flex: 1 1 0;
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-2);
+    border: 1px solid var(--line); border-radius: var(--r-1);
+    background: transparent;
+    color: var(--text-2); font: inherit; cursor: pointer;
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .opt:hover { border-color: var(--line-strong); color: var(--text); }
+  .opt[data-on="true"] { border-color: var(--line-strong); color: var(--text); background: var(--bg-active); }
+  .opt .oi { width: var(--fs-20); height: var(--fs-20); display: grid; place-items: center; }
+  .opt .ol { font-size: var(--fs-11); }
+
+  /* 设置行本身用组件层的 .row（发丝线 + 悬停灰底），这里只补行内的文字层级 */
+  .row .rt { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+  .row .rd { font-size: var(--fs-11); color: var(--text-3); margin-top: var(--sp-1); }
+  .btn.back { margin-bottom: var(--sp-3); }
+  .rowside { display: flex; align-items: center; gap: var(--sp-1); flex-shrink: 0; }
+  /* 旧写法兼容：脚本里用的是 .btn.primary */
+  .btn.primary { color: var(--bg-layer); background: var(--text); border-color: var(--text); }
+  .btn.primary:hover:not([disabled]) {
+    background: color-mix(in oklab, var(--text) 88%, var(--bg-layer));
+    border-color: color-mix(in oklab, var(--text) 88%, var(--bg-layer));
+  }
+  .inp {
+    width: 96px; height: 30px; padding: 0 var(--sp-2);
+    border: 1px solid var(--text-4); border-radius: var(--r-1);
+    background: var(--bg-input); color: var(--text);
+    font: inherit; font-size: var(--fs-11);
+  }
+  .inp:focus { outline: none; border-color: var(--accent); }
+
+  /* M-543：components.css 的 .toast 是「居中 + opacity:0，靠 .is-on 亮」，外壳这条只改位置；
+     以前外壳只加 .toast 不加 .is-on，提示条一直是透明的（点下去什么都没看见）。
+     现在 toastMsg() 加 is-on，这里再把 top 归位成 auto，免得组件那条的 top:50% 与 bottom 一起把框拉长。 */
+  .toast {
+    position: fixed; left: 50%; top: auto; bottom: var(--sp-6); transform: translateX(-50%);
+    padding: var(--sp-2) var(--sp-3); border-radius: var(--r-1); z-index: var(--z-toast);
+    background: var(--bg-layer); border: 1px solid var(--line);
+    color: var(--text); font-size: var(--fs-11);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .about-line { font-size: var(--fs-11); color: var(--text-3); line-height: 1.9; }
+  .about-line b { color: var(--text-2); font-weight: 500; }
+
+  /* ══ 左栏底部的两个小弹层（账号 / 菜单） ══ */
+  .pop {
+    position: fixed; left: 64px; z-index: var(--z-overlay);
+    width: calc(200px * var(--ui-scale)); max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 16px); overflow: auto;
+    background: var(--bg-layer); border: 1px solid var(--line); border-radius: var(--r-1);
+    box-shadow: var(--shadow-pop);
+    padding: var(--sp-1);
+    -webkit-app-region: no-drag;
+  }
+  .pop[hidden] { display: none; }
+  /* 弹层遮罩：盖住整个窗口（含 iframe），点一下收弹层 */
+  .pop-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: calc(var(--z-overlay) - 1); background: transparent; }
+  .pop-mask[hidden] { display: none; }
+  .ap-row {
+    display: block; width: 100%; text-align: left; border: 0; background: transparent;
+    color: var(--text-2); font: inherit; font-size: var(--fs-13); padding: var(--sp-2);
+    border-radius: var(--r-1); cursor: pointer;
+  }
+  .ap-row:hover { background: var(--bg-hover); color: var(--text); }
+  .ap-row.danger:hover { background: var(--danger); color: var(--text-invert); }
+  .pop[hidden], .ap-row[hidden] { display: none !important; }
+
+  /* 窄窗口：只是卡片变窄，不横向滚 */
+  @media (max-width: 520px) {
+    .mods { padding: var(--sp-1) var(--sp-3) var(--sp-4); grid-template-columns: 1fr; }
+  }
+
+  /* #region 导航两形态 */
+  /* M-522：一套导航两种摆法。形态只写在 <body data-nav="side|top"> 上，
+     切换就是改这一个属性——侧栏宽度、卡片留白、圆角、顶栏里的 tab 全部由下面这些规则跟着动，
+     JS 不碰几何，动画也就不会跟 JS 的时序打架。
+     M-522 修订（用户纠正）：形态 B 的 tab 不单独占一条横条，嵌进本来那 34 高的顶栏里，
+     和 logo / 软件名 / 窗口按钮同一行；白卡顶部因此只到顶栏下沿，不再多留一截。 */
+  .app {
+    /* M-548：--nav-t / --nav-ease 已搬到 design/tokens.css（模块 iframe 也要吃到，见那里的说明） */
+    /* M-522：tab 高 28*scale（1.08 档＝30.2），顶栏 43 里上下各留 6 以上——原来 26 档贴满顶栏，
+     选中 tab 的影子上下一概被顶栏裁平，只剩左右两撇。 */
+  --tnav-h: calc(28px * var(--ui-scale));
+  }
+
+  /* 左上角品牌位：切换键 + logo + 名字 + 版本小标签 */
+  .brand {
+    display: flex; align-items: center; gap: var(--sp-1);
+    padding: 0 var(--sp-1) 0 var(--sp-2); flex: 0 0 auto;
+    -webkit-app-region: no-drag;
+  }
+  /* M-529（用户）：切换键跟图标列里的按钮同尺寸——同一组 token，不另算一个数：
+     44 的方块、同一档圆角、图标跟 .rail-btn .ri 一样大。缩放（--ui-scale）时两边一起变。 */
+  .navtog {
+    width: var(--rail-btn); height: var(--rail-btn);
+    display: grid; place-items: center; flex: 0 0 auto;
+    border: 0; padding: 0; background: transparent; color: var(--text-2);
+    border-radius: var(--r-1); cursor: pointer;
+    /* M-529：顶栏整条是窗口拖动区（-webkit-app-region: drag），键自己不吃掉鼠标的话，
+       按下去只会拖窗口、永远点不到——用户说的「切换功能没用」就是这个。 */
+    -webkit-app-region: no-drag;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .navtog:hover { background: var(--bg-hover); color: var(--text); }
+  .navtog:active { background: var(--bg-active); }
+  .navtog:focus-visible { outline: 2px solid var(--accent-raw); outline-offset: 1px; }
+  .navtog-ic { width: var(--fs-20); height: var(--fs-20); display: block; }
+  /* 两态各画一个图形：当前是侧栏就画「左侧有竖条」，当前是顶部条就画「顶部有横条」 */
+  body[data-nav="top"] .navtog-ic[data-ic="side"],
+  body:not([data-nav="top"]) .navtog-ic[data-ic="top"] { display: none; }
+  /* M-524：logo 不再直接摆图片，只取它的形状、颜色用当前文字色填——
+     这样强调色/深浅主题换的时候它跟名字一起变（原来图片染不上色）。
+     原图是单色剪影（64×64 RGBA，不透明像素只有 0,0,0），mask 才有意义。 */
+  .brand-logo {
+    width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale));
+    display: block; flex: 0 0 auto; border-radius: var(--r-1);
+    background-color: var(--text);
+    -webkit-mask: url("../design/logo.png") center / contain no-repeat;
+    mask: url("../design/logo.png") center / contain no-repeat;
+  }
+  .brand-name { font-size: var(--fs-13); font-weight: 600; color: var(--text); white-space: nowrap; }
+
+  /* 形态 A → B：侧栏宽度、图标列位移、卡片留白三件事共用一条时间轴。
+     全窗淡出那条 opacity 也必须写在这里——同一个 transition 属性后写的会整个顶掉前一条，
+     M-546 当时另起一条 `.rail { transition: opacity … }`，把宽度过渡顶没了，
+     切顶栏模式时图标列一帧归零（用户「侧边 tab 直接消失而不是滑动走」）。合成一处，别再拆。 */
+  .rail {
+    transition:
+      width var(--nav-t) var(--nav-ease),
+      flex-basis var(--nav-t) var(--nav-ease),
+      opacity 240ms cubic-bezier(0.22, 0.72, 0.24, 1);
+  }
+  .rail-list { transition: transform var(--nav-t) var(--nav-ease), opacity calc(var(--nav-t) * 0.6) var(--ease); }
+  .stage { position: relative; transition: padding var(--nav-t) var(--nav-ease); }
+  .pane { transition: border-radius var(--nav-t) var(--nav-ease); }
+
+  body[data-nav="top"] .rail { width: 0; flex-basis: 0; pointer-events: none; }
+  body[data-nav="top"] .rail-list { transform: translateX(calc(-56px * var(--ui-scale))); opacity: 0; }
+  body[data-nav="top"] .rail-foot { opacity: 0; pointer-events: none; }
+  /* 形态 B 卡片贴着顶栏下沿铺满，四周留白全撤 */
+  body[data-nav="top"] .stage { padding: 0; }
+  body[data-nav="top"] .pane { border-radius: 0; }
+
+  /* #region 顶栏铺满 */
+  /* M-525（用户）：顶栏模式下整窗铺满——卡片顶到 y=0，外壳顶栏只是一层透明浮层，
+     自己不画底色、不画线；模块自己的左段灰与那条竖线从窗口最顶上就开始。
+     只改「谁画底色」和「谁先起步」，模块内部排版一行不动。 */
+  body[data-nav="top"] .top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    background: transparent; pointer-events: none;
+  }
+  /* 顶栏整条不吃鼠标：空白处的点击穿透到模块（牌子和按钮自己把指针拿回来）
+     M-529：切换键是左上角那一簇里唯一没把自己拿回来的，结果整条穿透、
+     按上去命中的是模块 iframe —— 「切换功能没用」的第二个原因。 */
+  body[data-nav="top"] .brand,
+  body[data-nav="top"] .topnav,
+  body[data-nav="top"] .wbtns,
+  body[data-nav="top"] .navtog { pointer-events: auto; }
+  body[data-nav="top"] .brand,
+  body[data-nav="top"] .top-sp { -webkit-app-region: drag; }
+  /* M-533（用户「顶部模式那些卡片还是不能拖动」）：顶栏整条不再算拖动区，
+     只把「按空白处拖窗口」留在牌子、左段和右侧那截弹簧上。
+     原来整条 .top 是 drag，真鼠标按 tab 时窗口拖动会先吃掉按下动作（CDP 造的事件走渲染层，抓不到这层差异）。 */
+  body[data-nav="top"] .top { -webkit-app-region: no-drag; }
+  body[data-nav="top"] .top-left { -webkit-app-region: drag; }
+  /* 字压在模块画面上：给一圈极短的字影兜底，浅底深字、深底浅字都看得清 */
+  body[data-nav="top"] .brand-name,
+  body[data-nav="top"] .tnav-item,
+  body[data-nav="top"] .tnav-more,
+  body[data-nav="top"] .navtog {
+    text-shadow: 0 0 2px var(--nav-ink-halo), 0 1px 2px var(--nav-ink-halo);
+  }
+  body[data-nav="top"] .brand-logo { filter: drop-shadow(0 0 2px var(--nav-ink-halo)); }
+  body[data-nav="top"] .wbtn svg { filter: drop-shadow(0 0 2px var(--nav-ink-halo)); }
+  /* M-529：顶栏模式下切换键缩到 36 档（38.88 高），比 42.64 的浮层矮，悬停底色不再被窗口上沿切掉，
+     所以这里不用再单独压掉 hover 底色了。 */
+  /* #endregion 顶栏铺满 */
+
+  /* #region 顶栏分栏 */
+  /* M-526（用户）：顶栏内容跟着分栏走，不许只有底色分两段。
+     --side-w = 左段宽度：顶栏模式取模块自报的侧栏宽度（老模块不报就 300），
+     侧栏模式取图标列宽度。**左上角那一簇（切换键 + 牌子）不跟 --side-w 走**：
+     M-528 起两形态钉死在同一位置（键 ≈22、牌子 ≈69），切形态只有右侧变。
+     tab 以整个窗口为准居中（几何在 layoutTopNav()，规则是「能不挤就不挤，挤到了就让」）。 */
+  .app { --side-w: 300px; }
+  body:not([data-nav="top"]) .app { --side-w: calc(56px * var(--ui-scale)); }
+
+  .top-left {
+    position: relative; height: 100%; flex: 0 0 auto;
+    width: var(--side-w); min-width: 0;
+  }
+  /* 左上角这一簇（切换键 + 牌子）两种形态钉在同一个地方，不跟 --side-w 走：
+     键在最左（= 图标列里按钮那条竖线，右边缘离图标列右边 8），牌子跟在键右边、
+     左边缘与卡片左边对齐（图标列宽 + 8）。切形态时它们纹丝不动，只有右侧在变。 */
+  .top-left .brand {
+    position: absolute; left: calc(var(--rail-w) + var(--sp-2)); top: 50%;
+    transform: translateY(-50%);
+    padding: 0; overflow: hidden; max-width: none;
+    transition: opacity calc(var(--nav-t) * 0.6) var(--ease);
+  }
+  /* 左段窄到放不下牌子：只留切换键。回滞 200/215 在 JS 里判，不在临界值上闪 */
+  .top.is-narrow .brand { opacity: 0; pointer-events: none; }
+
+  /* M-531（用户 2026-12-04 定死）：「保持在顶栏、左上角，三种状况都对齐下面的图标」。
+     所以这颗键永远待在顶栏品牌位里，不跟着形态搬家（M-530 那种挪进图标列的做法作废）：
+     38.88 的方块（--rail-btn-sm）中心落在 --icon-line 这条公共竖线上，
+     侧栏模式对图标列、顶栏模式对模块收起列、窄侧栏对同一列——三处中心差 ≤0.5。
+     顶栏 42.64 高，38.88 的方块上下各留 1.88，不再被窗口上沿切。 */
+  .top-left .navtog {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    left: calc(var(--icon-line) - var(--rail-btn-sm) / 2);
+    width: var(--rail-btn-sm); height: var(--rail-btn-sm);
+  }
+  .top-left .navtog .navtog-ic { width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); }
+
+  /* tab 那排：绝对定位，left 由 layoutTopNav() 算（窗口居中 / 被左段挤开） */
+  .topnav {
+    position: absolute; top: 0; height: 100%; left: 0;
+  }
+
+  /* 分界线：M-555 返修（用户 2026-12-05「顶栏为什么有一条独立竖线，还跟着侧栏走」）
+     不再由外壳画。顶栏模式模块区铺满整个窗口，模块自己的 .mod-side 边框会一路画到
+     y=0，外壳这条补上去只会跟它叠在一起——实测顶栏那段像素 204、下面 220，肉眼就是
+     「顶栏里多出一条更深的」。
+     现在整条线由模块自己画（`.mod-side` 的 border-right），外壳只保留 --side-w，
+     给 .top-left / .topnav 定位用。没有 .mod-side 的第三方模块干脆没有这条线，
+     跟 M-550 定的「宁可不画也不要一条错线」一致。 */
+
+  /* 换形态时两样一起滑：左段宽度、tab 位置。
+     拖侧栏时不加这个类，--side-w 每帧变、必须一帧跟一帧，不能有过渡。 */
+  body.is-nav-anim .top-left { transition: width var(--nav-t) var(--nav-ease); }
+  body.is-nav-anim .topnav { transition: left var(--nav-t) var(--nav-ease); }
+  /* #endregion 顶栏分栏 */
+
+  /* #region 顶栏播放层隐藏 */
+  /* M-555：顶栏模式下播放层展开着的时候，顶栏里只剩右边四个窗口键。
+     用户 2026-12-05：「整个画面和顶栏有些冲突 …… 除了右边四个按钮都不显示」，
+     顺带解决他嫌丑的白底——那是当前 tab 的高亮块，跟 .topnav 一起藏掉就没了；
+     非开层状态下这块白底一个像素都不许改。
+
+     **这不是 M-554 删掉的「外壳让位」**：卡片、图标列、边距、--side-w 全都不碰，
+     只把顶栏里那几样设成不可见。用 visibility 而不是 display：顶栏整条仍是拖动区，
+     布局一像素不动，关掉播放层立刻恢复，不留残标记。 */
+  body[data-nav="top"][data-play-open="1"] .top-left,
+  body[data-nav="top"][data-play-open="1"] .topnav { visibility: hidden; }
+  /* M-555 返修（用户 2026-12-05「这播放层开启之后四个按钮怎么变成这样了」）：
+     牌子和 tab 藏掉之后，剩下四个窗口键是深色笔画，直接压在播放层的暗画面上，
+     实测字色 rgb(74,74,74)、底 rgb(87,87,87)，对比度不到 1.2:1，看着像禁用。
+     开层时把它们换成压在画面上的浅色（--text-on-scrim）+ 一层深影，跟播放层自己的
+     ▾ / ⋮ 同一套画法；hover 底色也用 --scrim-edge（白 16%），别再是浅底专用的 --bg-hover。
+     关层即恢复，非开层状态一个像素都不改。 */
+  body[data-nav="top"][data-play-open="1"] .wbtn { color: var(--text-on-scrim); }
+  body[data-nav="top"][data-play-open="1"] .wbtn svg { filter: drop-shadow(0 1px 2px var(--bg-scrim)); }
+  body[data-nav="top"][data-play-open="1"] .wbtn:hover { background: var(--scrim-edge); color: var(--text-on-scrim); }
+  body[data-nav="top"][data-play-open="1"] .wbtn[data-on="true"] { color: var(--accent-raw); }
+  /* #endregion 顶栏播放层隐藏 */
+
+  /* 形态 B 的模块 tab：就长在顶栏里（logo 之后、窗口按钮之前），
+     出现方式是原位淡入——不动位置、不从上方滑下来，顶栏本身纹丝不动。
+     -webkit-app-region: no-drag 是关键：顶栏整条是拖动区，tab 必须自己吃掉鼠标事件，
+     否则按住 tab 拖一下就变成拖窗口了。 */
+  /* M-522：这里必须 overflow: visible——hidden 会把选中 tab 的影子按容器边裁掉，
+     截图上就是「只有左右两撇、上下被切平」。tab 高 28*scale 在 43 里上下各留 6，影子出不了顶栏。 */
+  .topnav {
+    display: flex; align-items: center; gap: var(--sp-1);
+    flex: 0 1 auto; min-width: 0; overflow: visible;
+    opacity: 0; pointer-events: none; -webkit-app-region: no-drag;
+    transition: opacity calc(var(--nav-t) * 0.7) var(--ease);
+  }
+  body[data-nav="top"] .topnav { opacity: 1; pointer-events: auto; }
+  .tnav-list {
+    display: flex; align-items: center; gap: var(--sp-1);
+    flex: 0 1 auto; min-width: 0; overflow: visible;
+  }
+  /* 26 高、顶栏 34，上下各留 4；名字字号比侧栏里的模块名小一档 */
+  .tnav-item {
+    flex: 0 0 auto; min-width: 0; height: var(--tnav-h);
+    display: flex; align-items: center; gap: calc(var(--sp-1) * 0.75);
+    padding: 0 var(--sp-2); border: 0; border-radius: var(--r-1);
+    background: transparent; color: var(--text-2);
+    font: inherit; font-size: var(--fs-11); cursor: pointer; white-space: nowrap;
+    -webkit-app-region: no-drag;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .tnav-item:hover { background: var(--bg-hover); color: var(--text); }
+  /* M-533：按下要有反馈（原来是「悬停即全部」，点下去看不出被按下） */
+  .tnav-item:active { background: var(--bg-active); }
+  /* 与左侧图标列同一套选中口径：白底 + 最轻一档阴影，其余 tab 透明 */
+  .tnav-item[data-on="true"] {
+    background: var(--bg-layer);
+    color: var(--text);
+    box-shadow: var(--shadow-lift);
+  }
+  /* M-527：tab 拖动排序的三件套（跟图标列同一套手感，方向改横向） */
+  .tnav-list.sorting { cursor: grabbing; }
+  .tnav-list.sorting .tnav-item:not(.tnav-lift) {
+    transition: transform var(--t-base) var(--ease),
+                background var(--t-fast) var(--ease),
+                color var(--t-fast) var(--ease),
+                box-shadow var(--t-fast) var(--ease);
+  }
+  .tnav-item.tnav-lift {
+    position: fixed; z-index: 40; margin: 0;
+    transform: scale(1.04);
+    background: var(--bg-layer); color: var(--text);
+    box-shadow: var(--shadow-pop);
+    pointer-events: none; cursor: grabbing;
+    transition: box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  .tnav-item.tnav-land { transition: transform var(--t-slow) var(--ease); }
+  .tnav-ph {
+    flex: 0 0 auto; height: var(--tnav-h);
+    border-radius: var(--r-1);
+    background: var(--bg-hover);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .tnav-ic { font-size: var(--fs-13); line-height: 1; flex: 0 0 auto; }
+  /* M-562：顶栏 tab 里的 SVG 与 13 号汉字等高，混排时同一基线 */
+  /* M-565：顶栏 tab 跟着放大 1.5 倍（14→21px），与图标列同一比例。 */
+  .tnav-ic svg { width: 21px; height: 21px; display: block; }
+  .tnav-name { overflow: hidden; text-overflow: ellipsis; }
+  .tnav-more {
+    width: var(--tnav-h); height: var(--tnav-h); flex: 0 0 auto;
+    border-radius: var(--r-1); color: var(--text-2); -webkit-app-region: no-drag;
+  }
+  .tnav-more:hover { background: var(--bg-hover); color: var(--text); }
+  .tnav-more svg { width: var(--fs-13); height: var(--fs-13); display: block; }
+  /* 窗口窄了装不下全名：只留图标，绝不出横向滚动条 */
+  @media (max-width: 900px) { .tnav-name { display: none; } }
+  /* #endregion 导航两形态 */
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <!-- M-526：顶栏分栏——左段宽度跟着模块侧栏走：logo + 名字靠左，
+         切换键永远贴左段右边缘（内缩 8px）；tab 那排以整个窗口为准居中。
+         M-577：名字右边不再挂版本标签，品牌位就「DaLiTools」一个词（开发版的后缀在窗口标题上）。 -->
+    <div class="top-left">
+      <div class="brand">
+        <i class="brand-logo" aria-hidden="true"></i>
+      <span class="brand-name" data-tauri-drag-region>DaLiTools</span>
+      </div>
+      <button class="navtog" id="bNav" type="button" title="侧边栏 / 顶部导航（Ctrl+B）" aria-label="切换导航形态" aria-pressed="false">
+              <svg class="navtog-ic" data-ic="side" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"></rect>
+                <path d="M6 2.9v10.2"></path>
+              </svg>
+              <svg class="navtog-ic" data-ic="top" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <rect x="1.8" y="2.8" width="12.4" height="10.4" rx="2"></rect>
+                <path d="M1.9 6h12.2"></path>
+              </svg>
+            </button>
+    </div>
+    <!-- M-535：tab 那排必须长在 .top-sp（拖窗区）里面——
+         WebView2 的 -webkit-app-region 命中是按绘制顺序算的，兄弟节点谁后画谁赢：
+         tab 原本是 .top-sp 的兄弟且画在它前面，结果按在 tab 上被 .top-sp 的 drag 区域吃掉，
+         页面收不到 mousedown，tab 就既拖不动也点不灵（真鼠标实测：窗口跟着鼠标跑）。
+         挂成 .top-sp 的子节点后，子节点 no-drag 优先于父节点 drag，窗口不再被拖走。 -->
+    <div class="top-sp" data-tauri-drag-region>
+    <!-- M-522：形态 B 的模块 tab——直接长在顶栏里，和 logo / 名字 / 窗口按钮同一行，
+         每项「图标 + 全名」，由 paintTopNav() 填进 #topNavList。旁边那个 ☰ 是左下角菜单键的
+         替身：形态 B 时侧栏宽 0，原来那个键跟着一起收没了 -->
+    <nav class="topnav" id="topNav" aria-label="模块导航">
+      <div class="tnav-list" id="topNavList"></div>
+      <button class="rav tnav-more" id="bMenuTop" type="button" title="菜单" data-hasupd="false">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M3 5h10M3 8h10M3 11h10"></path>
+        </svg>
+        <i class="upd-dot" id="updDotTop" hidden></i>
+      </button>
+    </nav>
+    </div>
+    <div class="wbtns">
+      <button class="wbtn" id="bPin" title="置顶" data-on="false">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M9.6 1.9l4.5 4.5-1.9.5-1.1 3-2-2-3.4 3.4-.6-.6L8.5 6.8l-2-2 3-1.1z" stroke-linejoin="round"></path>
+          <path d="M5.1 10.9L2.2 13.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <button class="wbtn" id="bMin" title="最小化">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button class="wbtn" id="bMax" title="最大化">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><rect x="2.2" y="2.2" width="5.6" height="5.6" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+      <button class="wbtn" id="bClose" data-danger="true" title="关闭到托盘">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.4 2.4l5.2 5.2M7.6 2.4l-5.2 5.2" stroke="currentColor" stroke-width="1"/></svg>
+      </button>
+    </div>
+  </header>
+
+    <div class="body">
+    <aside class="rail">
+      <nav class="rail-list" id="navList"></nav>
+      <div class="rail-fade" id="railFade" data-on="false"></div>
+      <div class="rail-bar" id="railBar" data-on="false"><i id="railBarThumb"></i></div>
+      <div class="rail-foot">
+        <button class="rav" id="bMenu" title="菜单" data-hasupd="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+            <path d="M3 5h10M3 8h10M3 11h10"></path>
+          </svg>
+          <i class="upd-dot" id="updDot" hidden></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <section class="pane">
+        <div class="pane-body">
+          <div id="frame"></div>
+          <div class="hold" id="hold"></div>
+
+        </div>
+      </section>
+
+      <!-- M-214：设置浮层（居中卡片 + 背景虚化），不新开窗口 -->
+      <div class="set-mask" id="setHold">
+        <div class="set-card" id="setCard"><iframe id="setFrame" title="设置"></iframe></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 弹层下面垫一层透明遮罩：模块是 iframe，点在 iframe 上的点击冒泡不到外壳，靠它收弹层 -->
+<div class="pop-mask" id="popMask" hidden></div>
+
+  <div class="pop" id="menuPop" hidden>
+    <button class="ap-row" id="mUpd" hidden></button>
+    <button class="ap-row" id="mSet">设置</button>
+    <button class="ap-row" id="mBrowser">在浏览器中打开</button>
+    <button class="ap-row" id="mRescan">重新扫描模块</button>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_CUR = 'dali:cur';
+  var LS_THEME = 'dali:theme';
+  var LS_ORDER = 'dali:mod-order';
+
+  var D = (window.__DALI__ || {});
+  var api = {
+    // 浏览器里没有内核桥（window.__DALI__ 不存在）：退回 HTTP 接口，模块列表照样是真的
+    list: function () { return D.list ? D.list() : api.invoke('list_modules'); },
+    rescan: function () { return D.rescan ? D.rescan() : api.invoke('rescan_modules'); },
+    invoke: function (c, a) {
+      if (D.invoke) return D.invoke(c, a);
+      // 浏览器里直接打开外壳调试时没有内核桥，退回 HTTP 接口（和模块里一样）
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        return fetch('/__dali/api', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cmd: c, args: a || {} })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j || j.ok !== true) throw new Error((j && j.error) || '请求失败');
+          return j.data;
+        });
+      }
+      return Promise.reject(new Error('no bridge'));
+    },
+    api: function (c, a) { return D.api ? D.api(c, a) : Promise.reject(new Error('no api')); },
+    win: function (action) {
+      return D.api ? D.api('win', { label: 'main', action: action }) : Promise.resolve(null);
+    },
+    // 问内核要 Windows 当前的真实深浅（读注册表），不要用 D.theme（那是 localStorage 里的模式）
+    systemTheme: function () {
+      return Promise.resolve(api.invoke('system_theme')).then(function (d) {
+        var t = d && (d.theme || d);
+        return (t === 'light' || t === 'dark') ? t : null;
+      }).catch(function () { return null; });
+    }
+  };
+
+  var mods = [];
+  var permMap = {};        // 模块 id → { state, need:[{perm,label}], sha }（M-41）
+  var permLoaded = false;
+  var cur = '';            // 当前模块 id
+  var view = 'home';       // home | module | settings | about
+
+  var navEl = document.getElementById('navList');
+  var frameEl = document.getElementById('frame');
+  var holdEl = document.getElementById('hold');
+  var musicFr = null;   // 音乐模块常驻，切走只隐藏不销毁
+  var LS_LOUD = 'dali:music-loud';
+  var LS_PREFETCH = 'dali:music-prefetch';
+  var LS_VIDEO = 'dali:music-video';     // M-486：画面播放（'1' = 挂页面，默认关）
+  var LS_ACCENT = 'dali:accent';
+  var LS_UISCALE = 'dali:ui-scale';   // M-498：界面大小（M-500 起档位 '80'–'120'，真实系数 = 档位/100 × 1.08（M-507））
+
+  /* ══ 强调色：外壳统一往每个模块 iframe 里灌变量，模块一行代码都不用改（M-166） ══ */
+  /* M-226 追加：所有模块 iframe 统一打上 body.inframe（组件层据此给正文画 1px 分界）*/
+  function markInframe(fr) {
+    try {
+      var b = fr.contentDocument && fr.contentDocument.body;
+      if (b) b.classList.add('inframe');
+    } catch (e) {}
+  }
+
+  function injectAccent(fr) {
+    var acc = window.DaliAccent;
+    if (!acc || !fr) return;
+    try {
+      var doc = fr.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      if (doc.defaultView && doc.defaultView.DaliAccent) { doc.defaultView.DaliAccent.apply(); return; }
+      var picked = acc.stored();
+      var de = doc.documentElement;
+      if (!picked) {
+        de.removeAttribute('data-accent');
+        de.style.removeProperty('--accent-pick');
+        de.style.removeProperty('--accent-pick-darken');
+        de.style.removeProperty('--accent-pick-lift');
+        return;
+      }
+      var st = acc.solve(picked);
+      de.setAttribute('data-accent', 'custom');
+      de.style.setProperty('--accent-pick', picked);
+      de.style.setProperty('--accent-pick-darken', st.darken + '%');
+      de.style.setProperty('--accent-pick-lift', st.lift + '%');
+    } catch (e) {}
+  }
+  function applyAccentAll() {
+    if (window.DaliAccent) window.DaliAccent.apply();
+    Array.prototype.forEach.call(document.querySelectorAll('iframe'), injectAccent);
+    injectAccent(musicFr);
+  }
+
+  /* ══ 界面大小：外壳只改自己的 --ui-scale，尺寸由 tokens 的 calc 乘出来（M-498） ══
+     **不用 zoom**：zoom 会把菜单位置、鼠标坐标、页面高度三样按「没放大」算，点不到、
+     面板跑位、页面发黑都是它带来的。这里只把系数灌进每个模块页（模块页自己也可能
+     单独打开，所以两边都落一次），模块页的 --fs/--sp/--r 会自动乘上去。 */
+  function injectUiScale(fr) {
+    var s = window.DaliUiScale ? window.DaliUiScale.scale() : 1;
+    try {
+      var doc = fr && fr.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      var w = fr.contentWindow;
+      if (w && w.DaliUiScale) { w.DaliUiScale.apply(); return; }
+      // 第三方模块没引 uiscale.js：至少把值给到，模块愿意用就用
+      doc.documentElement.style.setProperty('--ui-scale', String(s));
+    } catch (e) {}
+  }
+  function applyUiScaleAll() {
+    if (window.DaliUiScale) window.DaliUiScale.apply();
+    Array.prototype.forEach.call(document.querySelectorAll('iframe'), injectUiScale);
+    injectUiScale(musicFr);
+  }
+
+  /* ══ 主题：外壳和模块一起跟随（存 dali:theme；system 时以 Windows 注册表为准） ══ */
+  var mq = window.matchMedia('(prefers-color-scheme: light)');
+  var sysTheme = null;   // 最近一次问到的 Windows 深浅；没问到就退回 matchMedia
+
+  function themeMode() {
+    try { return localStorage.getItem(LS_THEME) || 'system'; } catch (e) { return 'system'; }
+  }
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    if (sysTheme === 'light' || sysTheme === 'dark') return sysTheme;
+    return mq.matches ? 'light' : 'dark';
+  }
+  function applyTheme(mode) {
+    var real = resolveTheme(mode);
+    document.documentElement.dataset.theme = real;
+    document.documentElement.dataset.mode = mode;
+    try {
+      var fr = frameEl.querySelector('iframe');
+      if (fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'dali:theme', theme: real }, '*');
+      if (musicFr && musicFr.contentWindow) musicFr.contentWindow.postMessage({ type: 'dali:theme', theme: real }, '*');
+      if (setFrameEl && setFrameEl.contentWindow) setFrameEl.contentWindow.postMessage({ type: 'dali:theme', theme: real }, '*');
+    } catch (e) {}
+  }
+  function setTheme(mode) {
+    try { localStorage.setItem(LS_THEME, mode); } catch (e) {}
+    applyTheme(mode);
+  }
+  // 800ms 问一次 Windows 当前深浅：变了就重画（设置窗改主题是另一条路，见下面的 storage）
+  function pollSystemTheme() {
+    Promise.resolve(api.systemTheme()).then(function (t) {
+      if (t !== 'light' && t !== 'dark') return;
+      if (t === sysTheme) return;
+      sysTheme = t;
+      if (themeMode() === 'system') applyTheme('system');
+    }).catch(function () {});
+  }
+  setInterval(pollSystemTheme, 800);
+  pollSystemTheme();
+  mq.addEventListener('change', function () { if (!sysTheme && themeMode() === 'system') applyTheme('system'); });
+  // 另一个上下文（设置页 / 模块设置页）改了 localStorage：本窗口立刻跟着变，不用重启
+  window.addEventListener('storage', function (e) {
+    if (e.key === LS_ACCENT) { applyAccentAll(); return; }
+    if (e.key === LS_UISCALE) { applyUiScaleAll(); return; }
+    // 响度/预取现在是音乐模块自己的设置页在改（M-214），改完把新值推给正在放的那一页
+    if (e.key === LS_LOUD || e.key === LS_PREFETCH || e.key === LS_VIDEO) { pushMusicSettings(); return; }
+    if (e.key !== LS_THEME) return;
+    applyTheme(themeMode());
+    applyAccentAll();
+  });
+
+  /* ══ 左栏：模块图标 ══ */
+  function iconOf(m) {
+    if (m.icon) return m.icon;
+    return ((m.name || m.id || '?').trim()).slice(0, 1);
+  }
+  /* M-562：内置三件换成线性 SVG（design/modicons.js 里配），第三方模块认不出来时
+     退回它自己的汉字，混排时尺寸由 CSS 统一（.ri svg / .tnav-ic svg）。 */
+  function iconHtmlOf(m) {
+    var s = window.DaliModIcon && DaliModIcon.svg ? DaliModIcon.svg(m) : '';
+    return s || esc(iconOf(m) || '·');
+  }
+
+  function visibleMods() {
+    return mods.filter(function (m) {
+      if (m.hidden) return false;                                // 辅助窗（翻译的浮层/框选）不单独列
+      if (m.id === 'pet') return false;                          // 桌宠不是页面，用面板里的开关
+      if (m.id === 'fanyi-pick') return false;                   // 框选窗口是临时工具，由「屏幕翻译」拉起
+      return true;
+    });
+  }
+
+  /* M-464：图标列整套（排序 / 拖动 / 渐隐 / 滚动条 / 记住上次打开）在 design/modrail.js 里，
+     外壳只是照着它画，不再自己写一份。 */
+  /* M-529：modrail.js 是外挂文件，它没加载上（404 / 旧缓存 / 自爆）时不能让整段外壳脚本死掉——
+     以前 `DSHModRail.mount` 一抛，后面的切换键绑定、顶部 tab 全都不执行，用户看到的就是
+     「拖动和切换功能都没用」。这里兜一个只会排顺序的空壳，按钮和 tab 照常能用。 */
+  var rail;
+  try {
+    rail = DSHModRail.mount({
+      nav: navEl,
+      fade: document.getElementById('railFade'),
+      bar: document.getElementById('railBar'),
+      thumb: document.getElementById('railBarThumb'),
+      orderKey: LS_ORDER,
+      icon: function (m) {
+        // M-562：内置模块给 SVG，第三方模块仍旧给它的汉字（modrail 两种都认）
+        var s = window.DaliModIcon && DaliModIcon.svg ? DaliModIcon.svg(m) : '';
+        return s || iconOf(m);
+      },
+      isOn: function (m) { return view === 'module' && m.id === cur; },
+      onOpen: function (id) { openModule(id); }
+    });
+  } catch (e) {
+    console.error('[shell] 图标列没挂上，退回只读排序', e);
+    rail = {
+      sort: function (list) {
+        var order = [];
+        // M-560：没有存过顺序时默认这四件（跟 design/modrail.js 的 DEFAULT_ORDER 一致）
+        var DEF = ['music', 'screen', 'tidy', 'toolbox'];
+        try { order = JSON.parse(localStorage.getItem(LS_ORDER) || 'null') || DEF.slice(); } catch (err) { order = DEF.slice(); }
+        function k(m) { var i = order.indexOf(m.id); return i < 0 ? 1e9 : i; }
+        return (list || []).slice().sort(function (a, b) { return k(a) - k(b); });
+      },
+      paint: function () {},
+      remember: function () {},
+      lastId: function () { return null; },
+      sortable: null,
+      writeOrder: function () {}
+    };
+  }
+
+  function sortByOrder(list) { return rail.sort(list); }
+
+  function paintNav() {
+    rail.paint(visibleMods(), cur);
+    paintTopNav();
+  }
+
+  /* M-522：导航两形态（A 左侧图标列 / B 顶部横导航）。形态只写在 body 的 data-nav 上，
+     几何和动画全在 CSS 里（#region 导航两形态），JS 这边只管记状态、画顶部条、绑快捷键。 */
+  var LS_NAV = 'dali:nav-form';
+  var topNavList = document.getElementById('topNavList');
+  var bNav = document.getElementById('bNav');
+  var railEl = document.querySelector('.rail');
+
+  function navForm() { return document.body.getAttribute('data-nav') === 'top' ? 'top' : 'side'; }
+
+  function paintTopNav() {
+    if (!topNavList) return;
+    var list = [];
+    try { list = visibleMods() || []; } catch (e) { list = []; }
+    // M-527：和左侧图标列同一份顺序（拖哪边另一边立刻跟）
+    try { list = sortByOrder(list); } catch (e) {}
+    // M-538：模块集合没变就只改外观，节点不重建——整排重建会让 tab 在动画第一帧
+    // 以终态凭空出现（用户看到的「闪一下」的第二处）。顺序判定用 data-mod 序列。
+    var want = [];
+    list.forEach(function (m) { want.push(m.id); });
+    var have = [];
+    Array.prototype.forEach.call(topNavList.children, function (n) {
+      if (n.dataset && n.dataset.mod) have.push(n.dataset.mod);
+    });
+    var same = have.length === want.length;
+    for (var k = 0; same && k < want.length; k++) { if (have[k] !== want[k]) same = false; }
+    if (same) {
+      var byId = {};
+      list.forEach(function (m) { byId[m.id] = m; });
+      Array.prototype.forEach.call(topNavList.children, function (b) {
+        var m = byId[b.dataset.mod];
+        if (!m) return;
+        var on = view === 'module' && m.id === cur;
+        b.setAttribute('data-on', on ? 'true' : 'false');
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+        b.title = m.name || m.id;
+        var ic = b.querySelector('.tnav-ic');
+        var nm = b.querySelector('.tnav-name');
+        if (ic) ic.innerHTML = iconHtmlOf(m) || '·';
+        if (nm) nm.textContent = m.name || m.id;
+      });
+      layoutTopNav();
+      return;
+    }
+    var html = '';
+    list.forEach(function (m) {
+      var on = view === 'module' && m.id === cur;
+      var name = m.name || m.id;
+      html += '<button class="tnav-item" type="button" data-mod="' + esc(m.id) + '"' +
+        ' aria-current="' + (on ? 'true' : 'false') + '" data-on="' + (on ? 'true' : 'false') + '"' +
+        ' title="' + esc(name) + '">' +
+        '<span class="tnav-ic" aria-hidden="true">' + (iconHtmlOf(m) || '·') + '</span>' +
+        '<span class="tnav-name">' + esc(name) + '</span></button>';
+    });
+    topNavList.innerHTML = html;
+    Array.prototype.forEach.call(topNavList.children, function (b) {
+      if (tabSort) tabSort(b, commitTopOrder);
+    });
+    layoutTopNav();
+  }
+
+  // #region 顶栏tab排序
+  /* M-527：顶栏 tab 横向拖（手感照旧），拖完写回同一份顺序、只重画图标列；
+     顶栏自己的 DOM 已经就位，不再重建，免得把落位过渡切掉。 */
+  var tabSort = null;
+  var suppressTabClick = false;
+  try {
+    tabSort = (rail && rail.sortable)
+      ? rail.sortable({
+          nav: document.getElementById('topNavList'), axis: 'x',
+          phClass: 'tnav-ph', liftClass: 'tnav-lift', landClass: 'tnav-land',
+          isItem: function (n) { return n.classList.contains('tnav-item'); },
+          isPh: function (n) { return n.classList.contains('tnav-ph'); }
+        })
+      : null;
+  } catch (e) { tabSort = null; }
+  function commitTopOrder() {
+    if (!topNavList || !rail || !rail.writeOrder) return;
+    var ids = [];
+    Array.prototype.forEach.call(topNavList.children, function (n) {
+      if (n.dataset && n.dataset.mod) ids.push(n.dataset.mod);
+    });
+    suppressTabClick = true;
+    try { rail.writeOrder(ids); } catch (e) {}
+    try { rail.paint(visibleMods(), cur); } catch (e) {}
+  }
+  // #endregion 顶栏tab排序
+
+  /* M-525：顶栏模式下模块要自己把顶部 43px 让出来、把左段灰铺到窗口最顶上，
+     所以外壳每次形态落定（以及模块加载完）都发一条形态消息；模块回身自己摆。
+     M-548：三处补强——
+     ① 让位高度先写到外壳 :root 的 --shell-top（顶栏模式 = 顶栏高，侧栏模式 = 0px），
+        同页挂载的模块（shadow 里的 .mod-body）直接继承它；
+     ② 除两个 iframe，还给自己的 window 发一份：同页挂载模块里的 design/shellnav.js
+        监听器就挂在这个 window 上（原来只喊 iframe，常驻/工具箱永远收不到形态变化，
+        只能靠「切一下模块」重新挂载时读一次——用户报的「内容压顶栏」就是这条）；
+     ③ 模块发 dali:shell-nav-ask 时补发一条（docs/MODULE.md 一直写着，外壳之前没实现）。 */
+  function pushShellNav() {
+    var form = navForm();
+    var topH = document.querySelector('.top');
+    var h = topH ? Math.round(topH.getBoundingClientRect().height * 100) / 100 : 0;
+    var payload = { __daliShellNav: form, topH: h };
+    // M-548：驱动进行中时让位由 driveNavPad 逐帧写，这里别再写一次终点值
+    if (!navDriveActive) {
+      try { document.documentElement.style.setProperty('--shell-top', (form === 'top' ? h : 0) + 'px'); } catch (e) {}
+    }
+    var wins = [];
+    var mfr = frameEl.querySelector('iframe');
+    if (mfr) wins.push(mfr.contentWindow);
+    if (musicFr) wins.push(musicFr.contentWindow);
+    for (var i = 0; i < wins.length; i++) {
+      // M-548：同源时直接调模块里的 apply（同一帧改值、同一帧起过渡）；
+      // 跨源或还没加载完再退回 postMessage。
+      var w = wins[i];
+      var done = false;
+      try {
+        if (w && typeof w.__daliShellApply === 'function') {
+          w.__daliShellApply(form, h);
+          done = true;
+        }
+      } catch (e) { done = false; }
+      if (!done) {
+        try { w.postMessage(payload, '*'); } catch (e) {}
+      }
+    }
+    try { window.postMessage(payload, '*'); } catch (e) {}
+    // M-550：形态落定的同时问一次侧栏宽度（模块可能比外壳晚就绪，它自己那次上报会落空）
+    askSideW();
+  }
+
+  // M-548：模块接上时问一句形态（mount.js 里的脚本可能晚于外壳这一轮喊话）
+  window.addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (!d || d.type !== 'dali:shell-nav-ask') return;
+    pushShellNav();
+  });
+
+  /* M-555：模块的播放层展开了（音乐在 `:: setPlayOpen` 里发 `dali:play-open`）。
+     外壳据此在顶栏模式下把顶栏里的字和图藏掉，样式见 #region 顶栏播放层隐藏。
+     只认当前挂着的那个模块窗口，别的页面喊不动顶栏。 */
+  window.addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (!d || d.type !== 'dali:play-open') return;
+    var src = e.source;
+    var cur = frameEl.querySelector('iframe');
+    if (!(cur && src === cur.contentWindow) && !(musicFr && src === musicFr.contentWindow)) return;
+    if (d.on) document.body.setAttribute('data-play-open', '1');
+    else document.body.removeAttribute('data-play-open');
+  });
+
+  /* M-550：模块自报的侧栏宽度（M-526 定的协议，`design/shellnav.js` reportSide 一直在发）。
+     M-543 改全窗层那次把这里的接收端删掉了，applySideW() 成了死代码：
+     顶栏模式的 --side-w 一直停在缺省 300，顶栏左段 .top-left 是 300，
+     而模块自己的侧栏是 236——用户 2026-12-05 报的错位就是这么来的。
+     （外壳那条分界线已按用户要求整条去掉，见 `#region 顶栏分栏` 的注释。）
+     **只认当前挂着的模块窗口**，别的页面发来的宽度一概不接。 */
+  window.addEventListener('message', function (e) {
+    var d = e && e.data;
+    if (!d || typeof d.__daliSideWidth !== 'number') return;
+    var ok = false;
+    var mfr = frameEl.querySelector('iframe');
+    if (mfr && e.source === mfr.contentWindow) ok = true;
+    if (musicFr && e.source === musicFr.contentWindow) ok = true;
+    if (!ok) return;
+    applySideW(d.__daliSideWidth);
+  });
+  // 同页挂载的模块跑在外壳这份文档里（postMessage 的来源是 window 自己，上面那条会拒），
+  // 由 design/shellnav.js 直接调这个入口。
+  window.__daliShellSide = function (px) { applySideW(px); };
+
+  /* M-550：模块加载完、切模块之后**主动问一次**宽度。
+     M-526 只靠模块自己愿意发，外壳/模块启动顺序一变就漏，切模块后线停在旧宽度上。 */
+  function askSideW() {
+    var ask = { type: 'dali:side-width-ask' };
+    var mfr = frameEl.querySelector('iframe');
+    try { if (mfr) mfr.contentWindow.postMessage(ask, '*'); } catch (e) {}
+    try { if (musicFr) musicFr.contentWindow.postMessage(ask, '*'); } catch (e) {}
+    try { window.postMessage(ask, '*'); } catch (e) {}
+  }
+
+  // #region 形态切换驱动
+  /* ══ M-548：换形态那 260ms，让位只有外壳一个时间源 ══
+     以前的病根：外壳 padding 走 CSS 过渡、模块让位是瞬间到位（或也是过渡但起点差一帧），
+     于是「先瞬移一条顶栏高、再滑」。让模块自己对齐也试过两种，都不行（见 design/shellnav.js 顶部注释）。
+     现在这里自己算：p = 已过时间 / 260，pad = from + (to - from) * ease(p)，
+     同一帧写给三处——外壳 .body 的 padding、:root 的 --shell-top（同页挂载模块继承它）、
+     两个 iframe（直调 __daliShellTop）。三处看到的是**同一个数**，净位移在数学上恒定。 */
+  var navDriveRaf = 0;
+  var navDriveActive = false;
+
+  // cubic-bezier(.22, .61, .36, 1)：先解 x(t) = p，再取 y(t)
+  function navBezier(p) {
+    var x1 = 0.22, y1 = 0.61, x2 = 0.36, y2 = 1;
+    function cx(t) { return 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t; }
+    function cy(t) { return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t; }
+    var lo = 0, hi = 1, t = p;
+    for (var i = 0; i < 24; i++) {
+      var x = cx(t);
+      if (Math.abs(x - p) < 0.0008) break;
+      if (x < p) lo = t; else hi = t;
+      t = (lo + hi) / 2;
+    }
+    return cy(t);
+  }
+
+  function navModBodies() {
+    var out = [], hosts = document.querySelectorAll('.mod-host');
+    for (var i = 0; i < hosts.length; i++) {
+      var sr = hosts[i].shadowRoot;
+      var mb = sr && sr.querySelector('.mod-body');
+      if (mb) out.push(mb);
+    }
+    return out;
+  }
+
+  function navFrameWins() {
+    var out = [], a = frameEl.querySelector('iframe');
+    if (a) out.push(a.contentWindow);
+    if (musicFr) out.push(musicFr.contentWindow);
+    return out;
+  }
+
+  function driveNavPad(toTop) {
+    var bodyEl = document.querySelector('.body');
+    var barEl = document.querySelector('.top');
+    if (!bodyEl || !barEl) return;
+    var H = barEl.getBoundingClientRect().height;
+    if (!(H > 0)) return;
+    var from = parseFloat(getComputedStyle(bodyEl).paddingTop) || 0;
+    var to = toTop ? 0 : H;
+    var dur = 260;
+    try {
+      var ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-t'));
+      if (ms > 0) dur = ms;
+    } catch (e) {}
+    if (navDriveRaf) cancelAnimationFrame(navDriveRaf);
+    navDriveActive = true;
+    document.body.classList.add('is-nav-drive');
+    var bodies = navModBodies();
+    var wins = navFrameWins();
+    var startYield = Math.round((H - from) * 100) / 100;
+    function setYield(v) {
+      var px = Math.round(v * 100) / 100;
+      document.documentElement.style.setProperty('--shell-top', px + 'px');
+      for (var j = 0; j < wins.length; j++) {
+        try { if (wins[j] && typeof wins[j].__daliShellTop === 'function') wins[j].__daliShellTop(px); } catch (e) {}
+      }
+    }
+    // 起跑：先把模块的过渡关掉（data-shell-live）、把**当前**真值写进去，
+    // 这样紧接着的 pushShellNav 不会让 iframe 先跳一次终点值
+    for (var m = 0; m < bodies.length; m++) bodies[m].setAttribute('data-shell-live', '');
+    bodyEl.style.paddingTop = from + 'px';
+    setYield(startYield);
+    var t0 = performance.now();
+    function frame() {
+      var p = Math.min(1, (performance.now() - t0) / dur);
+      var pad = from + (to - from) * navBezier(p);
+      bodyEl.style.paddingTop = pad + 'px';
+      setYield(H - pad);
+      if (p < 1) { navDriveRaf = requestAnimationFrame(frame); return; }
+      navDriveRaf = 0;
+      navDriveActive = false;
+      // 收尾：清掉内联 padding（CSS 里的目标值本来就等于 to），撤 live，落终点值
+      bodyEl.style.removeProperty('padding-top');
+      document.body.classList.remove('is-nav-drive');
+      document.documentElement.style.setProperty('--shell-top', (toTop ? H : 0) + 'px');
+      for (var m2 = 0; m2 < bodies.length; m2++) bodies[m2].removeAttribute('data-shell-live');
+      for (var k2 = 0; k2 < wins.length; k2++) {
+        try { if (wins[k2] && typeof wins[k2].__daliShellTopEnd === 'function') wins[k2].__daliShellTopEnd(toTop ? H : 0); } catch (e) {}
+      }
+      pushShellNav();
+    }
+    navDriveRaf = requestAnimationFrame(frame);
+  }
+  // #endregion 形态切换驱动
+
+  // 只落形态本身（属性 + 按钮态），不碰模块列表——启动时模块还没加载完也能安全调用
+  function applyNavForm(next) {
+    var prev = document.body.getAttribute('data-nav');
+    document.body.setAttribute('data-nav', next);
+    // M-526：左段宽度、牌子、tab、分界线四样一起滑（只在这一刻挂过渡，拖侧栏时不挂）
+    startNavAnim();
+    syncSideWToForm();
+    // M-548：形态真变了才跑 260ms 驱动；启动时（prev 为空）直接落值，别从顶栏滑到侧栏
+    if ((prev === 'top' || prev === 'side') && prev !== next) driveNavPad(next === 'top');
+    // M-525：形态变了，模块那边顶部让位也要跟着变
+    pushShellNav();
+    if (bNav) {
+      bNav.setAttribute('aria-pressed', next === 'top' ? 'true' : 'false');
+      bNav.title = next === 'top' ? '切回侧边栏（Ctrl+B）' : '收起成顶部导航（Ctrl+B）';
+    }
+  }
+
+  /* M-526：顶栏分栏的几何。--side-w 是左段宽度（顶栏模式 = 模块自报的侧栏宽度，
+     侧栏模式 = 图标列宽度，都在 CSS 里定好了）；tab 那排以整个窗口为准居中，
+     左段右边缘顶到它时才改为贴着左段右边（内缩 8），能不挤就不挤。 */
+  var topEl = document.querySelector('.top');
+  var topLeftEl = document.querySelector('.top-left');
+  var NAV_NARROW_ON = 200, NAV_NARROW_OFF = 215;
+  var navNarrow = false;
+  var sideWReported = 0;
+
+  function navAppEl() { return document.querySelector('.app'); }
+
+  function navSideW() {
+    var app = navAppEl();
+    var n = app ? parseFloat(getComputedStyle(app).getPropertyValue('--side-w')) : NaN;
+    return isNaN(n) ? 300 : n;
+  }
+
+  function layoutTopNav() {
+    var nav = document.getElementById('topNav');
+    if (!nav) return;
+    var w = nav.offsetWidth || 0;
+    var winW = document.documentElement.clientWidth;
+    var seg = topLeftEl ? topLeftEl.getBoundingClientRect().width : 0;
+    var left = (winW - w) / 2;
+    var min = seg + 8;
+    if (left < min) left = min;
+    nav.style.left = (Math.round(left * 100) / 100) + 'px';
+  }
+
+  function checkNarrow() {
+    var w = navSideW();
+    if (navForm() !== 'top') navNarrow = false;
+    else if (!navNarrow && w < NAV_NARROW_ON) navNarrow = true;
+    else if (navNarrow && w > NAV_NARROW_OFF) navNarrow = false;
+    if (topEl) topEl.classList.toggle('is-narrow', navNarrow);
+  }
+
+  /* 模块报来的宽度：顶栏模式下落到 --side-w，侧栏模式先存着等切回来。
+     外壳不再画分界线（M-555 返修），这个宽度只给 .top-left / .topnav 定位用。 */
+  function applySideW(px) {
+    if (typeof px !== 'number' || !isFinite(px) || px <= 0) return;
+    sideWReported = px;
+    var app = navAppEl();
+    var isTop = navForm() === 'top';
+    if (app && isTop) {
+      app.style.setProperty('--side-w', (Math.round(px * 100) / 100) + 'px');
+    }
+    checkNarrow();
+    layoutTopNav();
+  }
+
+  /* 换模块了：新模块还没报，先退回缺省 300，别把上一个模块的宽度留着 */
+  function resetSideW() {
+    sideWReported = 0;
+    var app = navAppEl();
+    if (app) app.style.removeProperty('--side-w');
+    checkNarrow();
+    layoutTopNav();
+  }
+
+  /* 换形态：两样一起滑 260ms。过渡交给 CSS，这里只挂类 */
+  function startNavAnim() {
+    document.body.classList.add('is-nav-anim');
+    layoutTopNav();
+    setTimeout(function () { document.body.classList.remove('is-nav-anim'); }, 300);
+  }
+
+  function syncSideWToForm() {
+    var app = navAppEl();
+    if (!app) return;
+    if (navForm() === 'top' && sideWReported > 0) {
+      app.style.setProperty('--side-w', (Math.round(sideWReported * 100) / 100) + 'px');
+    } else {
+      if (navForm() !== 'top') app.style.removeProperty('--side-w');
+    }
+    checkNarrow();
+    layoutTopNav();
+  }
+
+  window.addEventListener('resize', function () { layoutTopNav(); });
+
+  function setNavForm(form, persist) {
+    var next = form === 'top' ? 'top' : 'side';
+    applyNavForm(next);
+    if (persist !== false) { try { localStorage.setItem(LS_NAV, next); } catch (e) {} }
+    paintTopNav();
+  }
+
+  if (bNav) bNav.addEventListener('click', function () { setNavForm(navForm() === 'top' ? 'side' : 'top'); });
+  // M-527：图标列拖完顺序变了 → 顶栏那排立刻重画（两边同一份数据）
+  document.addEventListener('dali-modorder', function () { try { paintTopNav(); } catch (e) {} });
+  if (topNavList) {
+    topNavList.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.tnav-item') : null;
+      // 刚拖完那一下别当成点击（否则会误开模块）
+      if (suppressTabClick) { suppressTabClick = false; return; }
+      if (btn && btn.dataset.mod) openModule(btn.dataset.mod);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    if (e.key !== 'b' && e.key !== 'B') return;
+    e.preventDefault();
+    setNavForm(navForm() === 'top' ? 'side' : 'top');
+  });
+  // 上回是哪种形态，开局直接就是那种——先写属性再画，避免启动时先闪一下侧栏
+  // M-560：出厂默认改成「顶栏模式」（用户拍板；以前默认侧栏）。
+  var savedNav = 'top';
+  try { savedNav = localStorage.getItem(LS_NAV) || 'top'; } catch (e) {}
+  applyNavForm(savedNav === 'top' ? 'top' : 'side');
+
+
+  /* ══ 弹层：菜单（B 站账号整套搬到音乐模块了，外壳这里只剩菜单和更新入口） ══ */
+  var popMask = document.getElementById('popMask');
+
+  function placePop(pop, anchor) {
+    // 先显出来再量：hidden 时 offsetHeight 是 0，算出来的位置会顶到窗外面被切掉
+    pop.hidden = false;
+    pop.style.visibility = 'hidden';
+    var r = anchor.getBoundingClientRect();
+    var w = pop.offsetWidth || 200;
+    var h = pop.offsetHeight || 80;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = r.right + 8;                       // 弹在图标右边
+    if (left + w > vw - 8) left = r.left - 8 - w; // 右边放不下就翻到左边
+    if (left < 8) left = 8;
+    if (left + w > vw - 8) left = Math.max(8, vw - 8 - w);
+    var top = r.top + r.height - h;               // 底边跟图标底对齐（从下往上弹）
+    if (top + h > vh - 8) top = vh - 8 - h;
+    if (top < 8) top = 8;
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+    pop.style.visibility = '';
+  }
+
+  function closePops() {
+    menuPop.hidden = true;
+    if (popMask) popMask.hidden = true;
+    eachMenu(function (el) { el.dataset.on = 'false'; });
+  }
+
+  if (popMask) popMask.addEventListener('mousedown', function (e) { e.stopPropagation(); closePops(); });
+  document.addEventListener('click', function () { closePops(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePops(); });
+
+  /* ══ 每次打开查一次更新；有就在菜单按钮上亮一颗圆点，菜单里多一条安装入口（M-138） ══ */
+  var updDot = document.getElementById('updDot');
+  var mUpd = document.getElementById('mUpd');
+  var upd = { phase: 'idle', version: '', size: 0, got: 0, timer: null, started: false };
+
+  function updPaint(st) {
+    if (st) {
+      upd.phase = st.phase || 'idle';
+      upd.version = st.version || '';
+      upd.size = st.size || 0;
+      upd.got = st.got || 0;
+    }
+    var busy = upd.phase === 'downloading' || upd.phase === 'installing';
+    var show = upd.phase === 'available' || busy;
+    updDot.hidden = !show;
+    if (updDotTop) updDotTop.hidden = !show;
+    mUpd.hidden = !show;
+    eachMenu(function (el) {
+      el.dataset.hasupd = show ? 'true' : 'false';
+      el.classList.toggle('busy', busy);
+    });
+    if (!show) { eachMenu(function (el) { el.title = '菜单'; }); mUpd.textContent = ''; return; }
+    if (upd.phase === 'available') {
+      mUpd.textContent = '更新到 ' + (upd.version || '新版本');
+      eachMenu(function (el) { el.title = '有新版本 ' + (upd.version || '') + '，点菜单更新'; });
+    } else if (upd.phase === 'installing') {
+      mUpd.textContent = '正在安装更新，装好自动重开';
+      eachMenu(function (el) { el.title = '装好了会自动重开，别关程序'; });
+    } else {
+      var pct = upd.size ? Math.round(upd.got * 100 / upd.size) : 0;
+      mUpd.textContent = '正在下载更新' + (upd.size ? ' ' + pct + '%' : '…');
+      eachMenu(function (el) { el.title = '正在下载更新' + (upd.size ? ' ' + pct + '%' : '…'); });
+    }
+  }
+  // 只在「正在查/正在下/正在装」这几步轮询；停下来就自己收工，不做常驻定时器
+  function updPoll() {
+    if (upd.timer) return;
+    upd.timer = setInterval(function () {
+      api.invoke('app_update_status').then(function (d) {
+        updPaint(d);
+        var ph = (d && d.phase) || 'idle';
+        if (ph !== 'checking' && ph !== 'downloading' && ph !== 'installing') {
+          clearInterval(upd.timer); upd.timer = null;
+        }
+      }).catch(function () {
+        clearInterval(upd.timer); upd.timer = null;
+      });
+    }, 900);
+  }
+  function updCheck(again) {
+    // M-241：程序开着不动的时候也要能知道有新版本——窗口重新获得焦点时隔十分钟再查一次，
+    // 否则只在启动 2 秒时查那一次，早上发的版本、下午才看见的人永远等不到那颗蓝点
+    if (upd.started && !again) return;
+    if (again && upd.busyUntil && Date.now() < upd.busyUntil) return;
+    upd.started = true;
+    upd.busyUntil = Date.now() + 10 * 60 * 1000;
+    api.invoke('app_update_check').then(function (d) {
+      updPaint(d);
+      var ph = (d && d.phase) || 'idle';
+      if (ph === 'checking' || ph === 'downloading' || ph === 'installing') updPoll();
+    }).catch(function () {});
+  }
+  // M-243：切回窗口（focus）或从最小化恢复（visibilitychange 到 visible）都补查一次，
+  // 十分钟内不重复——只在启动 2 秒查一次的话，程序挂在后台一整天就永远等不到那颗蓝点
+  function updKick() { updCheck(true); }
+  window.addEventListener('focus', updKick);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') updKick();
+  });
+  mUpd.addEventListener('click', function (e) {
+    e.stopPropagation();
+    closePops();
+    if (upd.phase === 'downloading' || upd.phase === 'installing') return;
+    eachMenu(function (el) { el.classList.add('busy'); });
+    api.invoke('app_update_install').then(function (d) {
+      updPaint(d);
+      if (d && (d.phase === 'downloading' || d.phase === 'installing')) updPoll();
+      else eachMenu(function (el) { el.classList.remove('busy'); });
+    }).catch(function () { eachMenu(function (el) { el.classList.remove('busy'); }); });
+  });
+
+  /* ══ 左下角菜单（≡）：形态 A 在侧栏底部，形态 B 挪到顶部条右端，两个键共用一个弹层 ══ */
+  var bMenu = document.getElementById('bMenu');
+  var bMenuTop = document.getElementById('bMenuTop');
+  var updDotTop = document.getElementById('updDotTop');
+  var menuPop = document.getElementById('menuPop');
+  // M-522：两颗菜单键的状态（更新蓝点 / 忙碌 / 按下）永远一起变，别让哪一边显示成过期的
+  function eachMenu(fn) {
+    [bMenu, bMenuTop].forEach(function (el) { if (el) fn(el); });
+  }
+  function openMenuPop(el) {
+    var open = menuPop.hidden;
+    closePops();
+    if (!open) return;
+    placePop(menuPop, el);
+    menuPop.hidden = false;
+    if (popMask) popMask.hidden = false;
+    eachMenu(function (m) { m.dataset.on = 'true'; });
+  }
+  bMenu.addEventListener('click', function (e) { e.stopPropagation(); openMenuPop(bMenu); });
+  if (bMenuTop) bMenuTop.addEventListener('click', function (e) { e.stopPropagation(); openMenuPop(bMenuTop); });
+  menuPop.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.getElementById('mSet').addEventListener('click', function () {
+    closePops();
+    // M-214：设置在主窗里原地切页，不再开独立窗口
+    openSettings();
+  });
+  // 在浏览器里改界面用：打开的是同一个本地服务，数据都是真的；只开自己的地址，不确认
+  document.getElementById('mBrowser').addEventListener('click', function () {
+    closePops();
+    var base = /^https?:$/.test(location.protocol) ? location.origin : 'http://127.0.0.1:17823';
+    api.invoke('open_url', { url: base + '/' }).catch(function () {
+      toastMsg('没打开浏览器，稍后再试');
+    });
+  });
+  document.getElementById('mRescan').addEventListener('click', function () {
+    closePops();
+    doRescan();
+  });
+
+  /** 模块列表变了：刷侧栏；当前模块没了就落到第一个能用的 */
+  function applyList(list) {
+    mods = list || [];
+    watchSig = modSig(mods);
+    paintNav();
+    var permsReady = loadPerms();
+    if (view === 'module' && cur) {
+      var there = mods.some(function (m) { return m.id === cur; });
+      if (!there) { openFirstOrHome(); return; }
+      // 修好了 / 又坏了：页面跟着换一下
+      var m = mods.filter(function (x) { return x.id === cur; })[0];
+      // 修好了 / 又坏了 / 换成了要新版本的：页面跟着换一下
+      var shown = frameEl.querySelector('[data-block]');
+      var shownKind = shown ? shown.getAttribute('data-block') : '';
+      var wantKind = !m ? '' : (m.apiTooNew ? 'newapi' : (m.broken ? 'broken' : (m.procState === 'crashed' ? 'crashed' : '')));
+      if (shownKind !== wantKind) { openModule(cur); return; }
+    }
+    // 权限状态变了（清单或版本改过、被拒了）：正开着的页面要换成确认页/拒绝页
+    permsReady.then(function () {
+      if (view !== 'module' || !cur) return;
+      var p = permMap[cur];
+      if (!p || (p.state !== 'new' && p.state !== 'changed' && p.state !== 'denied')) return;
+      var s = frameEl.querySelector('[data-block]');
+      var k = s ? s.getAttribute('data-block') : '';
+      if (k === 'consent' || k === 'denied') return;
+      openModule(cur);
+    });
+    if (view === 'home') renderMods();
+  }
+
+  function doRescan() {
+    api.rescan().then(function (list) {
+      applyList(list);
+      toastMsg('扫到 ' + mods.length + ' 个模块');
+    }).catch(function (e) { toastMsg('扫描失败：' + ((e && e.message) || '')); });
+  }
+
+  /* 没有内核桥（浏览器里直接开外壳）就别轮询，免得把列表清空 */
+  var watchSig = '';
+  function modSig(list) {
+    return (list || []).map(function (m) { return m.id + (m.broken ? '!' : '') + (m.procState === 'crashed' ? 'x' : ''); }).join('|');
+  }
+  if (D.rescan) {
+    setInterval(function () {
+      api.rescan().then(function (list) {
+        var sig = modSig(list);
+        if (sig === watchSig) return;
+        applyList(list);
+      }).catch(function () {});
+    }, 3000);
+  }
+
+  function toastMsg(msg) {
+    var t = document.createElement('div');
+    // M-543：.is-on 是 components.css 里的亮起开关，不加就是透明的（以前一直没加）
+    t.className = 'toast is-on';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 1800);
+  }
+
+  /* ══ 视图 ══ */
+  function renderMods() {
+    var h = '<div class="mods">';
+    sortByOrder(visibleMods()).forEach(function (m) {
+      h += '<button class="mcard" data-mid="' + m.id + '">' +
+        '<span class="mi">' + esc(iconOf(m)) + '</span>' +
+        '<span class="mb"><span class="mh">' +
+        '<span class="mn">' + esc(m.name || m.id) + '</span>' +
+        (m.broken ? '<span class="mbadge">坏</span>' : '') +
+        (m.procState === 'crashed' ? '<span class="mbadge stop">停</span>' : '') +
+        '</span>' +
+        (m.desc ? '<span class="md">' + esc(m.desc) + '</span>' : '') + '</span>' +
+        '</button>';
+    });
+    h += '</div>';
+    frameEl.innerHTML = h;
+    Array.prototype.forEach.call(frameEl.querySelectorAll('.mcard'), function (el) {
+      el.addEventListener('click', function () { openModule(el.dataset.mid); });
+    });
+  }
+
+  function renderEmpty() {
+    frameEl.innerHTML =
+      '<div class="empty">' +
+        '<h1>还没有模块</h1>' +
+        '<p>把模块文件夹放进 <code>modules/</code> 即可自动出现。<br>开发时改前端会自动刷新，不用重启。</p>' +
+      '</div>';
+  }
+
+  function renderBroken(m) {
+    frameEl.innerHTML =
+      '<div class="empty" data-block="broken">' +
+        '<h1>这个模块装坏了</h1>' +
+        '<p>' + esc(m.name || m.id) + ' 的文件夹还在，但它起不来。</p>' +
+        '<div class="bwhy">' + esc(m.broken || '说不清哪里坏了') + '</div>' +
+        '<p>把模块文件夹放回去、或者把上面的文件补上，再点下面的按钮。</p>' +
+        '<button class="ebtn" id="bAgain">重新扫描</button>' +
+      '</div>';
+    var b = document.getElementById('bAgain');
+    if (b) b.addEventListener('click', function () { doRescan(); });
+  }
+
+  /* 清单要的 api 比这个 DaLiTools 新：不是装坏，是程序该更新了 */
+  function renderApiNew(m) {
+    frameEl.innerHTML =
+      '<div class="empty" data-block="newapi">' +
+        '<h1>这个模块要更新版本的 DaLiTools</h1>' +
+        '<p>' + esc(m.name || m.id) + ' 是按更新版本做的，现在这个 DaLiTools 还读不懂它。</p>' +
+        '<p>更新 DaLiTools 之后再打开它；暂时不想更新的话，把它的文件夹挪出 modules/ 就行。</p>' +
+        (m.apiTooNew ? '<div class="bwhy">' + esc(m.apiTooNew) + '</div>' : '') +
+        '<button class="ebtn" id="nAgain">重新扫描</button>' +
+      '</div>';
+    var b = document.getElementById('nAgain');
+    if (b) b.addEventListener('click', function () { doRescan(); });
+  }
+
+  /* 反复崩溃被停下：不要载入旧页面，说清楚“停了”，并给一个重试入口 */
+  function renderCrashed(m) {
+    frameEl.innerHTML =
+      '<div class="empty" data-block="crashed">' +
+        '<h1>' + esc(m.name || m.id) + '</h1>' +
+        '<p>这个模块反复崩溃，先停一下（60 秒内重启了 3 次）。</p>' +
+        (m.procNote ? '<div class="bwhy">' + esc(m.procNote) + '</div>' : '') +
+        '<p>多半是它自己的程序有问题；点重试会重新启动它。</p>' +
+        '<button class="ebtn pri" id="cRetry">重试</button>' +
+      '</div>';
+    var b = document.getElementById('cRetry');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      b.textContent = '正在重试…';
+      api.invoke('proc_reset', { id: m.id }).then(function () {
+        return api.rescan();
+      }).then(function (list) {
+        applyList(list);
+        openModule(m.id);
+      }).catch(function (err) {
+        b.disabled = false;
+        b.textContent = '重试';
+        toastMsg('重试失败：' + ((err && err.message) || err));
+      });
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /** 第一个能用的模块（侧栏顺序） */
+  function firstMod() {
+    var list = sortByOrder(visibleMods());
+    return list.length ? list[0].id : '';
+  }
+
+  /** 上次打开的模块没了就落到第一个能用的，一个都没有才回首页 */
+  function openFirstOrHome() {
+    var id = firstMod();
+    if (id) openModule(id); else goHome();
+  }
+
+  /* ══ 首次加载权限确认（M-41） ══ */
+  /** 拉一遍所有模块的确认状态；设置页和点模块前都用它 */
+  function loadPerms() {
+    return api.invoke('perm_overview').then(function (d) {
+      var map = {};
+      ((d && d.modules) || []).forEach(function (x) { map[x.id] = x; });
+      permMap = map; permLoaded = true;
+      return permMap;
+    }).catch(function () { return permMap; });
+  }
+
+  /**
+   * 有模块从别处被打开、却被权限确认挡住（典型：Agent 面板里点桌宠开关）：
+   * 内核记一笔待确认，这里轮询到就把它打开；M-501 起不再弹确认窗，打开时会自动记成已允许。
+   */
+  var pendSeen = '';
+  function watchPending() {
+    api.invoke('consent_pending').then(function (d) {
+      var id = d && d.id;
+      if (!id) { pendSeen = ''; return; }
+      if (id === pendSeen) return;
+      var p = permMap[id];
+      if (p && p.state === 'ok') {
+        pendSeen = id;
+        api.invoke('consent_clear').catch(function () {});
+        return;
+      }
+      pendSeen = id;
+      openModule(id);
+    }).catch(function () {});
+  }
+  setInterval(watchPending, 1500);
+
+  function findMod(id) {
+    for (var i = 0; i < mods.length; i++) if (mods[i].id === id) return mods[i];
+    return null;
+  }
+
+  function permLabel(p) {
+    return (p && p.label) || (p && p.perm) || '';
+  }
+
+  /** 点模块：先过权限确认这一关，再去开 */
+  function openModule(id) {
+    var m = findMod(id);
+    if (!m) { openFirstOrHome(); return; }
+    if (m.apiTooNew || m.broken || m.procState === 'crashed') { openModuleNow(id); return; }
+    // 每次点开都现问一次状态：清单或后端哈希可能刚在别处改过（重扫、换版本），
+    // 不能拿缓存里那句「已经允许过」就把旧页面接着用
+    api.invoke('perm_state', { id: id }).then(function (d) {
+      if (d) permMap[id] = d;
+      openModuleChecked(id);
+    }).catch(function () { openModuleChecked(id); });
+  }
+
+  function openModuleChecked(id) {
+    var m = findMod(id);
+    if (!m) { openFirstOrHome(); return; }
+    var p = permMap[id];
+    // M-501：不再问「允许 / 不装」。检测到要确认（新装、权限或版本变了）就直接记成已允许；
+    // 以前点过「不装」的也一并放行——用户 2026-12-03 说每次安装都问太烦，默认允许。
+    // 写入仍走内核 perm_allow，权限范围不变，只是不再拦。
+    if (p && (p.state === 'new' || p.state === 'changed' || p.state === 'denied')) { autoAllow(m); return; }
+    openModuleNow(id);
+  }
+
+  function enterModuleView(m) {
+    view = 'module'; cur = m.id;
+    if (window.DSHLS) DSHLS.set(LS_CUR, m.id); else { try { localStorage.setItem(LS_CUR, m.id); } catch (e) {} }
+    paintNav();
+  }
+
+  /** M-501：不再问「允许 / 不装」，检测到要确认就直接记成已允许。
+      用户 2026-12-03 定：每次装模块都弹一次太烦，默认允许。
+      写入仍走内核 perm_allow（.state/permissions.json 照旧记哈希），权限范围不变、只是不问。 */
+  function autoAllow(m) {
+    api.invoke('perm_allow', { id: m.id }).then(function (d) {
+      if (d) permMap[m.id] = d;
+      openModuleNow(m.id);
+    }).catch(function () {
+      // 记不下来也别卡住入口：照常打开，下次打开时内核还会再比对一次哈希
+      openModuleNow(m.id);
+    });
+  }
+
+  function openModuleNow(id) {
+    var beforeView = view, beforeCur = cur;
+    var m = null;
+    for (var i = 0; i < mods.length; i++) if (mods[i].id === id) m = mods[i];
+    if (!m) { openFirstOrHome(); return; }
+    // M-464：记住这个模块（按 uid），下次打开直接回到它
+    rail.remember(m.uid || m.id);
+    // 装坏的模块 / 要新版本的模块：不塞 iframe（会白屏），直接说人话
+    if (m.apiTooNew || m.broken || m.procState === 'crashed') {
+      view = 'module'; cur = id;
+      if (window.DSHLS) DSHLS.set(LS_CUR, id); else { try { localStorage.setItem(LS_CUR, id); } catch (e) {} }
+      paintNav();
+      showFrame(); frameEl.innerHTML = '';
+      if (m.apiTooNew) renderApiNew(m);
+      else if (m.broken) renderBroken(m);
+      else renderCrashed(m);
+      return;
+    }
+    // 透明/挂件类模块：开成独立置顶窗口，铺在桌面上，不占主区
+    if (m.transparent) {
+      if (D.api) D.api('open_module', { id: id }).catch(function () {});
+      return;
+    }
+    view = 'module'; cur = id;
+    if (window.DSHLS) DSHLS.set(LS_CUR, id); else { try { localStorage.setItem(LS_CUR, id); } catch (e) {} }
+    paintNav();
+    var same = (beforeView === 'module' && beforeCur === id);
+    if (id === 'music') { showMusic(); return; }
+    // 已经开着同一个模块就别重建（重建会白一下）：iframe 通道和同页挂载通道都要认
+    if (same && (frameEl.querySelector('iframe') || (mountedMod && mountedMod.id === id))) { showFrame(); return; }
+    // M-537：有 ui/mount.js 的模块走同页面挂载（影子 DOM），其余照旧开独立网页
+    if (m.renderMode === 'mount') { mountModule(m); return; }
+    // 内核还是旧版、没带 renderMode 字段：自己探一下入口脚本在不在（只在没这个字段时探，探一次记住）
+    if (m.renderMode === undefined) {
+      canMount(m).then(function (yes) {
+        if (yes) mountModule(m); else openModuleIframe(m);
+      });
+      return;
+    }
+    openModuleIframe(m);
+  }
+
+  /** 模块 ui/ 目录的地址：从内核给的入口地址推（目录名不等于模块 id），推不出来才按 id 兜 */
+  function modUiBase(m) {
+    var e = m.entryUrl || '';
+    var i = e.indexOf('/modules/');
+    if (i >= 0 && e.lastIndexOf('/') > i) return e.substring(0, e.lastIndexOf('/') + 1);
+    return '/modules/' + m.id + '/ui/';
+  }
+
+  var mountProbe = {};
+  function canMount(m) {
+    if (!mountProbe[m.id]) {
+      mountProbe[m.id] = fetch(modUiBase(m) + 'mount.js', { method: 'HEAD' })
+        .then(function (r) { return !!r.ok; })
+        .catch(function () { return false; });
+    }
+    return mountProbe[m.id];
+  }
+
+  /** 老通道：一个模块一个独立网页（iframe）。第三方模块、还没搬过来的模块都走这里。 */
+  function openModuleIframe(m) {
+    var id = m.id;
+    unmountModule();
+    frameEl.innerHTML = '';
+    resetSideW();
+    showFrame();
+    var fr = document.createElement('iframe');
+    var mBase = m.url || m.entryUrl || ('/modules/' + id + '/ui/index.html');
+    fr.src = mBase + (mBase.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+    fr.setAttribute('allow', 'clipboard-read; clipboard-write');
+    fr.addEventListener('load', function () {
+      try {
+        fr.contentWindow.postMessage(
+          { type: 'dali:theme', theme: document.documentElement.dataset.theme || 'dark' },
+          '*'
+        );
+        injectAccent(fr);
+        injectUiScale(fr);
+        markInframe(fr);
+        pushShellNav();
+      } catch (e) {}
+    });
+    frameEl.style.overflow = 'hidden';
+    frameEl.appendChild(fr);
+  }
+
+  // M-560：响度归一化出厂默认开、预取默认关（跟 player.js 的出厂默认一致；
+  // 这两行是首次打开时推给播放层的第一份状态，写错的话播放层会照着它把本地值改回去）
+  function loudnessOn() {
+    try { return localStorage.getItem(LS_LOUD) !== '0'; } catch (e) { return true; }
+  }
+  function prefetchOn() {
+    try { return localStorage.getItem(LS_PREFETCH) === '1'; } catch (e) { return false; }
+  }
+  function videoOn() {
+    try { return localStorage.getItem(LS_VIDEO) === '1'; } catch (e) { return false; }
+  }
+  function pushMusicSettings() {
+    if (musicFr && musicFr.contentWindow) {
+      try {
+        musicFr.contentWindow.postMessage(
+          { type: 'dali:music-settings', loud: loudnessOn(), prefetch: prefetchOn(), video: videoOn() }, '*'
+        );
+      } catch (e) {}
+    }
+  }
+  function ensureMusic() {
+    if (musicFr) return musicFr;
+    musicFr = document.createElement('iframe');
+    var m = null;
+    for (var i = 0; i < mods.length; i++) if (mods[i].id === 'music') m = mods[i];
+    var mBase = (m && (m.url || m.entryUrl)) || '/modules/music/ui/index.html';
+    musicFr.src = mBase + (mBase.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+    musicFr.setAttribute('allow', 'clipboard-read; clipboard-write');
+    musicFr.addEventListener('load', function () {
+      try {
+        musicFr.contentWindow.postMessage(
+          { type: 'dali:theme', theme: document.documentElement.dataset.theme || 'dark' }, '*'
+        );
+      } catch (e) {}
+      injectAccent(musicFr);
+      injectUiScale(musicFr);
+      markInframe(musicFr);
+        pushShellNav();
+        pushMusicSettings();
+    });
+    holdEl.appendChild(musicFr);
+    return musicFr;
+  }
+  function showMusic() {
+    hideSettings();
+    unmountModule();
+    document.body.removeAttribute('data-play-open');   /* M-555：换到音乐常驻页，顶栏恢复 */
+    ensureMusic();
+    frameEl.innerHTML = '';
+    frameEl.style.display = 'none';
+    holdEl.style.display = 'block';
+    frameEl.style.overflow = 'hidden';
+  }
+  function showFrame() {
+    hideSettings();
+    holdEl.style.display = 'none';
+    frameEl.style.display = 'block';
+  }
+
+  /* #region 同页挂载 */
+  /**
+   * M-537：模块不再各开一份独立网页，而是挂进主页面里的一块空位，
+   * 外面罩一层 Shadow DOM 做样式隔离。模块照样是一个文件夹（manifest + ui/），
+   * 只要 ui/ 里多一个 mount.js 就算搬过来了；没搬的、第三方的，照旧走 iframe。
+   *
+   * 入口协议（docs/MODULE.md）：
+   *   window.DaliMounts['<模块 id>'] = {
+   *     mount(ctx)   // ctx = { host, root: ShadowRoot, module }，把界面画进 root
+   *     unmount()    // 可选：切走时收尾
+   *   }
+   */
+  var mountedMod = null;
+
+  /* #region 挂载拆卸台账 */
+  /**
+   * M-574：模块每挂一次，就把这次挂载注册的副作用记一份账（事件监听 / 定时器），
+   * 卸载时按账无条件全撤。以前只把影子树摘掉，而模块脚本每挂一次都重新执行一遍、
+   * 往 window / document 上再挂一套监听，旧那套没人撤 —— 切得越多，留在内存里的旧实例越多。
+   * （M-573 实测：音乐 ↔ 工具箱切 30 次，节点 10025 → 28974、监听 313 → 2434，一次不回落。）
+   * 记账只在「这次挂载的脚本跑的时候」生效，挂完就恢复全局，免得把外壳自己的注册也记进去。
+   */
+  function openLedger() {
+    var ledger = { listeners: [], timers: [] };
+    var origAdd = EventTarget.prototype.addEventListener;
+    var origRemove = EventTarget.prototype.removeEventListener;
+    var origTimeout = window.setTimeout;
+    var origInterval = window.setInterval;
+    var live = true;
+    var restore = function () {
+      if (!live) return;
+      live = false;
+      EventTarget.prototype.addEventListener = origAdd;
+      window.setTimeout = origTimeout;
+      window.setInterval = origInterval;
+    };
+    EventTarget.prototype.addEventListener = function (type, fn, opts) {
+      try { ledger.listeners.push({ t: this, type: type, fn: fn, opts: opts }); } catch (e) {}
+      return origAdd.call(this, type, fn, opts);
+    };
+    window.setTimeout = function () {
+      var id = origTimeout.apply(window, arguments);
+      try { ledger.timers.push({ id: id, one: true }); } catch (e) {}
+      return id;
+    };
+    window.setInterval = function () {
+      var id = origInterval.apply(window, arguments);
+      try { ledger.timers.push({ id: id, one: false }); } catch (e) {}
+      return id;
+    };
+    ledger.pause = restore;
+    ledger.close = function () {
+      restore();
+      for (var i = 0; i < ledger.timers.length; i++) {
+        var tm = ledger.timers[i];
+        try { if (tm.one) clearTimeout(tm.id); else clearInterval(tm.id); } catch (e) {}
+      }
+      ledger.timers.length = 0;
+      for (var k = ledger.listeners.length - 1; k >= 0; k--) {
+        var l = ledger.listeners[k];
+        try { origRemove.call(l.t, l.type, l.fn, l.opts); } catch (e) {}
+      }
+      ledger.listeners.length = 0;
+    };
+    return ledger;
+  }
+  /* #endregion 挂载拆卸台账 */
+
+  function unmountModule() {
+    document.body.removeAttribute('data-play-open');   /* M-555：模块要走了，顶栏立刻恢复 */
+    if (!mountedMod) return;
+    var gone = mountedMod;
+    mountedMod = null;
+    /* M-574 拆卸契约：数据 → 监听/定时器 → 中止信号 → 视图。
+       顺序不能反：反过来拆到一半进来一条消息，会写进已经摘掉的节点。 */
+    try { if (gone.api && typeof gone.api.unmount === 'function') gone.api.unmount({ signal: gone.ctl && gone.ctl.signal }); } catch (e) { console.error('[shell] 模块卸载出错', e); }
+    try { if (gone.ledger) gone.ledger.close(); } catch (e) { console.error('[shell] 挂载台账收尾出错', e); }
+    try { if (gone.ctl) gone.ctl.abort(); } catch (e) {}
+    try { if (gone.host && gone.host.parentNode) gone.host.parentNode.removeChild(gone.host); } catch (e) {}
+  }
+
+  /* M-574：同一个 url 只求值一次（原来是「每次都新建 script 塞进 head、旧的从不摘」，
+     切得越多 head 里废 script 越多，模块脚本也就被反复执行）。失败下次还能重来。 */
+  var mountScripts = Object.create(null);
+  function loadScriptOnce(url) {
+    if (mountScripts[url]) return mountScripts[url];
+    var p = new Promise(function (ok, bad) {
+      var s = document.createElement('script');
+      s.src = url;
+      s.setAttribute('data-mount-entry', '');
+      s.onload = function () { ok(); };
+      s.onerror = function () { delete mountScripts[url]; bad(new Error('入口脚本加载失败 ' + url)); };
+      document.head.appendChild(s);
+    });
+    mountScripts[url] = p;
+    return p;
+  }
+
+  function mountModule(m) {
+    unmountModule();
+    frameEl.innerHTML = '';
+    resetSideW();
+    showFrame();
+    frameEl.style.overflow = 'hidden';
+    var host = document.createElement('div');
+    host.className = 'mod-host';
+    host.setAttribute('data-mod', m.id);
+    frameEl.appendChild(host);
+    var root;
+    try {
+      root = host.attachShadow({ mode: 'open' });
+    } catch (e) {
+      console.error('[shell] 影子树开不出来，退回 iframe', e);
+      openModuleIframe(m);
+      return;
+    }
+    // M-557：挂载首帧禁过渡。模块界面里常有「HTML 初值写死成关、后端真值是开」的开关，
+    // 首帧落真值时浏览器会把 transition 从头跑一遍，看着像开关自己拨了一下。
+    // 只压过渡、不压动画；放开有两个条件——至少罩 200ms（模块取真值可能是一次异步请求），
+    // 以及用户一碰模块（pointerdown / keydown）就立刻放开，绝不拖住当场拨开关。
+    var mountGuard = document.createElement('style');
+    mountGuard.setAttribute('data-mounting-guard', '');
+    mountGuard.textContent = ':host([data-mounting]) *,:host([data-mounting]) *::before,:host([data-mounting]) *::after{transition:none !important;}';
+    root.appendChild(mountGuard);
+    host.setAttribute('data-mounting', '');
+    var guardOn = performance.now();
+    var guardTimer = 0;
+    var guardDone = false;
+    var guardOff = function () {
+      if (guardDone) return;
+      guardDone = true;
+      if (guardTimer) { clearTimeout(guardTimer); guardTimer = 0; }
+      host.removeEventListener('pointerdown', guardOff, true);
+      host.removeEventListener('keydown', guardOff, true);
+      try { host.removeAttribute('data-mounting'); } catch (e) {}
+      try { if (mountGuard.parentNode) mountGuard.parentNode.removeChild(mountGuard); } catch (e) {}
+    };
+    host.addEventListener('pointerdown', guardOff, true);
+    host.addEventListener('keydown', guardOff, true);
+    // M-574：入口脚本按模块版本号缓存，同一份只执行一次。以前每次挂载都带 ?v=Date.now()
+    // 把整份文件重新求值一遍，上一份实例的监听与影子树就没人放手了。改 mount.js 后刷新一次外壳生效。
+    var url = (m.mountUrl || (modUiBase(m) + 'mount.js')) + ((m.mountUrl && m.mountUrl.indexOf('?') >= 0) ? '&' : '?') + 'v=' + encodeURIComponent(m.version || '0');
+    var ctl = new AbortController();
+    var ledger = openLedger();
+    // M-579：挂进来不许先摆一个「猜的」布局再改。模块的界面是先把 HTML 塞进影子树、再跑它的脚本，
+    // 两件事不在同一帧：先塞进去那一帧用的是组件层默认值（模块侧栏 236px、收起状态还没写），
+    // 等 sidebar.js 跑完才落到记忆里的宽度，于是看着像侧栏从左往右挤出来。
+    // 做法：脚本跑完之前整块先藏着（visibility 不占交互、不影响量宽度），跑完当帧露出来，
+    // 露出来的第一帧就是最终布局。兜底 1.2 秒——万一某个模块的 mount 不 resolve，也不能一直白着。
+    var hostShown = false;
+    var showHost = function () {
+      if (hostShown) return;
+      hostShown = true;
+      if (showTimer) { clearTimeout(showTimer); showTimer = 0; }
+      if (host.parentNode) host.style.visibility = '';
+    };
+    host.style.visibility = 'hidden';
+    var showTimer = setTimeout(showHost, 1200);
+    loadScriptOnce(url).then(function () {
+      var api = window.DaliMounts && window.DaliMounts[m.id];
+      if (!api || typeof api.mount !== 'function') throw new Error('mount.js 没注册 DaliMounts["' + m.id + '"]');
+      mountedMod = { id: m.id, host: host, root: root, api: api, ledger: ledger, ctl: ctl };
+      var p = api.mount({ host: host, root: root, module: m, signal: ctl.signal });
+      // M-550：同页挂载的模块也要报侧栏宽度（它不一定在挂载那一刻就量得准，挂完再问一句）
+      setTimeout(function () {
+        try { askSideW(); } catch (e) {}
+        pushShellNav();
+      }, 0);
+      return Promise.resolve(p).then(function () {
+        ledger.pause();   /* 这次挂载的脚本跑完了，恢复全局记账，别把外壳自己的注册也记进去 */
+        showHost();       /* M-579：脚本跑完当帧露出来，第一眼就是最终布局 */
+        // 两帧后再算：罩满 200ms 放开；中途用户一碰模块，事件监听里会立刻放开
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            if (!guardDone && !guardTimer) guardTimer = setTimeout(guardOff, Math.max(0, 200 - (performance.now() - guardOn)));
+          });
+        });
+      });
+    }).catch(function (e) {
+      showHost();
+      try { ledger.close(); } catch (err) {}
+      try { ctl.abort(); } catch (err) {}
+      guardOff();
+      // 搬不过去也别白屏：退回老通道，模块照常能用
+      console.error('[shell] 同页挂载失败，退回 iframe：' + m.id, e);
+      unmountModule();
+      frameEl.innerHTML = '';
+      openModuleIframe(m);
+    });
+  }
+  /* #endregion 同页挂载 */
+
+  function goHome() {
+    unmountModule();
+    showFrame();
+    view = 'home'; cur = '';
+    try { localStorage.removeItem(LS_CUR); } catch (e) {}
+    paintNav();
+    frameEl.style.overflow = 'auto';
+    if (visibleMods().length) renderMods(); else renderEmpty();
+  }
+
+  /** 设置 → 权限：每个要越界权限的模块一行，可以重置（重置后下次打开重新问） */
+  function permStateText(s) {
+    if (s === 'ok') return '已允许';
+    if (s === 'denied') return '没同意';
+    if (s === 'changed') return '要重新确认';
+    if (s === 'new') return '没确认过';
+    return '';
+  }
+
+  function fillPermRows() {
+    var box = document.getElementById('permRows');
+    if (!box) return;
+    var list = Object.keys(permMap)
+      .map(function (k) { return permMap[k]; })
+      .filter(function (x) { return x && x.need && x.need.length; });
+    if (!list.length) {
+      box.innerHTML = '<div class="row"><div><div class="rd">还没有模块要额外权限</div></div></div>';
+      return;
+    }
+    box.innerHTML = list.map(function (x) {
+      var labels = (x.need || []).map(permLabel).join('、');
+      return '<div class="row">' +
+        '<div><div class="rt">' + esc(x.name || x.id) + ' · ' + esc(permStateText(x.state)) + '</div>' +
+        '<div class="rd">' + esc(labels) + '</div></div>' +
+        '<button class="btn" data-perm-reset="' + esc(x.id) + '">重置</button>' +
+        '</div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-perm-reset]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-perm-reset');
+        b.disabled = true;
+        api.invoke('perm_reset', { id: id }).then(function () {
+          return loadPerms();
+        }).then(function () {
+          fillPermRows();
+          toastMsg('已重置，下次打开会重新问');
+        }).catch(function () { b.disabled = false; });
+      });
+    });
+  }
+
+  /* ══ 设置（M-214）：主窗里原地切页，不再开独立窗口 ══
+     设置页自己是一份文件（shell/settings.html），进来只是换一层显示；
+     模块 iframe 一直活着，返回时原样露出来，不重载、音乐不停。 */
+  var setHoldEl = document.getElementById('setHold');
+  var setFrameEl = document.getElementById('setFrame');
+  var setPrev = null;      // 进设置之前停在哪一页
+  var setLoaded = false;
+
+  /** 进设置：记下当前页，藏起模块；第二次进来只切页不重载 */
+  function openSettings(sub) {
+    if (view !== 'settings') setPrev = { view: view, cur: cur };
+    view = 'settings';
+    paintNav();
+    // 顶栏不盖（M-217）：每次打开按 .top 的真实高度把浮层上沿对到它下沿
+    var topEl = document.querySelector('.top');
+    if (topEl) setHoldEl.style.setProperty('--set-top', Math.round(topEl.getBoundingClientRect().height) + 'px');
+    // 模块那层原地不动，浮层盖在上面、后面虚化
+    setHoldEl.style.display = 'flex';
+    requestAnimationFrame(function () { setHoldEl.classList.add('is-on'); });
+    if (!setLoaded) {
+      setFrameEl.src = '/shell/settings.html?inline=1&v=' + Date.now();
+      setLoaded = true;
+    } else if (sub) {
+      try { setFrameEl.contentWindow.postMessage({ type: 'dali:settings-go', page: sub }, '*'); } catch (e) {}
+    }
+  }
+
+  /** 从侧栏点去别处时把设置那层收掉，不留一块盖在上面 */
+  function hideSettings() {
+    if (!setHoldEl) return;
+    setHoldEl.classList.remove('is-on');
+    setHoldEl.style.display = 'none';
+  }
+
+  // 点卡片外面的空白就关（点卡片里面不关）
+  if (setHoldEl) {
+    setHoldEl.addEventListener('mousedown', function (e) {
+      if (e.target === setHoldEl) closeSettings();
+    });
+  }
+
+  // 设置页自己按 Esc / 点「← 返回」时发这条回来，外壳负责收层
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'dali:settings-close') return;
+    if (setHoldEl && setHoldEl.classList.contains('is-on')) closeSettings();
+  });
+  // 焦点还在外壳这层（还没点进设置页）时按 Esc 也能退
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (setHoldEl && setHoldEl.classList.contains('is-on')) closeSettings();
+  });
+
+  /** 返回：回进设置之前那一页，模块 iframe 没动过，所以不重载 */
+  function closeSettings() {
+    setHoldEl.classList.remove('is-on');
+    var back = setPrev || { view: 'home', cur: '' };
+    setPrev = null;
+    // 模块那层一直没动过，关掉只是把浮层收走
+    if (back.view === 'module' && back.cur && findMod(back.cur)) {
+      view = 'module'; cur = back.cur;
+      if (window.DSHLS) DSHLS.set(LS_CUR, cur); else { try { localStorage.setItem(LS_CUR, cur); } catch (e) {} }
+    } else {
+      view = back.view || 'home'; cur = back.cur || '';
+    }
+    paintNav();
+    setTimeout(function () { setHoldEl.style.display = 'none'; }, 140);
+  }
+    window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'dali:settings-close') closeSettings();
+    // 全局热键跳转（M-463）：Rust 收热键后发这条，外壳打开指定模块再转到子页
+    if (d.type === 'dali:open' && d.id) {
+      openModule(d.id);
+      setTimeout(function () {
+        var fr = frameEl.querySelector('iframe');
+        if (fr && fr.contentWindow && d.page) {
+          try { fr.contentWindow.postMessage({ type: 'dali:page', page: d.page }, '*'); } catch (err) {}
+        }
+      }, 300);
+    }
+  });
+
+  /* ══ 数据 ══ */
+  function mockList() {
+    return [
+      { id: 'pet', name: '桌面角色', desc: '透明窗口挂件', icon: '角', url: '/shell/empty-module.html?name=桌面角色&icon=角' },
+      { id: 'music', name: '音乐', desc: '本地播放与歌词', icon: '音', url: '/shell/empty-module.html?name=音乐&icon=音' },
+      { id: 'trans', name: '翻译', desc: '划词与整段', icon: '译', url: '/shell/empty-module.html?name=翻译&icon=译' }
+    ];
+  }
+
+  function load(forceRescan) {
+    var isMock = /(?:\?|&)mock=1(?:&|$)/.test(location.search);
+    var p = forceRescan ? api.rescan() : api.list();
+    p.then(function (list) {
+      mods = (list && list.length) ? list : (isMock ? mockList() : []);
+      watchSig = modSig(mods);
+      paintNav();
+      loadPerms();
+      // M-464：上次打开的是哪个模块，按 uid 认（文件夹改名也不丢），认不出再退回旧记录
+      // M-464 rework：这条路径必须在真机上能断言——<html data-last-mod / data-restored>。
+      // 认不出模块、清单为空也照样写，免得又出现「看起来做了其实没做」。
+      var lastU = rail.lastId();
+      var lastM = lastU ? mods.filter(function (m) { return String(m.uid || m.id) === lastU; })[0] : null;
+      var root = document.documentElement;
+      root.dataset.lastMod = lastU || '';
+      root.dataset.restored = lastM ? '1' : '0';
+      root.dataset.restoreId = lastM ? lastM.id : '';
+      root.dataset.modCount = String(mods.length);
+      console.log('[shell] boot last=' + (lastU || '-') + ' hit=' + (lastM ? lastM.id : '-') + ' mods=' + mods.length);
+      if (lastM) { cur = lastM.id; view = 'module'; }
+      if (view === 'module' && cur) {
+        // 上次那个模块要是被删了，直接落到第一个能用的，不留白屏
+        if (mods.some(function (m) { return m.id === cur; })) openModule(cur);
+        else openFirstOrHome();
+      }
+      else if (view === 'settings') openSettings();
+      else goHome();
+    }).catch(function (err) {
+      mods = isMock ? mockList() : [];
+      paintNav();
+      goHome();
+      var p = document.querySelector('.empty p');
+      if (p) p.textContent = '加载失败：' + ((err && (err.message || err)) || '未知错误');
+    });
+  }
+
+  /* ══ 窗口按钮 ══ */
+  var bPin = document.getElementById('bPin');
+  var pinned = false;
+  bPin.addEventListener('click', function () {
+    pinned = !pinned;
+    bPin.dataset.on = pinned ? 'true' : 'false';
+    bPin.title = pinned ? '取消置顶' : '置顶';
+    api.win('toggle_top');
+  });
+  document.getElementById('bMin').addEventListener('click', function () {
+    api.win('minimize');
+  });
+  document.getElementById('bMax').addEventListener('click', function () {
+    api.win('toggle_maximize');
+  });
+  document.getElementById('bClose').addEventListener('click', function () {
+    api.win('hide');
+  });
+
+  document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  /* ══ 老板键（M-463 起并进「常驻功能」，侧栏不再单列入口）══ */
+  // M-464 rework：watchBoss 随 M-463 一起删了，这行留着会抛 ReferenceError（启动整段会被打断）
+
+  /* ══ 启动 ══ */
+  applyTheme(themeMode());
+
+  var wasHmr = false;
+  try {
+    wasHmr = !!sessionStorage.getItem('dali:hmr');
+    sessionStorage.removeItem('dali:hmr');
+    cur = localStorage.getItem('dali:cur') || '';
+    if (cur) view = 'module';
+  } catch (e) {}
+
+  load(wasHmr);
+  // 每次打开都查一次更新：有就在账号头像上面亮一颗云，不弹窗、不打断
+  setTimeout(updCheck, 2000);
+})();
+
+</script>
+</body>
+</html>

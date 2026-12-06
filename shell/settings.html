@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../design/components.css">
+<script src="../design/accent.js"></script>
+<script src="../design/uiscale.js"></script>
+<script src="../design/switch.js"></script>
+<script src="../design/dialog.js"></script>
+<!-- M-214：主窗内切页时带 ?inline=1——同一份页面，两处用：独立窗口和外壳内嵌 -->
+<script>if (/[?&]inline=1(?:&|$)/.test(location.search)) document.documentElement.dataset.inline = '1';</script>
+<style>
+  /* 只写布局和这页自己的小零件；导航、行、开关、按钮、分段选择器全部用
+     design/components.css 的组件类（M-216：版式照组件总览「拼起来的样子」那一节）。 */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg-page); color:var(--text);
+    font-family:var(--font-ui); font-size:var(--fs-13); line-height:1.55;
+    display:flex; overflow:hidden;
+  }
+  button{font-family:inherit; font-size:inherit}
+
+  /* ── 左栏：分组小灰字（.nav-sec）+ 带图标的条目（.nav-item）+ 底部版本号 ── */
+  nav{
+    width:200px; flex:0 0 200px; display:flex; flex-direction:column;
+    padding:var(--sp-3) var(--sp-2); overflow-y:auto; background:transparent;
+  }
+  nav > .nav-sec:first-child{margin-top:0}
+  .navback{margin-bottom:var(--sp-2)}
+  .nav-foot{margin-top:auto; padding-top:var(--sp-3)}
+
+  /* ── 右栏：大标题 + 行式列表，不再套第二层卡 ── */
+  main{
+    flex:1 1 auto; min-width:0; overflow-y:auto;
+    padding:var(--sp-4) var(--sp-5) var(--sp-6); background:transparent;
+  }
+  .pane-title{font-size:var(--fs-20); font-weight:600; line-height:1.3; margin:0 0 var(--sp-1)}
+  .lead{color:var(--text-3); font-size:var(--fs-13); margin:0 0 var(--sp-4)}
+  .sec{background:transparent; border-radius:0; margin-bottom:var(--sp-4); overflow:visible}
+  .sec > .empty,.sec > .mh,.sec > .abActs-in{padding:var(--sp-4) 0}
+  .sec > .seg{padding:var(--sp-2) 0}
+
+  /* 强调色：一排圆点 + 色号输入 + 恢复默认（M-166） */
+  .acc-side{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;justify-content:flex-end}
+  .acc-dots{display:flex;align-items:center;gap:var(--sp-2)}
+  .acc-dot{width:20px;height:20px;padding:0;border:0;border-radius:var(--r-full);cursor:pointer;
+    box-shadow:0 0 0 0 transparent;transition:box-shadow .12s}
+  .acc-dot[data-on="true"]{box-shadow:0 0 0 2px var(--bg-layer),0 0 0 3px var(--text-2)}
+  .acc-hex{width:96px;height:30px;font-variant-numeric:tabular-nums}
+  .acc-note{padding:var(--sp-2) 0 0;font-size:var(--fs-12);color:var(--text-3)}
+  .acc-note[data-bad="true"]{color:var(--danger)}
+
+  /* 旧页面里的 rt/rd 当 .row-title/.row-sub 的别名用，页面本身不用改 */
+  .row .grow{flex:1 1 auto; min-width:0}
+  .row .rt{font-size:var(--fs-13); font-weight:600; color:var(--text)}
+  .row .rd{font-size:var(--fs-11); color:var(--text-3); margin-top:var(--sp-1); overflow-wrap:anywhere}
+  .row .switch{margin-top:var(--sp-1)}
+  .row .btn{flex:0 0 auto}
+  .switch[disabled]{opacity:.45; cursor:default}
+  .lnk{color:var(--accent-raw); text-decoration:none; cursor:pointer}
+  .lnk:hover{text-decoration:underline}
+  .star-btn{display:inline-flex; align-items:center; gap:var(--sp-1); padding:var(--sp-1) var(--sp-3); border:1px solid var(--accent-line); border-radius:var(--r-full); background:var(--accent-soft); color:var(--accent); font-size:var(--fs-12); font-weight:600; cursor:pointer}
+  .star-btn:hover{background:var(--accent-line)}
+  .star-btn svg{flex:0 0 auto}
+  .ab-what{margin:0 0 var(--sp-1); line-height:1.65}
+  .ab-what:last-child{margin-bottom:0}
+
+  /* 更新（M-70） */
+  .navdot{display:inline-block; width:6px; height:6px; border-radius:var(--r-full); background:var(--danger); margin-left:var(--sp-2); vertical-align:middle}
+  .rd.bad{color:var(--danger)}
+  .abActs{display:flex; gap:var(--sp-2); margin-top:var(--sp-2)}
+  .sec > .row .abActs{margin-top:0}
+  .prog{height:6px; border-radius:var(--r-full); background:var(--bg-active); margin-top:var(--sp-2); overflow:hidden}
+  .prog > i{display:block; height:100%; width:0; background:var(--accent-raw); border-radius:var(--r-full); transition:width var(--t-slow) var(--ease)}
+  .abNotes{margin-top:var(--sp-2); font-size:var(--fs-11); color:var(--text-3)}
+  .abNotes > summary{cursor:pointer; user-select:none}
+  .abNotes > div{white-space:pre-wrap; margin-top:var(--sp-1); line-height:1.6; max-height:180px; overflow:auto}
+
+  iframe{width:100%; height:calc(100vh - 96px); border:0; background:transparent; border-radius:var(--r-1)}
+  .mh{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); margin-bottom:var(--sp-2)}
+  .mh h2{font-size:var(--fs-16); margin:0}
+  code{font-family:var(--font-mono); font-size:var(--fs-11)}
+
+  /* ── 外壳浮层里（M-214）：外壳给白卡，这页只排两栏，底一律透明 ── */
+  html[data-inline] body,
+  html[data-inline] nav,
+  html[data-inline] main{background:transparent}
+  html[data-inline] nav{width:200px; flex:0 0 200px; padding:var(--sp-3) var(--sp-2)}
+  html[data-inline] main{padding:var(--sp-4) var(--sp-5) var(--sp-4)}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="pane"></main>
+<script>
+(function () {
+  var LS_THEME = 'dali:theme';
+  var mods = [];
+  var view = { kind: 'general', key: 'appearance' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function themeMode() {
+    try { return localStorage.getItem(LS_THEME) || 'system'; } catch (e) { return 'system'; }
+  }
+  /** 系统真实深浅由内核读注册表给出；WebView2 的 matchMedia 不跟系统走，只当兜底 */
+  var sysTheme = null;
+  function systemTheme() {
+    if (sysTheme === 'light' || sysTheme === 'dark') return sysTheme;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return systemTheme();
+  }
+  function applyTheme(mode) {
+    document.documentElement.dataset.theme = resolveTheme(mode);
+  }
+  applyTheme(themeMode());
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      if (themeMode() === 'system' && !sysTheme) applyTheme('system');
+    });
+  }
+  /** 主窗口改了主题 → 这里同源共享 localStorage，收到 storage 事件立刻跟 */
+  window.addEventListener('storage', function (e) {
+    if (e && e.key && e.key !== LS_THEME) return;
+    applyTheme(themeMode());
+    if (view.kind === 'general' && view.key === 'appearance') renderAppearance(document.getElementById('pane'));
+  });
+
+  /** 所有命令都走外壳同一个接口；设置窗口不是模块，身份就是 host */
+  function api(cmd, args) {
+    return fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: cmd, args: args || {} })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || d.ok !== true) throw new Error((d && d.error) || '调用失败');
+      return d.data;
+    });
+  }
+
+  /** 每 800ms 问一次系统真实深浅；变了就跟着重画（跟随系统时 1 秒内生效） */
+  function pollSystemTheme() {
+    api('system_theme').then(function (d) {
+      var t = d && d.theme;
+      if (t !== 'light' && t !== 'dark') return;
+      if (t === sysTheme) return;
+      sysTheme = t;
+      if (themeMode() === 'system') {
+        applyTheme('system');
+        if (view.kind === 'general' && view.key === 'appearance') renderAppearance(document.getElementById('pane'));
+      }
+    }).catch(function () {});
+  }
+  pollSystemTheme();
+  setInterval(pollSystemTheme, 800);
+
+  function settingsMods() {
+    return mods.filter(function (m) { return m && m.hasSettings && m.settings && !m.broken; });
+  }
+
+  /* ══ 左栏：一列 ══ */
+  var GENERAL = [
+    { key: 'appearance', label: '外观' },
+    { key: 'mods', label: '模块' },
+    { key: 'startup', label: '启动' },
+    { key: 'about', label: '关于' }
+  ];
+
+  /* 应用里五条各一枚 16px 线性图标（stroke 1.7 由 .nav-item svg 统一给） */
+  var APP_ICON = {
+    appearance: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><circle cx="6.1" cy="6.3" r=".85"></circle><circle cx="9.5" cy="6.3" r=".85"></circle><circle cx="7.8" cy="9.5" r=".85"></circle></svg>',
+    mods: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 5.2 8 2.6l5.4 2.6L8 7.8z"></path><path d="M2.6 8.6 8 11.2l5.4-2.6M2.6 11.4 8 14l5.4-2.6"></path></svg>',
+    startup: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6v5.2"></path><path d="M4.7 4.4a4.6 4.6 0 1 0 6.6 0"></path></svg>',
+    about: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 7.2v3.4M8 5.3h.01"></path></svg>'
+  };
+
+  /** 模块条目沿用外壳图标列那一枚字（音/键/窗/简/词），不另画 */
+  function iconOf(m) {
+    if (m.icon) return m.icon;
+    return ((m.name || m.id || '?').trim()).slice(0, 1);
+  }
+
+  var verText = '';
+  function paintVersion() {
+    if (verText) return;
+    api('app_version').then(function (d) {
+      verText = 'DaLiTools ' + ((d && (d.version || d.ver)) || '');
+      var el = document.getElementById('navVer');
+      if (el) el.textContent = verText;
+    }).catch(function () {});
+  }
+
+  function navBtn(attr, on, icon, label, dot) {
+    return '<button type="button" class="nav-item is-plain' + (on ? ' is-current' : '') + '" ' + attr + '>' +
+      icon + '<span class="nav-item-name">' + esc(label) + (dot || '') + '</span></button>';
+  }
+
+  function renderNav() {
+    var h = '';
+    // 浮层里没有窗口的关闭按钮，左栏第一条给「← 返回」（M-214）
+    if (document.documentElement.dataset.inline) {
+      // M-223：纯图标返回按钮（28×28，16px 线性箭头），不再用带字的 ghost 按钮
+      h += '<button type="button" class="icon-btn is-md navback" id="navBack" title="返回" aria-label="返回">'
+        + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>'
+        + '</button>';
+    }
+    h += '<div class="nav-sec">应用</div>';
+    GENERAL.forEach(function (g) {
+      var on = view.kind === 'general' && view.key === g.key;
+      var dot = (g.key === 'about' && upd.available) ? '<span class="navdot"></span>' : '';
+      h += navBtn('data-g="' + g.key + '"', on, APP_ICON[g.key], g.label, dot);
+    });
+
+    var sm = settingsMods();
+    h += '<div class="nav-sec">模块</div>';
+    if (!sm.length) {
+      h += '<div class="nav-empty">装一个带设置页的模块，这里就会出现它的设置。</div>';
+    } else {
+      sm.forEach(function (m) {
+        var on = view.kind === 'module' && view.id === m.id;
+        m.icon = iconOf(m);
+        h += navBtn('data-mid="' + esc(m.id) + '"', on,
+          '<span class="nav-item-glyph">' + esc(m.icon) + '</span>', m.name || m.id);
+      });
+    }
+    h += '<div class="nav-foot"><div class="nav-ver" id="navVer">' + esc(verText) + '</div></div>';
+
+    var navEl = document.getElementById('nav');
+    navEl.innerHTML = h;
+    paintVersion();
+
+    var nb = document.getElementById('navBack');
+    if (nb) nb.addEventListener('click', function () { askClose(); });
+    Array.prototype.forEach.call(navEl.querySelectorAll('[data-g]'), function (b) {
+      b.addEventListener('click', function () {
+        view = { kind: 'general', key: b.getAttribute('data-g') };
+        renderNav(); renderPane();
+      });
+    });
+    Array.prototype.forEach.call(navEl.querySelectorAll('[data-mid]'), function (b) {
+      b.addEventListener('click', function () {
+        view = { kind: 'module', id: b.getAttribute('data-mid') };
+        renderNav(); renderPane();
+      });
+    });
+  }
+
+  /* ══ 右栏 ══ */
+  function paneHead(title, lead) {
+    return '<h1 class="pane-title">' + esc(title) + '</h1>' +
+      (lead ? '<p class="lead">' + esc(lead) + '</p>' : '');
+  }
+
+  /** 每个内容块都是 .list-block（行自己带发丝线与侧缩），不再套第二层白卡 */
+  function normalize(el) {
+    Array.prototype.forEach.call(el.querySelectorAll('.sec'), function (sec) {
+      sec.classList.add('list-block');
+    });
+  }
+
+  function renderPane() {
+    var el = document.getElementById('pane');
+    if (view.kind === 'module') { renderModulePane(el); return; }
+    var k = view.key;
+    if (k === 'appearance') renderAppearance(el);
+    else if (k === 'mods') renderMods(el);
+    else if (k === 'startup') renderStartup(el);
+    else renderAbout(el);
+    normalize(el);
+  }
+
+  function renderAppearance(el) {
+    var mode = themeMode();
+    var icon = {
+      system: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.7" y="2.8" width="12.6" height="8.4" rx="1.4"></rect><path d="M5.6 13.4h4.8" stroke-linecap="round"></path></svg>',
+      light: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="3.1"></circle><path d="M8 1.6v1.4M8 13v1.4M1.6 8h1.4M13 8h1.4" stroke-linecap="round"></path></svg>',
+      dark: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13.2 9.4A5.6 5.6 0 0 1 6.6 2.8a5.6 5.6 0 1 0 6.6 6.6z"></path></svg>'
+    };
+    function opt(id, label) {
+      return '<button type="button" data-theme="' + id + '" data-on="' + (mode === id) + '" aria-pressed="' + (mode === id) + '">' +
+        icon[id] + '<span>' + label + '</span></button>';
+    }
+    // M-498：界面大小（字号、图标、封面、间距一起乘系数；布局机制不动；M-507 基准降到 1.08）
+    var curScale = window.DaliUiScale ? window.DaliUiScale.pct() : 100;
+    function scaleOpt(v) {
+      var on = curScale === v;
+      return '<button type="button" data-scale="' + v + '" data-on="' + on + '" aria-pressed="' + on + '">' +
+        v + '%</button>';
+    }
+    var acc = window.DaliAccent;
+    var picked = acc ? acc.stored() : '';
+    var list = acc ? acc.presets() : [];
+    // M-395：没自选色时，第一枚（粉）就是当前生效的那枚，要亮着
+    var shown = picked || (list.length ? list[0].hex : '');
+    var dots = list.map(function (c) {
+      var on = shown && shown.toLowerCase() === c.hex.toLowerCase();
+      return '<button type="button" class="acc-dot" data-pick="' + c.hex + '" data-on="' + (!!on) + '"' +
+        ' title="' + c.label + ' ' + c.hex + '" aria-label="' + c.label + ' ' + c.hex + '"' +
+        ' style="background:' + c.hex + '"></button>';
+    }).join('');
+    el.innerHTML = paneHead('外观', '选跟随系统、浅色或深色；改完立刻生效，主界面也跟着变。') +
+      '<div class="sec">' +
+        '<div class="row"><div class="row-main"><div class="row-title">主题</div>' +
+          '<div class="row-sub">跟随系统时，Windows 切深浅，这里跟着变。</div></div>' +
+          '<div class="row-side"><div class="seg" role="group" aria-label="主题">' +
+            opt('system', '跟随系统') + opt('light', '浅色') + opt('dark', '深色') + '</div></div></div>' +
+        '<div class="row"><div class="row-main"><div class="row-title">强调色</div>' +
+          '<div class="row-sub">未读标记、徽标和品牌标志。</div>' +
+          '<div class="acc-note" id="accNote"></div></div>' +
+          '<div class="row-side"><div class="acc-dots" role="group" aria-label="强调色">' + dots + '</div>' +
+          '<input class="input acc-hex" id="accHex" spellcheck="false" autocomplete="off" aria-label="自定义色号" ' +
+            'placeholder="#f4a7bb" value="' + esc(picked || '') + '">' +
+          '<button type="button" class="btn btn-secondary" id="accReset">恢复默认</button></div></div>' +
+        '<div class="row"><div class="row-main"><div class="row-title">界面大小</div>' +
+          '<div class="row-sub">字、图标、封面、间距一起放大，布局和弹层位置不动，改完立刻生效。' +
+          'B 站视频画面不跟着放大。</div></div>' +
+          '<div class="row-side"><div class="seg" role="group" aria-label="界面大小">' +
+            scaleOpt(80) + scaleOpt(90) + scaleOpt(100) + scaleOpt(110) + scaleOpt(120) + '</div></div></div>' +
+      '</div>';
+
+    Array.prototype.forEach.call(el.querySelectorAll('[data-theme]'), function (b) {
+      b.addEventListener('click', function () {
+        var m = b.getAttribute('data-theme');
+        try { localStorage.setItem(LS_THEME, m); } catch (e) {}
+        applyTheme(m);
+        renderAppearance(el);
+      });
+    });
+
+    var note = document.getElementById('accNote');
+    var input = document.getElementById('accHex');
+    // M-498：点档位 = 存值 + 立刻应用；外壳（父窗口）靠 storage 事件跟上
+    Array.prototype.forEach.call(el.querySelectorAll('[data-scale]'), function (b) {
+      b.addEventListener('click', function () {
+        var v = parseInt(b.getAttribute('data-scale'), 10);
+        if (window.DaliUiScale) window.DaliUiScale.set(v);
+        try { localStorage.setItem('dali:ui-scale', String(v)); } catch (e) {}
+        renderAppearance(el);
+      });
+    });
+    function say(text, bad) {
+      note.textContent = text || '';
+      if (bad) note.setAttribute('data-bad', 'true'); else note.removeAttribute('data-bad');
+    }
+    Array.prototype.forEach.call(el.querySelectorAll('[data-pick]'), function (b) {
+      b.addEventListener('click', function () {
+        window.DaliAccent.set(b.getAttribute('data-pick'));
+        renderAppearance(el);
+        document.getElementById('accNote').textContent = '已换成 ' + b.getAttribute('data-pick') + '，主界面和所有模块一起变了。';
+      });
+    });
+    if (input) {
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') input.blur(); });
+      input.addEventListener('blur', function () {
+        var v = (input.value || '').trim();
+        if (!v) { window.DaliAccent.reset(); renderAppearance(el); return; }
+        if (!window.DaliAccent.hex(v)) {
+          say('这个色号看不懂，要写成 #f4a7bb 这样（# 加 6 位十六进制），当前颜色没动。', true);
+          input.value = window.DaliAccent.stored() || '';
+          return;
+        }
+        window.DaliAccent.set(v);
+        renderAppearance(el);
+        document.getElementById('accNote').textContent = '已换成 ' + window.DaliAccent.stored() + '，主界面和所有模块一起变了。';
+      });
+    }
+    var rbtn = document.getElementById('accReset');
+    if (rbtn) rbtn.addEventListener('click', function () {
+      window.DaliAccent.reset();
+      renderAppearance(el);
+      document.getElementById('accNote').textContent = '已回到默认色（粉）。';
+    });
+  }
+
+  /* ══ 模块（M-384）：三组 —— 程序自带 builtin / 我放的 Mods / 旧目录遗留 modules ══ */
+  function modPathRow(label, path, extraBtn) {
+    return '<div class="row"><div class="row-main">' +
+      '<div class="row-title">' + esc(label) + '</div>' +
+      '<div class="row-sub" style="word-break:break-all">' + esc(path || '（未知）') + '</div></div>' +
+      (extraBtn ? '<div class="row-side">' + extraBtn + '</div>' : '') + '</div>';
+  }
+
+  function modRow(m, side) {
+    var sub = m.desc || '';
+    if (m.broken) sub = '装坏了：' + m.broken;
+    if (m.versions) sub = m.versions;
+    // M-385：身份是 uid，不是文件夹名
+    var uidTxt = m.uid ? ('uid ' + m.uid) : '缺少 uid（老格式）';
+    return '<div class="row">' +
+      '<div class="row-main"><div class="row-title">' + esc(m.name || m.id) + '</div>' +
+      '<div class="row-sub">' + esc(sub) + '</div>' +
+      '<div class="row-sub">' + esc(uidTxt) + '</div></div>' +
+      '<div class="row-side">' + (side || '') + '</div></div>';
+  }
+
+  function renderMods(el) {
+    var builtin = mods.filter(function (m) { return !m.sub && m.origin === 'builtin'; });
+    var user = mods.filter(function (m) { return !m.sub && m.origin !== 'builtin'; });
+    el.innerHTML = paneHead('模块', '程序自带的模块在 builtin 里，升级时会整个换掉；你自己放的模块放进 Mods 文件夹就会出现，升级不会动它。') +
+      '<div id="modsNote"></div>' +
+      '<div class="sec" id="secBuiltin"></div>' +
+      '<div class="sec" id="secUser"></div>' +
+      '<div class="sec" id="secConflict"></div>' +
+      '<div class="sec" id="secOld"></div>';
+    normalize(el);
+
+    function paint(paths, legacy, layout, oldExists) {
+      // M-384 补：绿色/开发目录布局时模块读自 modules/，说一句免得以为装错了
+      var note = document.getElementById('modsNote');
+      if (note) {
+        var noteTxt = '';
+        if (layout === 'dev') {
+          noteTxt = '当前是开发/绿色目录布局，模块读自 ' + (paths.user || 'modules') + '。';
+        } else if (oldExists) {
+          // 安装时旧 modules/ 没删掉（文件被占用时 RMDir /r 会静默失败），
+          // 软件不加载它，但得让用户知道，并给一键清理
+          noteTxt = '旧 modules 目录没清掉（安装时可能被占用），下面「旧目录遗留」里可以一键清空。';
+        }
+        note.innerHTML = noteTxt
+          ? '<div class="row-sub" style="padding:8px 16px 0;word-break:break-all">' + esc(noteTxt) + '</div>'
+          : '';
+      }
+      var b = document.getElementById('secBuiltin');
+      var u = document.getElementById('secUser');
+      var o = document.getElementById('secOld');
+      var bRows = modPathRow('安装位置', paths.builtin) +
+        (builtin.length
+          ? builtin.map(function (m) {
+              return modRow(m, '<span class="pill">请勿修改</span>');
+            }).join('')
+          : '<div class="empty">这一版没有内置模块。</div>');
+      b.innerHTML = '<div class="row-sub" style="padding:8px 16px 0">程序自带（只读）</div>' + bRows;
+
+      var shadow = legacy.filter(function (x) { return x.reason === 'shadowed'; });
+      var old = legacy.filter(function (x) { return x.reason === 'old' || x.reason === 'alien'; });
+      var uRows = modPathRow('模块放在这里', paths.user,
+        '<button class="btn btn-secondary is-sm" id="modsOpen">打开文件夹</button>');
+      if (user.length) uRows += user.map(function (m) {
+        return modRow(m, m.broken ? '' : '');
+      }).join('');
+      else uRows += '<div class="empty">还没有自己放进去的模块。把模块文件夹拷到上面的路径就行。</div>';
+      shadow.forEach(function (x) {
+        uRows += '<div class="row"><div class="row-main">' +
+          '<div class="row-title">' + esc(x.name || x.id) + '</div>' +
+          '<div class="row-sub">与内置模块同名，未加载（内置那份在用）</div></div>' +
+          '<div class="row-side"><button class="btn btn-secondary is-sm" data-delmod="' + esc(x.id) + '">删除</button></div></div>';
+      });
+      u.innerHTML = '<div class="row-sub" style="padding:8px 16px 0">我放的模块</div>' + uRows;
+
+      // M-385：两个模块同 uid → 先扫到的（内置优先）加载，另一份单列在这里，别静默不加载
+      var conflict = legacy.filter(function (x) { return x.reason === 'conflict'; });
+      var c = document.getElementById('secConflict');
+      if (c) {
+        if (conflict.length) {
+          c.innerHTML = '<div class="row-sub" style="padding:8px 16px 0">冲突（同一 uid，未加载）</div>' +
+            conflict.map(function (x) {
+              var twin = mods.filter(function (m) { return m.uid === x.uid; })[0];
+              var other = twin && twin.dir ? '已加载的那份：' + twin.dir : '另一份已经在用';
+              return '<div class="row"><div class="row-main">' +
+                '<div class="row-title">' + esc(x.name || x.id) + '</div>' +
+                '<div class="row-sub">uid ' + esc(x.uid) + ' 和另一份重复，这份没加载</div>' +
+                '<div class="row-sub" style="word-break:break-all">' + esc(x.dir || '') + '<br>' + esc(other) + '</div></div>' +
+                '<div class="row-side"><button class="btn btn-secondary is-sm" data-delmod="' + esc(x.id) + '">删除</button></div></div>';
+            }).join('');
+        } else {
+          c.innerHTML = '';
+        }
+      }
+
+      var oRows = old.length
+        ? old.map(function (x) {
+            return '<div class="row"><div class="row-main">' +
+              '<div class="row-title">' + esc(x.name || x.id) + '</div>' +
+              '<div class="row-sub">' + (x.reason === 'old' ? '旧版本带过这个模块，已停用' : '旧 modules 目录里认不出是谁的，已停用') + '</div></div>' +
+              '<div class="row-side"><button class="btn btn-secondary is-sm" data-delmod="' + esc(x.id) + '">删除</button></div></div>';
+          }).join('')
+        : '<div class="empty">没有遗留模块。</div>';
+      o.innerHTML = '<div class="row-sub" style="padding:8px 16px 0">旧目录遗留（已停用）</div>' +
+        (old.length || oldExists
+          ? '<div class="row"><div class="row-main"><div class="row-title">旧 modules 目录</div>' +
+            '<div class="row-sub" style="word-break:break-all">' + esc(paths.old || 'modules') +
+            (oldExists && !old.length ? '（目录还在，里面没有能认出来的模块）' : '') + '</div></div>' +
+            '<div class="row-side"><button class="btn btn-secondary is-sm" id="oldDelAll">全部删除</button></div></div>'
+          : '') + oRows;
+
+      var open = document.getElementById('modsOpen');
+      if (open) open.addEventListener('click', function () { api('mods_open_dir').catch(function () {}); });
+      Array.prototype.forEach.call(el.querySelectorAll('[data-delmod]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-delmod');
+          DSHDialog.show({
+            title: '删除模块',
+            text: '会把「' + id + '」这个文件夹整个删掉。删了拿不回来，歌单之类的数据不跟着删。',
+            ok: '删除',
+            danger: true
+          }).then(function (yes) {
+            if (!yes) return;
+            api('legacy_delete', { id: id }).then(function () { boot(); }).catch(function (e) {
+              DSHDialog.alert('删不掉', (e && e.message) || String(e));
+            });
+          });
+        });
+      });
+      var all = document.getElementById('oldDelAll');
+      if (all) all.addEventListener('click', function () {
+        DSHDialog.show({
+          title: '删掉旧 modules 目录里的模块',
+          text: '会把旧 modules 目录里剩下的模块文件夹全部删掉。你自己放在 Mods 里的不动。删了拿不回来。',
+          ok: '全部删掉',
+          danger: true
+        }).then(function (yes) {
+          if (!yes) return;
+          api('legacy_delete_all').then(function () { boot(); }).catch(function (e) {
+            DSHDialog.alert('删不掉', (e && e.message) || String(e));
+          });
+        });
+      });
+    }
+
+    api('legacy_list').then(function (d) {
+      paint((d && d.paths) || {}, (d && d.legacy) || [], (d && d.layout) || '', !!(d && d.oldExists));
+    }).catch(function () { paint({}, [], '', false); });
+  }
+
+
+
+  function renderStartup(el) {
+    el.innerHTML = paneHead('启动', '现在启动时会打开上次用的那个模块；模块没了就回到第一个能用的。') +
+      '<div class="sec">' +
+      '<div class="row"><div class="row-main">' +
+      '<div class="row-title">随 Windows 开机启动</div>' +
+      '<div class="row-sub" id="asDesc">正在读…</div>' +
+      '</div><div class="row-side"><button class="switch" id="asSw" role="switch" aria-checked="mixed" data-unknown aria-label="随 Windows 开机启动"><span class="trk"></span><span class="dot"></span></button></div></div>' +
+      '</div>';
+    var sw = document.getElementById('asSw');
+    var desc = document.getElementById('asDesc');
+    function paint(d) {
+      var on = !!(d && d.on);
+      // M-558：真值到了才画，一帧到位；页面刚出来那一下是未知态（压暗、点不动）
+      DaliSwitch.set(sw, on);
+      if (!on) {
+        desc.textContent = '关着：开机不会自己启动。';
+        return;
+      }
+      if (d.matchesSelf === false) {
+        desc.textContent = '开着，但启动项里记的还是别的路径（' + (d.value || '') + '），可能是程序被挪过位置。关一次再打开就会改成现在这个。';
+      } else {
+        desc.textContent = '开着：开机后会自己启动。';
+      }
+    }
+    api('app_autostart_get').then(paint).catch(function () {
+      desc.textContent = '读不到启动项状态（注册表读不了）。';
+    });
+    sw.addEventListener('click', function () {
+      var want = sw.getAttribute('data-on') !== 'true';
+      sw.disabled = true;
+      api('app_autostart_set', { on: want }).then(function (d) {
+        sw.disabled = false;
+        paint(d);
+      }).catch(function (e) {
+        sw.disabled = false;
+        desc.textContent = '改不了：' + ((e && e.message) ? e.message : '写启动项被拦住了');
+      });
+    });
+
+  }
+
+
+  /* ── 检查更新（M-70）：状态都在内核里，这里只是轮询 + 画出来 ── */
+  var upd = { phase: 'idle', message: '', details: '', version: '', notes: '', size: 0, got: 0, checkedAt: 0, current: '', available: false };
+  var updTimer = null;
+
+  function mb(n) {
+    if (!n) return '0 MB';
+    return (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB';
+  }
+  function hhmm(ms) {
+    if (!ms) return '';
+    var d = new Date(ms), n = new Date();
+    var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    return d.toDateString() === n.toDateString() ? t : ((d.getMonth() + 1) + '-' + d.getDate() + ' ' + t);
+  }
+  function updApply(d) {
+    if (!d) return;
+    var prevPhase = upd.phase;
+    upd.phase = d.phase || 'idle';
+    upd.message = d.message || '';
+    upd.details = d.details || '';
+    upd.version = d.version || '';
+    upd.notes = d.notes || '';
+    upd.size = d.size || 0;
+    upd.got = d.got || 0;
+    upd.checkedAt = d.checkedAt || 0;
+    upd.current = d.current || '';
+    upd.available = !!d.available;
+    if (upd.phase !== prevPhase) upd.sizeWait = 0;
+  }
+  function updPaint() {
+    var box = document.getElementById('abUpd');
+    if (!box) return;
+    var p = upd.phase;
+    var h = '';
+    if (p === 'checking') {
+      h = '<div class="rd">正在检查更新…</div>';
+    } else if (p === 'uptodate') {
+      h = '<div class="rd">已经是最新版本' + (upd.checkedAt ? '（' + hhmm(upd.checkedAt) + ' 查的）' : '') + '。</div>';
+    } else if (p === 'error') {
+      h = '<div class="rd bad">' + esc(upd.message || '出了点问题') + '</div>';
+      if (upd.details) {
+        h += '<details class="abNotes"><summary>详情</summary><div>' + esc(upd.details) + '</div></details>';
+      }
+      h += '<div class="abActs"><button class="btn btn-secondary" id="abRetry">重试</button></div>';
+    } else if (p === 'available' || p === 'downloading' || p === 'installing' || p === 'cancelled') {
+      var pct = upd.size ? Math.min(100, Math.round(upd.got * 100 / upd.size)) : 0;
+      if (p === 'available') {
+        h += '<div class="rd">发现新版本 <b>' + esc(upd.version) + '</b>，你现在是 ' + esc(upd.current) + '。' +
+          '安装包 ' + (upd.size ? mb(upd.size) : '大小未知') + '。</div>';
+      } else if (p === 'cancelled') {
+        h += '<div class="rd">已取消更新，版本还是 ' + esc(upd.current) + '。</div>';
+      } else {
+        h += '<div class="rd">' + (p === 'installing' ? '下载完了，正在安装，装好会自动重开…' : '正在下载安装包…') +
+          '<br>' + mb(upd.got) + (upd.size ? ' / ' + mb(upd.size) + '（' + pct + '%）' : '') + '</div>';
+      }
+      if (p === 'downloading' || p === 'installing') {
+        h += '<div class="prog"><i style="width:' + pct + '%"></i></div>';
+      }
+      if (upd.notes) {
+        h += '<details class="abNotes"><summary>更新说明</summary><div>' + esc(upd.notes) + '</div></details>';
+      }
+      if (p === 'available' || p === 'cancelled') {
+        h += '<div class="abActs"><button class="btn btn-primary" id="abGo">立即更新</button></div>';
+      }
+      if (p === 'downloading') {
+        h += '<div class="abActs"><button class="btn btn-secondary" id="abCancel">取消</button></div>';
+      }
+    }
+    box.innerHTML = h;
+    var go = document.getElementById('abGo');
+    if (go) go.addEventListener('click', startUpdate);
+    var cc = document.getElementById('abCancel');
+    if (cc) cc.addEventListener('click', cancelUpdate);
+    var rt = document.getElementById('abRetry');
+    if (rt) rt.addEventListener('click', startCheck);
+    var chk = document.getElementById('abCheck');
+    if (chk) chk.disabled = (p === 'checking' || p === 'downloading' || p === 'installing');
+  }
+  // 检查/下载都由内核在后台做，这里只按节奏问状态；切走页面不影响进度
+  function updFollow() {
+    if (updTimer) { clearTimeout(updTimer); updTimer = null; }
+    // 检查完到「发现新版本」时，安装包大小是后台另起线程量的，可能晚一两秒才回来；
+    // 这里继续轻量轮询一小会儿，等大小到了再画一次，免得页面上一直写「大小未知」。
+    var settle = upd.phase === 'available' && !upd.size && (upd.sizeWait || 0) < 24;
+    if (settle) upd.sizeWait = (upd.sizeWait || 0) + 1;
+    if (upd.phase !== 'checking' && upd.phase !== 'downloading' && !settle) return;
+    updTimer = setTimeout(function () {
+      updTimer = null;
+      api('app_update_status').then(function (d) {
+        updApply(d);
+        if (view.kind === 'general' && view.key === 'about') updPaint();
+        renderNav();
+        updFollow();
+      }).catch(function () { updFollow(); });
+    }, 350);
+  }
+  function startCheck() {
+    upd.phase = 'checking';
+    upd.sizeWait = 0;
+    upd.message = '正在检查…';
+    updPaint();
+    renderNav();
+    api('app_update_check').then(function (d) {
+      updApply(d);
+      updPaint();
+      renderNav();
+      updFollow();
+    }).catch(function (e) {
+      upd.phase = 'error';
+      // M-506：开发版内核会直接回「开发版不检查更新」，这句要原样给用户看，别换成泛泛的失败文案
+      var msg = (e && e.message) ? String(e.message) : '';
+      upd.message = /开发版/.test(msg) ? msg : '检查失败：出了点问题，稍后再点「重试」试一次。';
+      upd.details = /开发版/.test(msg) ? '' : msg;
+      updPaint();
+      renderNav();
+    });
+  }
+  function startUpdate() {
+    api('app_update_install').then(function (d) {
+      updApply(d);
+      updPaint();
+      renderNav();
+      updFollow();
+    }).catch(function (e) {
+      upd.phase = 'error';
+      upd.message = '更新失败：出了点问题，稍后再点「重试」试一次。';
+      upd.details = (e && e.message) ? e.message : '';
+      updPaint();
+    });
+  }
+  function cancelUpdate() {
+    api('app_update_cancel').then(function (d) {
+      updApply(d);
+      updPaint();
+      renderNav();
+    }).catch(function () {});
+  }
+
+  function renderAbout(el) {
+    el.innerHTML = paneHead('关于', '大力工具 DaLiTools') +
+      '<div class="sec">' +
+      // M-501：仓库整块提到最上面，排在版本之前（用户 2026-12-03 要求）
+      '<div class="row"><div class="row-main"><div class="row-title">仓库</div>' +
+      '<div class="row-sub"><a href="#" id="abRepo" class="lnk">github.com/LiDaLiii/DaLiTools</a>' +
+      '　点开用系统浏览器打开。</div></div>' +
+      '<div class="row-side"><button class="btn star-btn" id="abStar">' +
+      '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">' +
+      '<path d="M8 1.6l1.94 3.93 4.34.63-3.14 3.06.74 4.32L8 11.51l-3.88 2.03.74-4.32L1.72 6.16l4.34-.63z"/></svg>' +
+      '点个 Star</button></div></div>' +
+      '<div class="row"><div class="row-main"><div class="row-title">版本</div>' +
+      '<div class="row-sub" id="abVer">正在读…</div></div>' +
+      '<div class="row-side"><button class="btn btn-secondary is-sm" id="abCheck">检查更新</button></div></div>' +
+      '<div class="row is-update"><div class="row-main"><div id="abUpd"></div></div></div>' +
+      '<div class="row"><div class="row-main"><div class="row-title">本版更新</div>' +
+      '<div class="row-sub" id="abWhat">正在读…</div></div></div>' +
+      '<div class="row"><div class="row-main"><div class="row-title">意见投递</div>' +
+      '<div class="row-sub"><a href="#" id="abMail" class="lnk">3202907402@qq.com</a>' +
+      '　点开写邮件。</div></div></div>' +
+      '</div>';
+    api('app_version').then(function (d) {
+      var slot = document.getElementById('abVer');
+      if (slot && d && d.version) slot.textContent = d.version + '（编译时从程序版本号里读的，不是页面上写死的数字）';
+      if (!verText && d && d.version) {
+        verText = 'DaLiTools ' + d.version;
+        var v = document.getElementById('navVer');
+        if (v) v.textContent = verText;
+      }
+    }).catch(function () {
+      var slot = document.getElementById('abVer');
+      if (slot) slot.textContent = '读不到版本号。';
+    });
+    var abBtn = document.getElementById('abCheck');
+    if (abBtn) abBtn.addEventListener('click', startCheck);
+    // 打开这一页先问一次状态：下载中途切走再回来，进度条还在
+    api('app_update_status').then(function (d) {
+      updApply(d);
+      updPaint();
+      renderNav();
+      updFollow();
+    }).catch(function () {});
+    // 本版更新：内容由内核从 docs/CHANGELOG.md 里按当前版本号取，页面不写死
+    api('app_changelog').then(function (d) {
+      var box = document.getElementById('abWhat');
+      if (!box) return;
+      var text = (d && d.text) ? String(d.text) : '';
+      if (!text) {
+        box.textContent = '这一版没有找到更新说明。';
+        return;
+      }
+      var lines = text.split('\n')
+        .filter(function (x) { return !/^\s*-{3,}\s*$/.test(x); })   // M-405：段落末尾那条分隔线不展示（要在去掉行首 - 之前判）
+        .map(function (x) { return x.replace(/\*\*/g, '').replace(/^\s*-\s*/, '').trim(); })
+        .filter(function (x) { return x.length > 0; });
+      box.innerHTML = lines.map(function (x) { return '<p class="ab-what">' + esc(x) + '</p>'; }).join('');
+    }).catch(function () {
+      var box = document.getElementById('abWhat');
+      if (box) box.textContent = '读更新说明失败。';
+    });
+    var repo = 'https://github.com/LiDaLiii/DaLiTools';
+    function openUrl(url, onFail) {
+      api('open_url', { url: url }).catch(function (e) {
+        if (onFail) onFail((e && e.message) ? e.message : '未知原因');
+      });
+    }
+    var link = document.getElementById('abRepo');
+    if (link) {
+      link.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        openUrl(repo, function (why) { link.textContent = '打不开浏览器：' + why; });
+      });
+    }
+    var star = document.getElementById('abStar');
+    if (star) star.addEventListener('click', function () { openUrl(repo); });
+    var mail = document.getElementById('abMail');
+    if (mail) {
+      mail.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        openUrl('mailto:3202907402@qq.com', function (why) { mail.textContent = '打不开邮件：' + why; });
+      });
+    }
+  }
+
+  function renderModulePane(el) {
+    var m = null;
+    mods.forEach(function (x) { if (x.id === view.id) m = x; });
+    if (!m || !m.settings) {
+      el.innerHTML = paneHead('模块设置') + '<div class="sec"><div class="empty">这个模块没有设置页（可能在重新扫描后不在了）。</div></div>';
+      normalize(el);
+      return;
+    }
+    var bust = Date.now();
+    var src = '/modules/' + encodeURIComponent(m.id) + '/' + String(m.settings).replace(/^\/+/, '') + '?v=' + bust;
+    el.innerHTML = paneHead(m.name || m.id, m.desc || '') +
+      '<iframe id="setFrame" src="' + esc(src) + '" title="模块设置"></iframe>';
+    // 把当前主题转给模块设置页，让它跟外壳一个深浅
+    var fr = document.getElementById('setFrame');
+    if (fr) {
+      fr.addEventListener('load', function () {
+        try {
+          fr.contentWindow.postMessage({ type: 'dali:theme', theme: document.documentElement.dataset.theme }, '*');
+        } catch (e) {}
+      });
+    }
+  }
+
+  /* ══ 内嵌模式的两个出口：返回按钮 / Esc（M-214） ══ */
+  function askClose() {
+    if (!document.documentElement.dataset.inline) { window.close(); return; }
+    try { window.parent.postMessage({ type: 'dali:settings-close' }, '*'); } catch (e) {}
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!document.documentElement.dataset.inline) return;
+    // 模块设置页里按 Esc 先不当「关整页」，免得在输入框里误触
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    askClose();
+  });
+  // 外壳让我直接翻到某一页（比如从菜单进「关于」）
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type !== 'dali:settings-go' || !d.page) return;
+    var keys = { appearance: 1, mods: 1, startup: 1, about: 1 };
+    if (!keys[d.page]) return;
+    view = { kind: 'general', key: d.page };
+    renderNav(); renderPane();
+  });
+
+  /* ══ 启动：先拿模块列表，再画 ══ */
+  function boot() {
+    api('list_modules').then(function (list) {
+      mods = list || [];
+      if (view.kind === 'module') {
+        var still = settingsMods().some(function (m) { return m.id === view.id; });
+        if (!still) view = { kind: 'general', key: 'appearance' };
+      }
+      renderNav(); renderPane();
+    }).catch(function (e) {
+      document.getElementById('pane').innerHTML =
+        paneHead('设置') + '<div class="sec"><div class="empty">拿不到模块列表：' + esc(e.message || e) + '</div></div>';
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

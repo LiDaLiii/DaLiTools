@@ -1,0 +1,11 @@
+{
+  "id": "tidy",
+  "uid": "dali.tidy",
+  "name": "常驻功能",
+  "desc": "合并重复窗口、剪贴板历史、老板键",
+  "icon": "常",
+  "version": "0.2.0",
+  "entry": "ui/index.html",
+  "window": { "width": 760, "height": 600, "decorations": false, "resizable": true },
+  "permissions": ["shell:open", "win:control"]
+}

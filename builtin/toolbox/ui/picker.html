@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>框选区域</title>
+<link rel="stylesheet" href="/design/tokens.css" />
+<style>
+  /* 框选层盖在任何程序（包括深色/浅色桌面）上，所以这里刻意用中性色，
+     不跟随主题变量：跟随了反而会在某些背景上看不清。
+     这一层是**透明窗**：不截图、不铺底图，你看到的就是真实的桌面本身，
+     压暗和挖洞全靠下面几层半透明黑。所以拖的时候视频还在动。 */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: transparent;
+    cursor: crosshair;
+    user-select: none; -webkit-user-select: none;
+  }
+  /* 压暗层。
+     没拖框时：整层半透明黑（#dim.full）—— 下面透出来的就是真实桌面。
+     拖框时：这块 div 正好等于选区，自己透明，用一圈巨大的 box-shadow
+     把「选区之外」全部压暗 —— 于是选区里露出的是屏幕本身（活的），
+     和系统截图「选区亮、周围暗」是同一个效果，但这里没有任何截图。 */
+  #dim { position: absolute; pointer-events: none; }
+  #dim.full { left: 0; top: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, .46); } /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  #dim.hole {
+    background: transparent;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .46); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  }
+
+  /* 选区边框：细白线 + 一圈暗描边，亮背景和暗背景上都看得见 */
+  #sel {
+    position: absolute; display: none; pointer-events: none;
+    border: 1px solid #fff; /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .55); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  }
+  /* 四角小方块，系统的截图也是这个样式 */
+  #sel i {
+    position: absolute; width: 7px; height: 7px;
+    background: #fff; border-radius: 0; /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  }
+  #sel i.tl { left: -4px; top: -4px; }
+  #sel i.tr { right: -4px; top: -4px; }
+  #sel i.bl { left: -4px; bottom: -4px; }
+  #sel i.br { right: -4px; bottom: -4px; }
+
+  /* 十字准星：mix-blend-mode: difference 会在任何底色上自动变成反差色，
+     不用管底下是白底还是黑底 */
+  #cx, #cy {
+    position: absolute; display: none; pointer-events: none;
+    background: #fff; mix-blend-mode: difference; opacity: .55; /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  }
+  #cx { left: 0; width: 100%; height: 1px; }
+  #cy { top: 0; width: 1px; height: 100%; }
+
+  /* 尺寸标签，跟着选区右下角走 */
+  #badge {
+    position: absolute; display: none; pointer-events: none;
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--r-1);
+    background: rgba(0, 0, 0, .82); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    color: #fff; /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    font: 500 var(--fs-12)/1.5 var(--font-mono, ui-monospace, Consolas, monospace);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .4); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  }
+
+  #tip {
+    position: absolute; left: 50%; top: 20px;
+    transform: translateX(-50%);
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .72); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    color: #fff; /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    font: 500 var(--fs-12)/1.6 var(--font-ui, system-ui, sans-serif);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #tip b { color: #fff; } /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+  #tip span { color: rgba(255, 255, 255, .62); } /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+
+  #foot {
+    position: absolute; left: 50%; bottom: 22px;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, .66); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    font: 400 var(--fs-12)/1.6 var(--font-ui, system-ui, sans-serif);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8); /* ui-lint-ignore 框选层压在任何程序上，遮罩与选框必须绝对色，不跟主题 */
+    white-space: nowrap;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div id="dim" class="full"></div>
+  <div id="sel"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <div id="cx"></div>
+  <div id="cy"></div>
+  <div id="badge"></div>
+  <div id="tip">按住左键拖一个框 <span>· 松手生效</span></div>
+  <div id="foot">Esc 或右键取消</div>
+  <script src="/modules/toolbox/ui/pick.js"></script>
+</body>
+</html>

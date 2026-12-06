@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>关闭画面</title>
+<link rel="stylesheet" href="../design/tokens.css">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  /* 画面窗右上角那颗关闭钮：自己就是一个小窗，不靠 B 站页面里的任何元素。
+     小窗的实际尺寸会被系统夹到 ~122×31（Rust 侧已用 SetWindowRgn 裁掉多余部分），
+     所以按钮锚在右上角、固定 26px 圆，别跟着窗口拉伸。 */
+  #x {
+    position: absolute; top: 0; right: 0; width: 26px; height: 26px; box-sizing: border-box;
+    border: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-scrim); color: var(--text-on-scrim); cursor: pointer;
+    border-radius: 50%; font: 600 14px/1 var(--font-ui, system-ui, sans-serif);
+  }
+  #x:hover { filter: brightness(1.45); }
+</style>
+</head>
+<body>
+<button id="x" title="收起画面（声音继续）" aria-label="收起画面">✕</button>
+<script>
+  // 只发一条「把画面收起来」：不重载页面，声音不断
+  document.getElementById('x').addEventListener('click', function () {
+    fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: 'music_video_hide', args: {} })
+    }).catch(function () {});
+  });
+</script>
+</body>
+</html>

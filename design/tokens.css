@@ -1,0 +1,499 @@
+/* DaLiTools 设计令牌 —— 全站唯一来源
+ *
+ * 视觉方向：OpenCode Desktop 的设置界面。
+ *   浅灰画布 + 纯白内容面；只有发丝线，没有装饰阴影；
+ *   层次靠灰度深浅区分，强调色只在「当前/聚焦」这种瞬时状态上出现。
+ *
+ * 规则：
+ *   - 模块里禁止写死颜色和字号，一律用这里的变量；
+ *   - 字号只有 4 档（12 / 14 / 16 / 20），间距只有 5 档（4 / 8 / 12 / 16 / 24），
+ *     圆角全站只有一个值（6px）。旧变量名保留（外壳和模块在引用），只改取值。
+ */
+
+:root {
+  /* ── 界面缩放（M-498）：1 / 1.1 / 1.2，由 design/uiscale.js 按档位写进来 ──
+     只乘「尺寸」（字号 / 间距 / 圆角 / 行高 / 图标 / 封面），**不动布局机制**：
+     不用 zoom、不用 transform: scale、不写 calc(100% / s)——那套会把菜单位置、
+     鼠标坐标、页面高度三样算错，点不到、面板跑位、页面发黑都是它带来的。
+     所以这里只提供系数，具体乘在下面的 --fs-* / --sp-* / --r-* 和组件里的图标、封面上。 */
+  --ui-scale: 1;
+  /* ── 字体（只用系统字体，不引外部字体文件） ── */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "Courier New", monospace;
+
+  /* ── 字号：全站 4 档 ──
+     旧名字保留：fs-11 → 12，fs-12 → 12，fs-13/14 → 14，fs-16 → 16，fs-20/26 → 20
+     M-498：全部乘 --ui-scale，界面缩放只动尺寸、不动布局机制（见 design/uiscale.js） */
+  --fs-11: calc(12px * var(--ui-scale));
+  --fs-12: calc(12px * var(--ui-scale));
+  --fs-13: calc(14px * var(--ui-scale));
+  --fs-14: calc(14px * var(--ui-scale));
+  --fs-16: calc(16px * var(--ui-scale));
+  --fs-20: calc(20px * var(--ui-scale));
+  --fs-26: calc(20px * var(--ui-scale));
+
+  /* ── 间距：全站 5 档 ──
+     原来 20 / 32 两档收进 16 / 24，免得出现第六、第七个值；旧名字留着。
+     M-498：同样乘 --ui-scale，字变大的时候间距跟着匀一点。 */
+  --sp-1: calc(4px * var(--ui-scale));
+  --sp-2: calc(8px * var(--ui-scale));
+  --sp-3: calc(12px * var(--ui-scale));
+  --sp-4: calc(16px * var(--ui-scale));
+  --sp-5: calc(16px * var(--ui-scale));
+  --sp-6: calc(24px * var(--ui-scale));
+  --sp-8: calc(24px * var(--ui-scale));
+
+  /* ── 图标列的槽宽与图标尺寸（M-529）：一处定义，图标列按钮和顶栏那个切换键共用 ──
+     56 = 图标列整条宽（图标栏 56 + 模块左边距 8 里那条 56 的槽），44 = 里面按钮的方块。
+     切换键要跟下面那排按钮对齐、一样大，就只能读这两个数，不许再各写一份。 */
+  --rail-w: calc(56px * var(--ui-scale));
+  --rail-btn: calc(44px * var(--ui-scale));
+  /* M-531：顶栏左上那颗切换键的方块（36 档，跟模块侧栏的行高同一档）——它坐在 42.64 的顶栏里，
+     不能再塞 44 的方块（上沿会被窗口裁掉 2.44，用户「收缩时不对齐」看到的就是缺一块）。 */
+  --rail-btn-sm: calc(36px * var(--ui-scale));
+  /* M-531：三条图标列的公共中心线 = 图标列整条宽的一半。外壳图标列、模块收起列、
+     顶栏那颗切换键都按它摆，三种状态一条竖线。 */
+  --icon-line: calc(var(--rail-w) / 2);
+
+  /* ── 内容区最大宽度（M-229）：全站唯一一处，模块不许再自己定一个 ──
+     它只是上限、不是固定宽。容器一律写
+       width: 100%; max-width: var(--content-max); margin-inline: auto;
+     屏幕比它宽就收到 1440 左右居中等距留白；屏幕比它窄就自然吃满可视宽，
+     两侧只剩内距，任何情况下都不出横向滚动。两侧内距跟着宽度走：
+     ≥1024 是 24，≤1024 收到 16（见 components.css 的 .page）。
+     通宽的元素（播放条、窗口区之外的整条底）可以越过这个上限。 */
+  --content-max: 1440px;
+
+  /* ── 行间缝（M-180）：可悬停的行（.nav-item / .srow / .row）之间留一道窄缝，
+     悬停底色是一块一块的、不互相贴住；行高本身不变，只加竖向间距。
+     M-198：侧栏条目（带小封面那种）原来跟列表行共用 2px，挤得几乎贴住，
+     单独抬到 4px；列表行仍用 --row-gap，行高不变。 */
+  --row-gap: calc(2px * var(--ui-scale));
+  --nav-gap: calc(4px * var(--ui-scale));
+
+  /* ── 侧栏条目行高（M-201）：32 → 36 ──
+     侧栏条目里带 28px 小封面，行高 32 时封面上下只剩 2px，悬停底色像贴在图上；
+     36 让上下内距各 4px（封面 28 居中）。只管 .nav-item 这一种行：
+     .nav-sec 组标题仍 32，歌曲行 .srow（56）与表格行 .row 不动。 */
+  --row-h-nav: calc(36px * var(--ui-scale));
+
+  /* ── 精简行行高（M-199）：首页窄卡里的 .lrow ──
+     同一行要放封面 28、歌名 13、歌手 11、行尾数字，48 比 .srow（56）矮一截，
+     一屏多看两条；比 44 再矮就挤了，上下内距各 4px 才不贴边。 */
+  --row-h-lite: calc(46px * var(--ui-scale));
+
+  /* ── 块间距（M-198）：
+     --gap-block：组标题与组内第一条之间，12px（标题像一行小字，抬开才不像第一条的附注）
+     --gap-group：组与组之间，16px（上一个组的末条到下一个组标题，比组内缝大一号） */
+  --gap-block: calc(12px * var(--ui-scale));
+  --gap-group: calc(16px * var(--ui-scale));
+
+  /* ── 圆角：全站一个值 ── */
+  --r-1: calc(6px * var(--ui-scale));
+  --r-2: calc(6px * var(--ui-scale));
+  --r-3: calc(6px * var(--ui-scale));
+  --r-4: calc(6px * var(--ui-scale));
+  /* full = 真圆（头像、小圆点、转圈、开关钮）；别写 50%，border-box 下按宽高算才可靠 */
+  --r-full: 999px;
+
+  /* ── 动效 ── */
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --t-slow: 280ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* M-548：切形态（侧栏 ⇄ 顶栏）的节奏。外壳的卡片留白与模块的顶部让位**必须共用这一条**，
+     两边反相、同时长同曲线，净位移才恒定（内容原地不动、卡片自己往上长）。
+     放在 tokens 里而不是外壳里：模块 iframe 是独立文档，拿不到外壳身上的变量。 */
+  --nav-t: 260ms;
+  --nav-ease: cubic-bezier(.22, .61, .36, 1);
+
+  --z-window: 1;
+  --z-overlay: 50;
+  --z-menu: 60;
+  --z-toast: 90;
+
+  /* ── 原生色板：中性灰（保留给色板工具与旧引用） ── */
+  --grey-50: #ffffff;
+  --grey-100: #fafafa;
+  --grey-200: #f3f3f3;
+  --grey-300: #ececec;
+  --grey-400: #dbdbdb;
+  --grey-500: #aeaeae;
+  --grey-600: #808080;
+  --grey-700: #5c5c5c;
+  --grey-800: #3a3a3a;
+  --grey-900: #2e2e2e;
+  --grey-1000: #242424;
+  --grey-1100: #1c1c1c;
+  --grey-1200: #101010;
+
+  /* ── 强调色候选（给「强调色」选择器用，真正生效的是 --accent-base） ── */
+  --blue-400: #a2bcff;
+  --blue-500: #7698fd;
+  --blue-600: #3b5cf6;
+  --blue-700: #0b34f4;
+  --red-400: #f29b96;
+  --red-500: #f17471;
+  --red-600: #e5484d;
+  --red-700: #d92e3c;
+  --green-400: #96e3a6;
+  --green-500: #6bd586;
+  --green-600: #2f9e63;
+  --green-700: #237a4c;
+  --yellow-500: #f2cf76;
+  --yellow-600: #e0a13a;
+  --yellow-700: #c8871f;
+  --purple-500: #8271f8;
+  --purple-600: #7152f4;
+
+  --accent-preset-blue: var(--blue-600);
+  --accent-preset-purple: var(--purple-600);
+  --accent-preset-green: var(--green-600);
+  --accent-preset-orange: #d97a35;
+  --accent-preset-red: var(--red-600);
+  --accent-preset-cyan: #2f9ba6;
+  /* M-395：粉 = 默认强调色本身（跟 --accent-pick 默认值同色），排在选择器第一位；原洋红已删 */
+  --accent-preset-pink: #f4a7bb;
+}
+
+/* ══════════════════ 浅色（默认） ══════════════════ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 四层底色（M-226）：卡片不描边也不投影，只能靠明暗说清楚「这张纸浮在哪儿」。
+     顺序是「由外到内越来越亮」：外壳 #e6e6e6(230) → 模块侧栏 #ededed(237) →
+     模块内容区 #f4f4f4(244) → 卡片/面板 #ffffff(255)。外壳永远比模块内容更「外」一档，
+     深色反过来由外到内越来越暗（37 → 26 → 20，卡片 44 仍是最亮那档）。
+     判断标准不是差几个灰阶，是相邻两层的相对亮度比，都过 1.06 才看得出来。 */
+  --bg-base: #f4f4f4;
+  --bg-side: #ededed;
+  --bg-page: #e6e6e6;
+  --bg-layer: #ffffff;
+  /* 卡片里的二级面（胶囊、条目底），比卡片白再退一档，压在纯白卡上 */
+  --bg-raised: #ececec;
+  --bg-hover: rgba(0, 0, 0, .04);
+  --bg-active: rgba(0, 0, 0, .07);
+  --bg-input: #d5d5d5;
+  /* 输入类控件的底面（M-185）：默认只比白卡深一点点、贴着卡片走；
+     悬停深一档；聚焦最亮（浅色就是白卡本身）；禁用比默认更闷。
+     --bg-input(#d5d5d5) 留给进度槽这类「凹下去」的东西，不当输入框底。 */
+  --bg-field: rgba(0, 0, 0, .04);
+  --bg-field-hover: rgba(0, 0, 0, .07);
+  --bg-field-focus: #ffffff;
+  --bg-field-off: rgba(0, 0, 0, .02);
+  /* 按钮统一用输入框那档底面（M-197）：默认 --bg-field、悬停 --bg-field-hover、
+     按下再深一格；危险按钮给一层淡红底，不再只有红字挂在卡片上。
+     透明度单独进 tokens，组件里不写死 rgba。
+     M-197 起 .btn-secondary 跟默认按钮同底，旧的 --btn-2-bg/hover/press 已删。 */
+  --bg-field-press: rgba(0, 0, 0, .10);
+  --btn-danger-bg: color-mix(in oklab, var(--danger) 12%, transparent);
+  --btn-danger-bg-hover: color-mix(in oklab, var(--danger) 18%, transparent);
+  --bg-scrim: rgba(0, 0, 0, .35);
+  /* 压在 --bg-scrim 上的字/图标（如封面上的播放三角），深浅两套都是白 */
+  --text-on-scrim: #ffffff;
+
+  --text: #1f1f1f;
+  --text-2: #4a4a4a;
+  --text-3: #6f6f6f;
+  --text-4: #b0b0b0;
+  --text-invert: #ffffff;
+
+  --line: rgba(0, 0, 0, .07);
+  --line-strong: rgba(0, 0, 0, .14);
+
+  /* 强调色只给聚焦环、当前项用；下面两行是用户自选色号时才生效的入口（见文件末尾）：
+     M-326：默认强调色改成插件定的 #f4a7bb（粉），浅色/深色同一个色号；
+     文字与图标一律取 --accent-raw（原色，不压暗），--accent-base 只留给实心块。 */
+  --accent-pick: #f4a7bb;
+  --accent-pick-darken: 0%;
+  --accent-base: #f4a7bb;
+  --accent-lift: #000000;
+  /* M-294：强调色拆两层。
+     --accent-raw  = 用户挑的原色（没挑就是默认色），给面积/装饰用：选中淡底、进度线、
+                     频谱、爱心这类整片填色，不压暗，看起来就是他选的那个色。
+     --accent-base = 需要压白字/压深底的实心块才用的压暗档（accent.js 按对比度算出压多少），
+                     以及浅色主题里当文字色用时的档位，保证可读。
+     用户没自选色时两层同值，观感与改动前逐像素一致。 */
+  --accent-hover-mix: 85%;
+  --accent-soft-mix: 10%;
+  --accent-line-mix: 40%;
+  --accent: var(--accent-base);
+  --accent-raw: var(--accent-base);
+  /* M-282：第二强调色（原「强调色_播放器」升级）。默认跟系统强调色一致；进播放层时由
+     模块按封面色把内联 --accent-2 写到 <html> 上，退出落地后再摘。--accent-player 是
+     同一个值的旧名字，留给 M-280 的渐变引用；全局 --accent 只在 body.pa-on 里临时改指。 */
+  --accent-2: var(--accent);
+  --accent-player: var(--accent-2);
+  --accent-hover: color-mix(in oklab, var(--accent-base) var(--accent-hover-mix), var(--accent-lift));
+  --accent-soft: color-mix(in oklab, var(--accent-raw) var(--accent-soft-mix), transparent);
+  --accent-line: color-mix(in oklab, var(--accent-raw) var(--accent-line-mix), transparent);
+  --danger: #d93a3f;
+  /* 淡红底上写字用的深一号红：--danger 直接压在淡底上只有 3.7，这里 5.3（M-197） */
+  --danger-ink: #b3262b;
+  --success: #2f9e63;
+  --warning: #b87a12;
+
+  /* 兼容旧变量名（模块里用过） */
+  --bg-window: #e6e6e6;
+  --bg-solid: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fbfbfb;
+  /* 原生 <select> 展开的那张浮层（M-196）：浏览器自己画，不吃 .select 的底，
+     所以必须给不透明颜色；选中项比底色深一档，能看出是哪一项。 */
+  --bg-option: #ffffff;
+  --bg-option-on: #ededed;
+  --fg-1: #1f1f1f;
+  --fg-2: #4a4a4a;
+  --fg-3: #6f6f6f;
+  --fg-invert: #ffffff;
+  --line-1: rgba(0, 0, 0, .07);
+  --line-2: rgba(0, 0, 0, .14);
+  --ok: #2f9e63;
+  --warn: #b87a12;
+  --err: #d93a3f;
+
+  /* 桌面角色（Canvas/SVG）分支：只有 modules/pet 用，别处不要引。
+     现在 pet 还写死深色，迁过来之后自动拿到浅色这一套。 */
+  --pet-bg: #f7f8fa;
+  --pet-bg-deep: #ffffff;
+  --pet-line: #e6e8ec;
+  --pet-text: #1f1f1f;
+  --pet-text-2: #4a4a4a;
+  --pet-text-3: #6f6f6f;
+  --pet-accent: #0f9d76;
+  --pet-accent-soft: #cbf3e5;
+  --pet-ok: #2f9e63;
+  --pet-bad: #d93a3f;
+  --pet-info: #2c5ce6;
+  --pet-select: #2c5ce6;
+
+  /* 阴影：卡片只有一层柔和阴影（M-209 顶掉 M-204 的「零阴影」，但不许描边/渐变/发光），
+     浮层和独立窗口另用更重的那两档。
+     M-522：用户澄清「阴影是选中/启用的那一项才有」——层次来自当前选中项浮起，
+     所以这一档只给「选中态」和组件层小卡，外壳大卡 `.pane` 是平的。
+     --shadow-layer 给菜单/气泡这类真正浮在内容上的层，比选中重一档、比窗口轻一档。 */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .05), 0 3px 10px rgba(0, 0, 0, .07);
+  /* 选中项那一档（M-522 修订）：用户要「一眼能看出这块是浮的」，比 --shadow-card 重一档——
+     外面那层扩散到 24px，另带 1px 极淡描边把边界收住，不然白块糊在灰底上看不出浮。 */
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .05);
+  /* 沉浸态（M-524）：播放层铺满整窗时，顶栏那条只留牌子和窗口按钮，
+     底下压一层很淡的暗色让白字压得住画面；深浅两套都用暗压（画面内容不可控）。 */
+  --scrim-top: rgba(0, 0, 0, .42);
+  /* 打在画面上的字/图标：两个主题都是白的（画面内容不可控，不能跟主题走） */
+  --scrim-ink: #ffffff;
+  /* M-525：顶栏模式里牌子/tab 的字直接压在模块画面上，底下深浅不定，
+     用一圈极短的字影兜底（浅主题白晕、深主题黑晕），比描边便宜也不糊字形。 */
+  --nav-ink-halo: rgba(255, 255, 255, .85);
+  /* M-524：沉浸态（播放层铺满整窗）里用的「暗底浅字」一组。只给压着画面的东西用，
+     跟外壳深浅色无关——退出沉浸态就恢复跟主题。 */
+  --scrim-ink-2: #c9c9c9;
+  --scrim-ink-3: #9b9b9b;
+  --scrim-line: rgba(255, 255, 255, .12);
+  --scrim-edge: rgba(255, 255, 255, .16);
+  --scrim-shade: rgba(0, 0, 0, .55);
+  --scrim-fade: rgba(0, 0, 0, .60);
+  --scrim-surface: #2c2c2c;
+  --scrim-base: #1c1c1c;
+  --scrim-page: #232323;
+  --scrim-raised: #333333;
+  --scrim-foot: rgba(8, 8, 8, .80);
+  --shadow-layer: 0 2px 8px rgba(0, 0, 0, .06), 0 12px 32px rgba(0, 0, 0, .12);
+  /* 设置浮层（M-214）：纸上再浮一层气泡——遮罩 + 背景虚化
+     M-217：用户说「虚太多」，模糊统一降到 5px（深浅一致），只到「看得出是哪个模块、
+     认不出字」的程度；深色背景偏亮就靠 --bg-mask 压，不再加大模糊 */
+  --bg-mask: rgba(0, 0, 0, .18);
+  --blur-mask: 5px;
+  --shadow-row: 0 1px 2px rgba(0, 0, 0, .05), 0 2px 6px rgba(0, 0, 0, .04);
+  --shadow-pop: var(--shadow-layer);
+  --shadow-win: 0 16px 40px rgba(0, 0, 0, .16);
+}
+
+/* ══════════════════ 深色 ══════════════════ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-base: #141414;
+  /* M-522 修订：原来 #2c2c2c(44) 跟页面底 #252525(37) 只差 7 级，选中白块压上去几乎看不出；
+     抬到 #343434(52) 差 15 级，选中项才浮得起来。 */
+  --bg-layer: #343434;
+  --bg-raised: #3e3e3e;
+  /* 深色四层（M-226）：由外到内越来越暗——外壳 #252525(37) → 模块侧栏 #1a1a1a(26)
+     → 模块内容区 #141414(20)，卡片 #343434(52) 仍是最亮那档，不然看不出是卡片；
+     顶栏（形态 B）走 #1e1e1e(30)，比内容亮一档、比卡片暗两档，选中块 52 压上去才浮得起来。
+     深色近黑处 sRGB 一点点差在亮度上就放大，所以灰阶只差 6~24，亮度比照样够。 */
+  --bg-side: #1a1a1a;
+  --bg-page: #252525;
+  --bg-hover: rgba(255, 255, 255, .05);
+  --bg-active: rgba(255, 255, 255, .09);
+  --bg-input: #0a0a0a;
+  /* 输入类控件的底面（M-185）：深色要比卡片 --bg-layer(#262626) 亮一档，
+     不能比卡片更黑（那样像挖个洞）；悬停再亮；聚焦最亮；禁用往卡片那侧退回去。 */
+  --bg-field: rgba(255, 255, 255, .06);
+  --bg-field-hover: rgba(255, 255, 255, .09);
+  --bg-field-focus: rgba(255, 255, 255, .11);
+  --bg-field-off: rgba(255, 255, 255, .025);
+  --bg-field-press: rgba(255, 255, 255, .13);
+  --btn-danger-bg: color-mix(in oklab, var(--danger) 18%, transparent);
+  --btn-danger-bg-hover: color-mix(in oklab, var(--danger) 26%, transparent);
+  --bg-scrim: rgba(0, 0, 0, .55);
+  --text-on-scrim: #ffffff;
+
+  --text: #ececec;
+  --text-2: #a8a8a8;
+  --text-3: #909090;
+  --text-4: #5f5f5f;
+  --text-invert: #161616;
+
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .16);
+
+  /* 深色里往白提亮：同一个 --accent-pick，由 accent.js 算出提亮比例；
+     M-326：#f4a7bb 在深色底上当前景色已经够亮，默认两套用同一个色号 */
+  --accent-pick-lift: 0%;
+  --accent-base: #f4a7bb;
+  --accent-lift: #ffffff;
+  --accent-hover-mix: 82%;
+  --accent-soft-mix: 16%;
+  --accent-line-mix: 50%;
+  --accent: var(--accent-base);
+  --accent-raw: var(--accent-base);
+  /* M-282：第二强调色（原「强调色_播放器」升级）。默认跟系统强调色一致；进播放层时由
+     模块按封面色把内联 --accent-2 写到 <html> 上，退出落地后再摘。--accent-player 是
+     同一个值的旧名字，留给 M-280 的渐变引用；全局 --accent 只在 body.pa-on 里临时改指。 */
+  --accent-2: var(--accent);
+  --accent-player: var(--accent-2);
+  --accent-hover: color-mix(in oklab, var(--accent-base) var(--accent-hover-mix), var(--accent-lift));
+  --accent-soft: color-mix(in oklab, var(--accent-raw) var(--accent-soft-mix), transparent);
+  --accent-line: color-mix(in oklab, var(--accent-raw) var(--accent-line-mix), transparent);
+  --danger: #f07478;
+  --danger-ink: #f9a4a8;
+  --success: #63c78d;
+  --warning: #e5b559;
+
+  --bg-window: #141414;
+  --bg-solid: #2c2c2c;
+  --bg-card: #2c2c2c;
+  --bg-card-hover: #323232;
+  /* 展开浮层（M-196）：深色下是深底浅字，选中项亮一档——以前只有系统白底，
+     选项字是我们的浅灰，压在白底上等于看不见。 */
+  --bg-option: #2c2c2c;
+  --bg-option-on: #3a3a3a;
+  --fg-1: #ececec;
+  --fg-2: #a8a8a8;
+  --fg-3: #909090;
+  --fg-invert: #161616;
+  --line-1: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .16);
+  --ok: #63c78d;
+  --warn: #e5b559;
+  --err: #f07478;
+
+  /* 桌面角色分支（深色就是 pet 现在这套配色的原值） */
+  --pet-bg: #1d1f24;
+  --pet-bg-deep: #14161c;
+  --pet-line: #2a2f3a;
+  --pet-text: #e8eaee;
+  --pet-text-2: #b9c6de;
+  --pet-text-3: #7b8798;
+  --pet-accent: #5fe3b0;
+  --pet-accent-soft: #b9ffe3;
+  --pet-ok: #4ad07a;
+  --pet-bad: #f87171;
+  --pet-info: #8fb0ff;
+  --pet-select: #2e86de;
+
+  /* 深色：卡面本来就比底色亮，阴影只给一点点，靠抬亮卡面分层（M-209）
+     M-522：黑底上看不出投影，选中态补一条 1px 亮边当「受光边」，底下压一层暗影。 */
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, .07), 0 3px 10px rgba(0, 0, 0, .35);
+  /* 深色选中项（M-522 修订）：黑底上投影几乎看不见，靠「更亮的块 + 1px 受光边」拉开；
+     底下一层层压暗影，让它在深色里也有厚度。 */
+  --shadow-lift: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .30);
+  /* 深色同一套（M-524）：画面本身偏暗，压一层更实的暗，白字才立得住 */
+  --scrim-top: rgba(0, 0, 0, .55);
+  --scrim-ink: #ffffff;
+  --nav-ink-halo: rgba(0, 0, 0, .75);
+  --shadow-layer: 0 0 0 1px rgba(255, 255, 255, .07), 0 14px 36px rgba(0, 0, 0, .55);
+  --bg-mask: rgba(0, 0, 0, .45);
+  /* M-217：跟浅色同一档 5px，深色要压亮用遮罩底色，不加模糊 */
+  --blur-mask: 5px;
+  --shadow-row: none;
+  --shadow-pop: var(--shadow-layer);
+  --shadow-win: 0 18px 48px rgba(0, 0, 0, .55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* 无边框窗口外壳（方角、不透明） */
+.win {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.win-bar {
+  height: 36px;
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+}
+
+.win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-3);
+}
+
+/* ══════════════════ 用户自选强调色（M-166 / M-294 拆两层） ══════════════════
+   design/accent.js 挑好色号后给 <html> 加 data-accent="custom"，
+   同时写 --accent-pick 与压黑/提亮百分比（按对比度算），这里只负责落地；
+   没挑色号时上面两套默认值原样生效，观感跟以前一模一样。
+   M-326：文字色、图标、选中态也一律走 --accent-raw（用户挑什么就显示什么，不再压暗成第二
+          个色）；--accent-base 只剩实心块与边框这类需要压深的地方用。 */
+:root[data-accent="custom"] {
+  /* 原色那一层不做任何混色：用户挑什么就是什么 */
+  --accent-raw: var(--accent-pick);
+  --accent-base: color-mix(in oklab, var(--accent-pick) calc(100% - var(--accent-pick-darken)), #000000);
+}
+:root[data-accent="custom"][data-theme="dark"] {
+  --accent-base: color-mix(in oklab, var(--accent-pick) calc(100% - var(--accent-pick-lift)), #ffffff);
+}
+
+/* ══════════════════ 播放页整层底色（M-266） ══════════════════
+   音乐模块的播放页是一整层渐变：上部强调色柔化，下部用这里的 --play-bg。
+   用户设置「播放页底色」三档，落在 <html data-play-bg="auto|dark|light"> 上：
+   auto（默认）跟系统深浅色走，dark / light 强制该底色（不受系统影响）；
+   文字用 --play-ink，保证在强制底色上也有对比度。模块里不写死颜色。 */
+:root { --play-bg: var(--bg-base); --play-ink: var(--text); }
+:root[data-play-bg="dark"] { --play-bg: #121212; --play-ink: #ececec; }
+:root[data-play-bg="light"] { --play-bg: #ffffff; --play-ink: #1f1f1f; }
+/* 播放层渐变最下段（M-276）：用户要求「和播放条一样的底色」，所以 --play-foot 与
+   .player-bar 的底色同源，两层接缝处 rgb 必须完全相等。
+   M-282 起「跟随系统」档不再取卡片色 --bg-layer，而是按主题取收口色 --play-foot-solid：
+   浅色 #ffffff（已比卡片更白到顶）、深色 #0b0b0b（比四层底色 37/26/20/44 都深）。
+   --play-foot-base 只给强制底色档覆写，body.pa-on 的混色也混它——避免 --play-foot 自引用。 */
+:root { --play-foot-solid: #ffffff; --play-foot-base: var(--play-foot-solid); --play-foot: var(--play-foot-base); }
+:root[data-theme="dark"] { --play-foot-solid: #0b0b0b; }
+:root[data-play-bg="dark"] { --play-foot-base: #121212; }
+:root[data-play-bg="light"] { --play-foot-base: #ffffff; }

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>模块模板</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<script src="/design/theme.js"></script>
+<script src="/design/uiscale.js"></script>
+<script src="/design/shellnav.js"></script>
+<style>
+  /* 模块内只写布局，颜色/字号/圆角/间距一律走 tokens 与组件层 */
+  .wrap { padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+  .btns { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+  .hint { font-size: var(--fs-12); color: var(--text-3); }
+  /* 组件层的 .card 是纵向 flex 容器，这里当一块输出区用，压回普通排版 */
+  .out {
+    display: block;
+    padding: var(--sp-3);
+    min-height: 72px;
+    font-size: var(--fs-14);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .out.muted { color: var(--text-3); }
+  .out.bad { color: var(--danger); border-color: var(--danger); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="btns">
+      <button class="btn btn-primary" id="say">打个招呼</button>
+      <button class="btn btn-secondary" id="fail">故意出错</button>
+      <span class="hint" id="state"></span>
+    </div>
+    <div class="card out muted" id="out">点上面的按钮，这里显示后端返回的内容。</div>
+  </div>
+
+<script>
+  // 模块页在自己的地址 /modules/<id>/ 下：直连内核 HTTP 接口，
+  // 内核按 Referer 认出是哪个模块（在卡片里当 iframe、或独立窗口都通用）。
+  const MID = (function () {
+    const m = location.pathname.match(/\/modules\/([^\/]+)\//);
+    if (m) return decodeURIComponent(m[1]);
+    return (window.__DALI__ && window.__DALI__.moduleId) || '_template';
+  })();
+
+  function api(cmd, args) {
+    return fetch('/__dali/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cmd: cmd, args: args || {} }),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error(d.error || '调用内核接口失败');
+        return d.data;
+      });
+  }
+
+  // 模块页调自己的后端：module_call 转到 backend.js 带上来的命令
+  function callBackend(cmd, args) {
+    return api('module_call', { module: MID, cmd: cmd, args: args || {} });
+  }
+
+  const out = document.getElementById('out');
+  const state = document.getElementById('state');
+
+  // 错误只显示人话：去掉内核加的「错误码: 」前缀
+  function human(e) {
+    const raw = (e && (e.message || e.error || String(e))) || '';
+    const m = raw.match(/^[A-Z][A-Z0-9_]+:\s*([\s\S]+)$/);
+    return (m ? m[1] : raw) || '后端没有回话';
+  }
+
+  function show(text, cls) {
+    out.className = 'card out' + (cls ? ' ' + cls : '');
+    out.textContent = text;
+  }
+
+  function busy(on, tip) {
+    document.getElementById('say').disabled = on;
+    document.getElementById('fail').disabled = on;
+    state.textContent = on ? (tip || '正在等后端回话…') : '';
+  }
+
+  document.getElementById('say').onclick = async () => {
+    busy(true);
+    try {
+      const d = await callBackend('hello', { word: '模板按钮' });
+      show((d && d.text ? d.text : '后端回来了，但没带 text') + '\n' + (d && d.at ? '（' + d.at + '）' : ''));
+    } catch (e) {
+      show('没拿到后端的回话：' + human(e), 'bad');
+    }
+    busy(false);
+  };
+
+  document.getElementById('fail').onclick = async () => {
+    busy(true);
+    try {
+      await callBackend('fail', {});
+      show('后端居然没报错，这不正常。');
+    } catch (e) {
+      show('后端报错了（模板故意演示）：' + human(e), 'bad');
+    }
+    busy(false);
+  };
+</script>
+</body>
+</html>

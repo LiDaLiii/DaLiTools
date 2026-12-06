@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>常驻功能</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<script src="/design/theme.js"></script>
+<script src="/design/uiscale.js"></script>
+<script src="/design/shellnav.js"></script>
+<script src="/design/dialog.js"></script>
+<script src="/design/pagerail.js"></script>
+<script src="/design/switch.js"></script>
+<script src="/design/sidebar.js"></script>
+<style>
+  /* M-349：常驻功能改成工具箱同款侧边栏布局——左边两页（合并窗口 / 剪贴板历史），
+     页面名字右边各一个开关（开关=这个功能干不干活，存后端重启记住）。
+     骨架 .mod-side / .nav / .nav-item / .view 在 components.css；.app 是模块自己的（工具箱同款）。 */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  .app { display: flex; height: 100vh; }
+  body {
+    background: var(--bg-base);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--fs-13);
+    line-height: 1.5;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 独立窗口时那条可拖的顶栏；嵌在外壳里由外壳负责，这里藏掉 */
+  header {
+    display: flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4) var(--sp-1);
+    flex: 0 0 auto; cursor: move; user-select: none;
+  }
+  header h1 { font-size: var(--fs-13); font-weight: 600; margin: 0; }
+  header .sp { flex: 1; }
+  body.inframe header { display: none; }
+
+  /* 侧栏条目：左边可点的名字按钮 + 右边开关，拆成两个元素才不会点了开关连页也切了 */
+  .nav-item .nav-go {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: center; gap: var(--sp-2);
+    border: 0; background: none; padding: 0; cursor: pointer;
+    color: inherit; font: inherit; text-align: left;
+  }
+  .nav-item .nav-go:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+  .nav-item .switch { margin-left: var(--sp-1); }
+
+  /* 视图容器：跟工具箱同一套（.view / .main / .main-scroll） */
+  .main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .main-scroll { flex: 1 1 auto; min-height: 0; overflow: auto;
+                 padding: var(--sp-4); scrollbar-gutter: stable; }
+  .view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .view[hidden] { display: none !important; }
+  .pg-title { margin: 0 0 var(--sp-3); font-size: var(--fs-16);
+              font-weight: 600; line-height: 1.4; }
+  /* M-495：页名右边也放一个开关，和侧栏那个是同一个状态 */
+  .pg-head { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .pg-head .pg-title { margin: 0; flex: 1 1 auto; min-width: 0; }
+
+  /* 合并窗口页：一行地址灰字，等宽字长路径自动折行（M-312 的减法不变） */
+  #stat { font-family: var(--font-mono); word-break: break-all; }
+
+  /* 剪贴板历史页（从工具箱搬进来，M-349）：搜索框 + 行列表 */
+  .mwrap { width: 100%; max-width: var(--content-max); margin-inline: auto; }
+  .cbar { display: flex; gap: var(--sp-2); align-items: center; }
+  .csearch { position: relative; flex: 1 1 auto; min-width: 0; }
+  .csearch .input { width: 100%; padding-left: calc(var(--sp-3) + 16px + var(--sp-1)); }
+  .csearch .q-ico {
+    position: absolute; left: var(--sp-3); top: 50%;
+    width: 16px; height: 16px; margin-top: -8px;
+    fill: none; stroke: var(--text-3); stroke-width: 1.4;
+    stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .csearch:focus-within .q-ico { stroke: var(--text-2); }
+  .clist mark.mhit { background: var(--accent-soft); color: var(--text); }
+  .clist { display: flex; flex-direction: column; gap: var(--sp-2);
+           margin-top: var(--sp-3); }
+  .citem { padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line);
+           border-radius: var(--r-2); background: var(--bg-layer);
+           cursor: pointer; }
+  .citem:hover { border-color: var(--accent-line); }
+  .citem.is-pinned { border-color: var(--accent-line); }
+  .cprev { font-size: var(--fs-13); line-height: 1.55;
+           overflow-wrap: anywhere;
+           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+           overflow: hidden; }
+  .cprev-img { display: block; line-height: 0;
+               -webkit-line-clamp: unset; -webkit-box-orient: horizontal;
+               overflow: visible; }
+  .cthumb { max-height: 96px; max-width: 200px;
+            border-radius: var(--r-1); border: 1px solid var(--line); }
+  .cmeta { display: flex; align-items: center; gap: var(--sp-2);
+           margin-top: var(--sp-1); font-size: var(--fs-11); color: var(--text-3); }
+  .cmeta .mic { margin-top: 0; }
+  .capp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctime { flex: none; font-variant-numeric: tabular-nums; }
+  .cspacer { flex: 1 1 auto; }
+  .empty { padding: var(--sp-3) var(--sp-2); font-size: var(--fs-12);
+           color: var(--text-3); }
+  .note { font-size: var(--fs-11); color: var(--text-3); }
+
+  /* 老板键页（M-350）：设置两行 + 程序 logo 墙，样式从 modules/boss/ui 搬来 */
+  .boss-scroll { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .boss-scroll .rows .row { min-height: 40px; }
+  .hk { height: 26px; padding: 0 var(--sp-2); font-family: var(--font-mono);
+        font-size: var(--fs-11); letter-spacing: .02em; }
+  body[data-cap="1"] .hk.cap { color: var(--text); background: var(--bg-active);
+        border-color: var(--accent-raw); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  .grid-block { flex: 1 1 auto; min-height: 200px; display: flex; overflow: hidden;
+        border-radius: var(--r-2); }
+  .grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--sp-2);
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+        gap: var(--sp-2); align-content: start; justify-items: center; }
+  .tile { width: 48px; height: 48px; border-radius: var(--r-1); border: 1px solid transparent;
+        background: transparent; cursor: pointer; transition: .12s; user-select: none;
+        display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tile:hover { border-color: var(--line-strong); background: var(--bg-hover); }
+  .tile[data-on="true"] { background: var(--bg-active); border-color: var(--text-4);
+        box-shadow: 0 0 0 1px var(--text-4); }
+  .tile img, .tile .ic { opacity: .6; }
+  .tile:hover img, .tile:hover .ic { opacity: .85; }
+  .tile[data-on="true"] img, .tile[data-on="true"] .ic { opacity: 1; }
+  .tile[data-run="false"] { opacity: .45; }
+  .tile img { width: 30px; height: 30px; object-fit: contain; }
+  .tile .ic { width: 30px; height: 30px; border-radius: var(--r-1); display: flex;
+        align-items: center; justify-content: center; font-size: var(--fs-13); font-weight: 600;
+        color: var(--text-invert); overflow: hidden; }
+  .grid .empty { grid-column: 1 / -1; padding: var(--sp-4) 0; }
+  .foot { min-height: 24px; line-height: 24px; font-size: var(--fs-12);
+        color: var(--text-3); }
+
+  .toast { position: fixed; left: 50%; bottom: var(--sp-5);
+           transform: translateX(-50%); z-index: var(--z-toast);
+           max-width: 80%; padding: var(--sp-2) var(--sp-3);
+           background: var(--bg-raised); border: 1px solid var(--line);
+           border-radius: var(--r-1); box-shadow: var(--shadow-pop);
+           font-size: var(--fs-12); opacity: 0;
+           pointer-events: none;
+           transition: opacity var(--t-fast) var(--ease); }
+  .toast.is-on { opacity: 1; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="mod-body">
+<header>
+  <h1>常驻功能</h1>
+  <span class="sp"></span>
+</header>
+
+<div class="app">
+  <aside class="mod-side">
+    <div class="mod-side-scroll">
+      <nav class="nav">
+        <div class="nav-item is-current" id="navTidyRow">
+          <button class="nav-go" id="navTidy" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 3v6"/></svg>
+            <span class="nav-item-name">合并窗口</span>
+          </button>
+          <!-- M-557：合并窗口的真值由 mount.js 在首帧前写入，这里不写死，免得初值错一帧 -->
+          <button class="switch" id="swTidy" type="button"
+                  title="开 / 关" aria-label="合并窗口开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+        <div class="nav-item" id="navClipRow">
+          <button class="nav-go" id="navClip" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM6 5h2M16 5h2v15H6zM9 11h7M9 15h5"/></svg>
+            <span class="nav-item-name">剪贴板历史</span>
+          </button>
+          <!-- M-559：不写 data-on 当默认值——真值由 mount.js 在插进文档之前问回来写上（见 tidy.js paintClip） -->
+          <button class="switch" id="swClip" type="button"
+                  title="开 / 关" aria-label="剪贴板开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+        <div class="nav-item" id="navBossRow">
+          <button class="nav-go" id="navBoss" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6z"/></svg>
+            <span class="nav-item-name">老板键</span>
+          </button>
+          <button class="switch" id="swBoss" type="button"
+                  title="开 / 关" aria-label="老板键开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="viewTidy" class="view">
+      <div class="main-scroll">
+        <div class="pg-head">
+          <h1 class="pg-title">合并窗口</h1>
+          <button class="switch" id="swTidyPage" type="button"
+                  title="开 / 关" aria-label="合并窗口开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+        <div class="list-block">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-sub" id="stat">正在读取…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewClip" class="view" hidden>
+      <div class="main-scroll">
+        <div class="mwrap">
+        <div class="pg-head">
+          <h1 class="pg-title">剪贴板历史</h1>
+          <button class="switch" id="swClipPage" type="button"
+                  title="开 / 关" aria-label="剪贴板开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+        <div class="cbar">
+          <div class="csearch">
+            <svg class="q-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.2"/><path d="M10.4 10.4 13.6 13.6"/></svg>
+            <input id="csearch" class="input" type="search" placeholder="搜索剪贴板历史…">
+          </div>
+          <span id="ccount" class="note"></span>
+          <button id="cclear" class="btn" type="button">清空</button>
+        </div>
+        <div id="clist" class="clist"></div>
+        <div id="cempty" class="empty">复制的东西会自动记在这里；点一条就复制回剪贴板</div>
+        </div><!-- /mwrap -->
+      </div>
+    </div>
+
+    <div id="viewBoss" class="view" hidden>
+      <div class="main-scroll boss-scroll">
+        <div class="mwrap">
+        <div class="pg-head">
+          <h1 class="pg-title">老板键</h1>
+          <button class="switch" id="swBossPage" type="button"
+                  title="开 / 关" aria-label="老板键开关"><span class="trk"></span><span class="dot"></span></button>
+        </div>
+        <div class="list-block rows">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">透明</div>
+              <div class="row-sub">当前正在用的窗口连续变透 / 变回来，按住热键不放也行</div>
+            </div>
+            <div class="row-side">
+              <button type="button" class="btn btn-secondary hk cap" id="kDn" title="点按改键">Ctrl+Shift+X</button>
+              <button type="button" class="btn btn-secondary hk cap" id="kUp" title="点按改键">Ctrl+Shift+C</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">老板键</div>
+              <div class="row-sub">一键藏起勾选的程序，再按一下全部恢复</div>
+            </div>
+            <div class="row-side">
+              <span class="pill" id="st">待命</span>
+              <button type="button" class="btn btn-secondary hk cap" id="kBoss" title="点按改键">Ctrl+Shift+Z</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-block grid-block">
+          <div class="grid" id="list"><div class="empty">正在读取…</div></div>
+        </div>
+
+        <div class="foot" id="foot"></div>
+        </div><!-- /mwrap -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/modules/tidy/ui/tidy.js"></script>
+<script src="/modules/tidy/ui/clipboard.js?v=m349"></script>
+<script src="/modules/tidy/ui/boss.js?v=m350"></script>
+</body>
+</html>

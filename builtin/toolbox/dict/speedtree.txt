@@ -1,0 +1,5851 @@
+Wind	风
+Generation	生成
+Mode	模式
+Bark Base	树皮基底
+Actions	操作
+Randomize	随机化
+Visibility	可见性
+LOD	细节层次
+Scene	场景
+Scene Objects	场景对象
+Spine	脊线
+Node	节点
+Freehand	手绘
+Generator	生成器
+Post	后期
+QPCollision QP	碰撞
+Shade	着色
+Perspective	透视
+POLYGONS	多边形
+Model	型号
+Show	显示
+Gizmo gizmo	操作器
+Nothing selected	未选择任何内容
+Global properties	全局属性
+—S Wind wizard... —S	风向导...
+Browse samples	浏览样本...
+Documentation	文档
+Forum	论坛...
+Branches	分支
+fronds/fins	叶状体/鳍片：
+TOTAL	总计：
+Bones	骨骼
+tris	三角面
+Cutouts/Meshes	镂空/网格
+UV Areas: UV	区域
+Main	主
+Two sided	双面
+Season	季节
+Variations	变化
+Amount	数量
+Back	后退
+Spacing	间距
+Color	颜色
+Gloss	光泽
+Height	高度
+Atlas	图集
+Scale	缩放
+Handling	处理
+Default	默认
+Name	名称
+Other	其他
+Max resol	最大分辨率
+User data	用户数据
+Make New Set	创建新集合...
+Reload Maps	重新加载贴图
+Lighting	光照
+Compute AO	计算 AO
+Video tutorials	视频教程
+Shop for models	购买模型...
+None	无
+Opacity	不透明度
+Specular	镜面反射
+Subsurface	次表面
+Custom	自定义
+Normal	法线
+Metallic	金属度
+AO	环境光遮蔽
+Custom2	自定义2
+End	结束
+Warning	警告
+Units	单位
+Cache	缓存
+Lights	灯光
+Audio	音频
+Presets	预设
+Statistics	统计
+Aim	瞄准
+Fog	雾
+Include	包含
+Geometry	几何体
+Web	网络
+Animation	动画
+Object	对象
+Cameras	相机
+Deformations	变形
+Deformation	变形
+Automatic	自动
+Take	镜头
+Markers	标记
+Skins	蒙皮
+Start	起点
+Step	步长
+Thumbnail	缩略图
+Pose	姿势
+Collection	集合
+Document	文档
+Container	容器
+Clip	片段
+Deformer	变形器
+Constraint	约束
+Video	视频
+Skin	蒙皮
+Cluster	簇
+Character	角色
+Null	空
+Optical	光学
+Shape	形状
+Patch	面片
+Line	线
+Boundary	边界
+Subdiv	细分
+Implementation	实现
+Byte	字节
+Short	短整型
+Bool	布尔
+Integer	整数
+Float	浮点
+Number	数量
+Vector2	二维向量
+Vector	向量
+Vector4	四维向量
+Matrix	矩阵
+Enum	枚举
+Time	时间
+Reference	参考
+Action	操作
+Compound	复合
+Blob	团块
+Distance	距离
+Real	实数
+Translation	平移
+Rotation	旋转
+Scaling	缩放
+Quaternion	四元数
+Emissive	自发光
+Ambient	环境
+Diffuse	漫反射
+Bump	凹凸
+Transparent	透明
+Shininess	光泽度
+Reflection	反射
+Displacement	置换
+Intensity	强度
+Roll	滚转
+Orientation	方向
+Occlusion	遮蔽
+Weight	权重
+Alias	别名
+Update	更新
+Pressed	按下
+Reset	重置
+Browse	浏览
+Enable	启用
+Checked	已选中
+Preset	预设
+Parent	父级
+Pin	固定
+Style	样式
+Previous	上一个
+Next	下一个
+Closed	关闭
+Configure	配置
+Compile	编译
+Enabled	启用
+Clipboard	剪贴板
+High	高
+Medium	中
+Low	低
+Draft	草稿
+Accepted	已接受
+Clicked	已点击
+Prefs	首选项
+Compress	压缩
+Done	完成
+Forward	前进
+Native	原生
+Checkbox	复选框
+Combobox	组合框
+Reload	重新加载
+Request	请求
+Filename	文件名
+Drag	拖动
+Channel	通道
+Behavior	行为
+Layer	层
+Duplicate	复制
+Kilometer	千米
+Centimeter	厘米
+Meter	米
+Yard	码
+Mile	英里
+Inch	英寸
+Foot	英尺
+General	常规
+Data	数据
+Ask	询问
+Autosave	自动保存
+Always	始终
+Never	从不
+Navigation	导航
+Multi-sampling	多重采样
+Disabled	禁用
+Fusion	融合
+Inter	中间
+Red	红
+Gray	灰
+Blue	蓝
+Green	绿
+Normalize	归一化
+Contrast	对比度
+Smoothing	平滑
+Displacements	置换
+Exclusive	排除
+Inclusive	包含
+Terrain	地形
+Image	图像
+Texcoord	纹理坐标
+Fuzziness	模糊度
+Greyscale	灰度
+Min	最小
+Slope	坡度
+Max	最大
+Masks	遮罩
+Mask	遮罩
+Type	类型
+Meshes	网格
+Original	原始
+Share	共享
+Unwrap	展开
+Separate	分离
+Materials	材质
+Area	区域
+Members	成员
+Form	形式
+More	更多
+Med	中
+Orient	定向
+Transform	变换
+Flip	翻转
+Growth	生长
+Ripple	波纹
+Value	值
+Compute	计算
+Embedded	嵌入
+Alignment	对齐
+Resolution	分辨率
+Rot	旋转
+Stormy	暴风
+Calm	平静
+Ribbon	带状
+Games	游戏
+Hide	隐藏
+Blend	混合
+Description	描述
+Timeline	时间轴
+Hierarchy	层级
+Current	当前
+Transforms	变换
+Particles	粒子
+Everything	所有
+Sequential	顺序
+Nothing	无
+Non-wrapping	非环绕
+Game	游戏
+Exclude	排除
+Filetype	文件类型
+Grouping	分组
+Subscription	订阅
+Learning	学习
+Academic	学术
+Trial	试用
+Enterprise	企业
+Pro	专业
+Key	密钥
+Options	选项
+Console	控制台
+Clear	清除
+Item	项
+Names	名称
+Author	作者
+Tags	标签
+Biome	生物群系
+Select	选择
+Messages	消息
+Details	详情
+First	首个
+All	全部
+Multiple	多个
+Nodes	节点
+Size	大小
+Brush	笔刷
+Strength	强度
+Falloff	衰减
+Paint	绘制
+Smooth	平滑
+Fill	填充
+Erase	擦除
+Bend	弯曲
+Trim	修剪
+Create	创建
+Features	特征
+Curvature	曲率
+Colors	颜色
+Conversion	转换
+Fewer	更少
+Redistribute	重新分布
+Soft-selection	软选择
+Round	圆形
+Constant	恒定
+Linear	线性
+Sharp	锐利
+Forget	遗忘
+Debug	调试
+Auto	自动
+Untrim	取消修剪
+Prune	修剪
+Expand	展开
+Stop	停止
+Shrink	收缩
+Flow	流动
+Variance	变化
+Del	删除
+Compact	紧凑
+Standard	标准
+Landscape	横向
+Portrait	纵向
+Collision	碰撞
+Forces	力
+Seed	种子
+Batched	批处理
+Projectors	投影器
+Upgrade	升级
+Recent	最近
+Samples	示例
+Phone	电话
+Email	电子邮件
+Company	公司
+Expiration	到期
+Activate	激活
+Deactivate	停用
+License	许可
+Information	信息
+Connected	已连接
+Dialog	对话框
+Center	中心
+Noise	噪波
+Recolor	重新着色
+Adjustments	调整
+Angle	角度
+Brightness	亮度
+Saturation	饱和度
+Invert	反转
+Map	贴图
+Minimum	最小
+Maximum	最大
+Text	文本
+Icon	图标
+Error	错误
+Question	问题
+Bookmarks	书签
+Browser	浏览器
+Icons	图标
+Sorting	排序
+Detailed	详细
+Lit	光照
+Scribed	划线
+Points	点
+Mirror	镜像
+Straighten	拉直
+Generate	生成
+Anchors	锚点
+Split	拆分
+Triangular	三角形
+Tessellation	镶嵌
+Grid	网格
+Absolute	绝对
+Mark	标记
+Double-sided	双面
+Screen	屏幕
+Off	关
+Section	截面
+Side	侧
+Right	右
+Left	左
+Exporting	正在导出
+Favorites	收藏夹
+Toolbox	工具箱
+Tree	树
+Fan	扇形
+Shadows	阴影
+Width	宽度
+Ground	地面
+Sequence	序列
+Multisampling	多重采样
+Turntable	转台
+Frames	帧
+Images	图像
+Suffix	后缀
+Streak	条纹
+Rotations	旋转
+Fps	帧率
+Length	长度
+Preview	预览
+Focus	焦点
+Heptagon	七边形
+Octogon	八边形
+Circle	圆形
+Aperture	光圈
+Triangle	三角形
+Square	正方形
+Pentagon	五边形
+Hexagon	六边形
+Bloom	泛光
+Blur	模糊
+Range	范围
+Vignette	暗角
+Exposure	曝光
+Cutoff	截止
+Sepia	棕褐
+Timing	计时
+Manual	手动
+Antialiasing	抗锯齿
+Screenshot	截图
+Background	背景
+Rules	规则
+Summer	夏
+Spring	春
+Winter	冬
+Autumn	秋
+Return	返回
+Trunks	树干
+Draw	绘制
+Relative	相对
+Curve	曲线
+Gen	生成
+True	真
+False	假
+White	白
+Playback	播放
+Speed	速度
+Generators	生成器
+Assets	资源
+Output	输出
+Box	盒
+Free	自由
+Vertical	垂直
+Layout	布局
+Control	控制
+Unwrapped	已展开
+Caps	盖
+Fronds	叶状体
+Stacked	堆叠
+Leaves	叶子
+Placement	放置
+Anywhere	任意位置
+Any	任意
+Breezy	微风
+Conditions	条件
+Favor	偏向
+Note	注释
+Bush	灌木
+Grass	草
+Fern	蕨类
+Grow	生长
+Fullscreen	全屏
+Advanced	高级
+Recents	最近
+Tile	平铺
+Miles	英里
+Centimeters	厘米
+Feet	英尺
+Yards	码
+Meters	米
+Kilometers	千米
+Inches	英寸
+Licensing	许可
+Personal	个人
+Continue	继续
+Format	格式
+Broadleaf	阔叶
+Target	目标
+Needles	针叶
+Attributes	属性
+Real-time	实时
+One	一
+Four	四
+Spheres	球体
+Zones	区域
+Crosshairs	十字准线
+Lines	线
+Translate	平移
+Rotate	旋转
+Global	全局
+Local	局部
+Interactive	交互
+Proxies	代理
+Targets	目标
+Capsule	胶囊
+Sphere	球体
+Child	子级
+Down	下
+Orthographic	正交
+Descendants	后代
+Zoom	缩放
+Normals	法线
+Selected	所选
+Viewport	视口
+Manipulator	操纵器
+Overlay	叠加
+Traveler	漫游器
+Trackball	轨迹球
+Far	远
+Close	近
+Interaction	交互
+Hints	提示
+Rendering	渲染
+Outline	轮廓
+Cages	笼
+Wireframe	线框
+Gusting	阵风
+Conceal	隐藏
+Tool	工具
+Pruning	修剪
+Gizmo	小工具
+Quantized	量化
+Spot	斑点
+Cylinder	圆柱
+Rectangle	矩形
+Disk	圆盘
+Distribution	分布
+Cohesive	凝聚
+Cohesion	凝聚
+Offset	偏移
+Random	随机
+Locked	锁定
+Frozen	冻结
+Anchor	锚点
+Member	成员
+Count	数量
+Unitized	单位化
+Vertices	顶点
+Indices	索引
+Cutout	抠图
+Extents	范围
+Layers	层
+Roughness	粗糙度
+Detail	细节
+Textures	纹理
+Culling	剔除
+Transmission	透射
+Objects	对象
+Quads	四边形
+Triangles	三角形
+Spline	样条
+Remap	重映射
+Radial	径向
+Axis	轴
+Radius	半径
+Mass	质量
+Bone	骨骼
+Breakable	可断裂
+Depth	深度
+Cap	盖
+Position	位置
+Corner	角
+Half	半
+Bell	钟形
+Conical	锥形
+Rise	上升
+Droop	下垂
+Basic	基础
+Simple	简单
+Directional	定向
+Swaying	摇摆
+Computed	计算
+Both	两者
+Large	大
+Palm	棕榈
+Better	较好
+Best	最佳
+Fastest	最快
+Fast	快速
+Fruit	果实
+Production	生产
+Flowers	花
+Twist	扭转
+Curl	卷曲
+Magnet	磁铁
+Gnarl	扭曲
+Knockout	剔除
+Planar	平面
+Attract	吸引
+Avoid	避开
+Hits	命中
+Misses	未命中
+Obstruct	遮挡
+Destroy	销毁
+Quadratic	二次
+Hard	硬
+Force	力
+Direction	方向
+Frame	帧
+Level	级别
+Bottom	底部
+Fat	胖
+Skinny	瘦
+Ready	就绪
+Tangent	切线
+Binormal	副法线
+Optimal	最优
+Legacy	旧版
+Inherited	继承
+Primary	主要
+Spikes	尖刺
+Cards	卡片
+Classic	经典
+Proportional	比例
+Bifurcation	分叉
+Flood	泛滥
+Phyllotaxy	叶序
+Interval	间隔
+Unknown	未知
+Ultra	极致
+Environment	环境
+Link	链接
+Edits	编辑
+Bends	弯曲
+Editor	编辑器
+Editors	编辑器
+Spots	斑点
+Clicks	点击
+Find	查找
+Projector	投影器
+Inherit	继承
+Generated	已生成
+Towards	朝向
+Away	远离
+Filter	过滤器
+List	列表
+Uniform	均匀
+Gaussian	高斯
+Script	脚本
+Tangents	切线
+Binormals	副法线
+Positions	位置
+Outliers	离群值
+Links	链接
+Architect	架构师
+Studio	工作室
+Cinema	影院
+Title	标题
+Version	版本
+Source	源
+Extra	额外
+Hidden	隐藏
+Special	特殊
+Restrictions	限制
+Bounds	边界
+Capsules	胶囊
+Date	日期
+Modeler	建模器
+Property	属性
+Billboards	广告牌
+Index	索引
+Billboard	广告牌
+Packer	打包器
+Skip	跳过
+Frond	叶状体
+Adjustment	调整
+Label	标签
+Deleted	已删除
+Front	前
+Point	点
+Decal	贴花
+Replace	替换
+Uninitialized	未初始化
+Boolean	布尔
+String	字符串
+Folder	文件夹
+Temperature	温度
+Angstroms	埃
+Picometers	皮米
+Dekameters	十米
+Hectometers	百米
+Mil	密耳
+Parsecs	秒差距
+Lightyears	光年
+Volume	体积
+Pressure	压力
+Acceleration	加速度
+Decimeters	分米
+Millimeters	毫米
+Microns	微米
+Nanometers	纳米
+Picoseconds	皮秒
+Nanoseconds	纳秒
+Microseconds	微秒
+Milliseconds	毫秒
+Seconds	秒
+Minutes	分钟
+Hours	小时
+Kilograms	千克
+Grams	克
+Milligrams	毫克
+Micrograms	微克
+Tonnes	吨
+Ounces	盎司
+Pounds	磅
+Degrees	度
+Arcseconds	弧秒
+Arcminutes	弧分
+Gons	百分度
+Grades	百分度
+Steres	立方米
+Milliliters	毫升
+Days	天
+Years	年
+Kelvin	开尔文
+Celsius	摄氏度
+Fahrenheit	华氏度
+Rankine	兰氏度
+Radians	弧度
+Revolutions	转
+Pascals	帕斯卡
+Millipascals	毫帕
+Kilopascals	千帕
+Megapascals	兆帕
+Bars	巴
+Millibars	毫巴
+Microbars	微巴
+Liters	升
+Teaspoons	茶匙
+Tablespoons	汤匙
+Cups	杯
+Pints	品脱
+Quarts	夸脱
+Gallons	加仑
+Acre	英亩
+Are	公亩
+Barn	靶恩
+Hectare	公顷
+Torr	托
+Galileo	伽利略
+Individual	单个
+Group	组
+Align	对齐
+Alternating	互生
+Whorled	轮生
+Leaf	叶子
+Collide	碰撞
+Proxy	代理
+Bumpmap	凹凸贴图
+Vegetation	植被
+Executable	可执行文件
+Extension	扩展名
+Stream	流
+Program	程序
+Attribute	属性
+Root	根
+Independence	独立
+Shared	共享
+Oscillation	振荡
+Common	通用
+Flexibility	柔韧性
+Turbulence	湍流
+Shimmer	微光
+Twitch	抽动
+Whip	鞭打
+Spines	脊线
+Set	设置
+Quick	快速
+Synchronized	同步
+Intermediate	中间
+Interpolate	插值
+Face	面
+Fold	折叠
+Blank	空白
+Example	示例
+Quarter	四分之一
+Eighth	八分之一
+Yes	是
+Decorators	装饰器
+Unrestricted	无限制
+Tiling	平铺
+Anatomical	解剖
+Drop	掉落
+Gravity	重力
+Physics	物理
+Segments	分段
+Discard	丢弃
+Fin	鳍
+Protrusion	突出
+Final	最终
+Origin	原点
+Outer	外侧
+Inner	内侧
+Culled	已剔除
+Facing	面向
+Pop	弹出
+Neither	两者皆非
+Early	早期
+Mapping	映射
+Surface	表面
+Part	部分
+Accelerated	加速
+Sink	下沉
+Spread	散布
+Stitch	缝合
+Internal	内部
+Laser	激光
+Advanced Options	高级选项
+FBX Extensions SDK Warning: FBX Extensions SDK	警告
+Add your custom properties here	在此添加自定义属性。
+Axis Conversion	轴转换
+Plugin Information	插件信息
+Current Preset	当前预设
+Extra Options	额外选项
+Embed Media	嵌入媒体:
+Bake Animation	烘焙动画
+Plugin UI Width	插件 UI 宽度
+Plugin UI Height	插件 UI 高度
+Plugin UI X Position	插件 UI X 位置
+Plugin UI Y Position	插件 UI Y 位置
+Preset Selected	已选预设
+UI language: UI	语言
+Plugin product family	插件产品系列
+Use Scale Conversion	使用缩放转换
+Total Units Scale	总单位缩放
+File units converted to	文件单位转换为
+Additional Scale Factor	额外缩放因子
+Units Conversion Factor	单位转换因子
+Sampling Rate	采样率
+Use sampling rate from	使用采样率来源
+Curve Filters	曲线过滤器
+Animation Take	动画镜头
+Keep file frame	保留文件帧
+Fill Timeline	填充时间轴
+Fill Timeline Span	填充时间轴跨度
+Bake Animation Layers	烘焙动画层
+Optical Markers	光学标记
+Show Warning Manager	显示警告管理器
+Generate Log Data	生成日志数据
+Plugin Versions URL	插件版本 URL
+Show UI	显示 UI
+Use Matrix From Pose	使用姿势矩阵
+Auto Axis Conversion	自动轴转换
+Cache size	缓存大小
+Use Offload Peripheral	使用卸载外设
+Scene units converted to	场景单位转换为
+Unit Scale Factor	单位缩放因子
+Resample All	全部重采样
+Bake Frame Start No Reset	烘焙起始帧不重置
+Bake Frame End No Reset	烘焙结束帧不重置
+Bake Frame Step No Reset	烘焙帧步长不重置
+Constant Key Reducer	常量关键帧精简
+Translation Precision	平移精度
+Rotation Precision	旋转精度
+Scaling Precision	缩放精度
+Other Precision	其他精度
+Auto tangents only	仅自动切线
+Use scene name	使用场景名称
+Remove single key	移除单个关键帧
+Bind Pose	绑定姿势
+Pivot To Null	轴心到空对象
+File Format	文件格式
+Fbx Libraries: Fbx	库
+Fbx System Libraries: Fbx	系统库
+Position From Positions	从位置获取位置
+Rotation From Rotations	从旋转获取旋转
+Scale From Scales	从缩放获取缩放
+Single Chain IK	单链 IK
+Lcl Translation	局部平移
+Lcl Rotation	局部旋转
+Lcl Scaling	局部缩放
+Lcl Quaternion	局部四元数
+Matrix Transformation	矩阵变换
+Matrix Translation	矩阵平移
+Matrix Rotation	矩阵旋转
+Matrix Scaling	矩阵缩放
+Unknown Factor	未知因子
+Unknown texture	未知纹理
+Cone angle	锥角
+Camera Index	相机索引
+Visibility Inheritance	可见性继承
+Translation UV	平移 UV
+Scaling UV	缩放 UV
+Look at	注视
+IK Reach Translation: IK	伸展平移
+IK Reach Rotation: IK	伸展旋转
+File content	文件内容
+Add and update animation	添加并更新动画
+Update animation	更新动画
+One Click Merge	一键合并
+One Click Merge for Texture only	仅纹理一键合并
+Extract Folder	提取文件夹
+Adds content to the scene	将内容添加到场景。
+Adds new content and updates only animation on matching objects in the scene	添加新内容并仅更新场景中匹配对象的动画。
+Updates only animation on matching objects in the scene	仅更新场景中匹配对象的动画。
+Unknown exception	未知异常
+Not available	不可用
+Display scaling	显示缩放
+Warn about node edit losses	警告节点编辑丢失
+Always use native file dialogs	始终使用原生文件对话框
+Use multiple processors	使用多处理器
+Display scaling preview	显示缩放预览
+Use background computing	使用后台计算
+Mesh load other LODs	网格加载其他 LOD
+Always no	始终否
+Material load other maps	材质加载其他贴图
+Notify in console	在控制台通知
+Reset General Preferences	重置常规首选项
+Scene unit	场景单位
+Hide selection indicator on edit	编辑时隐藏选择指示器
+Show fan	显示扇形
+When wind is on	当风开启时
+Reverse rotating	反转旋转
+Reverse panning	反转平移
+Control scheme	控制方案
+Reverse zooming	反转缩放
+Reset Tree Window Preferences	重置树窗口首选项
+Animate scrolling	动画滚动
+Tree Window	树窗口
+Use sliders where possible	尽可能使用滑块
+Use group stacking	使用组堆叠
+Property Bar	属性栏
+Reset Property Bar Preferences	重置属性栏首选项
+Shadow anti-aliasing samples	阴影抗锯齿采样
+Max texture resolution	最大纹理分辨率
+Clear Shader Cache	清除着色器缓存
+Cache shaders to disk	将着色器缓存到磁盘
+Reset Render Preferences	重置渲染首选项
+Allow anonymous data to be reported	允许报告匿名数据
+The shader cache will be cleared the next time you close and restart the SpeedTree Modeler	着色器缓存将在您下次关闭并重新启动 SpeedTree 建模器时清除
+Add/Remove Assets	添加/移除资源
+Add new	新建
+Add new asset	新建资源
+Duplicate selected	复制所选
+Rename selected	重命名所选
+Move down	下移
+Move up	上移
+Remove selected assets	移除所选资源
+Drag this displacement and drop it on the model or a generator to use it	将此置换拖放到模型或生成器上以使用它。
+Manage the displacement maps	管理置换贴图。
+Select a displacement map to edit	选择要编辑的置换贴图。
+Displacement maps can be applied to branch geometry	置换贴图可应用于分支几何体。
+Copy/Paste menu	复制/粘贴菜单。
+Browse to image and add it as a displacement map	浏览图像并将其添加为置换贴图。
+Select which channel of the image to use	选择要使用的图像通道。
+Select the filename for the image	选择图像的文件名。
+Amount of smoothing applied to the displacement map before it is applied to the geometry	置换贴图应用于几何体之前对其应用的平滑量。
+Browse to a file	浏览文件。
+Paste new	粘贴新建
+No displacements	无置换
+Open Displacement	打开置换
+Select a mask to edit	选择要编辑的遮罩。
+Drag this mask and drop it on the model or a generator to use it	将此遮罩拖放到模型或生成器上以使用它。
+Browse to an image and add it as a mask	浏览图像并将其添加为遮罩。
+Manage the masks	管理遮罩。
+Control whether this mask controls what passes or what fails	控制此遮罩是控制通过项还是失败项。
+Adds noise to the result to make mask edges more organic	向结果添加噪波，使遮罩边缘更自然。
+Restrict growth based on the height of the parent mesh in the mesh's units	根据父级网格在其单位下的高度限制生长。
+Reload this file	重新加载此文件。
+Restrict growth based on the slope	根据坡度限制生长。
+Absolute elevation	绝对海拔
+Restrict growth based on the V tex coord	根据 V 纹理坐标限制生长。
+Restrict growth based on the U tex coord	根据 U 纹理坐标限制生长。
+No masks	无遮罩
+Open Mask	打开遮罩
+Drag this material and drop it on the model or a generator to use it	将此材质拖放到模型或生成器上以使用它
+Manage the materials	管理材质。
+Select a material to edit	选择要编辑的材质。
+Materials are applied to geometry by dragging/dropping	材质通过拖放应用于几何体
+Browse for a material and add it to the list automatically	浏览材质并自动将其添加到列表。
+Face culling	面剔除。
+Scale the size of this material in unwrapped maps	在展开贴图中缩放此材质的大小。
+Force out	强制退出
+Force in	强制进入
+Max resolution	最大分辨率
+String associated with this material that can be retrieved via the SDK	与此材质关联的字符串，可通过 SDK 获取。
+Paste map adjustments	粘贴贴图调整
+No materials	无材质
+Go to mesh	转到网格
+Delete this mesh	删除此网格
+Files for other maps were detected	检测到其他贴图的文件。
+Load those as well?	也加载它们吗？
+Open Map	打开贴图
+Map Color	贴图颜色
+Variation Color	变化颜色
+Export UV Areas	导出 UV 区域
+SpeedTree UV Areas: SpeedTree UV	区域
+Import UV Areas	导入 UV 区域
+Override season	覆盖季节
+Material Set	材质集
+No material sets	无材质集
+Select a mesh to edit	选择要编辑的网格。
+Drag this mesh and drop it on the model or a generator to use it	将此网格拖放到模型或生成器上以使用它。
+Manage the meshes	管理网格。
+Specify the mesh file and what processing should be applied to it	指定网格文件以及应对其应用的处理。
+Reload this mesh	重新加载此网格。
+Lowest LOD mesh file	最低 LOD 网格文件。
+Middle LOD mesh file	中间 LOD 网格文件。
+Highest LOD mesh file	最高 LOD 网格文件。
+Switch to simple mesh	切换到简单网格
+Choose which LOD mesh is displayed	选择显示哪个 LOD 网格。
+Reports the number of vertices in the mesh	报告网格中的顶点数。
+Flip normals	翻转法线
+Fix winding	修复环绕
+Make the models normals point in the opposite direction	使模型法线指向相反方向。
+These options provide data about this mesh to the wind system	这些选项向风系统提供有关此网格的数据。
+Specifies the axis that will align with the wind direction	指定将与风向对齐的轴。
+Wind direction	风向
+Specifies the vector along which rippling will occur	指定将发生波纹的向量。
+Each instance of this mesh is scaled by this amount	此网格的每个实例都按此数量缩放
+Computes a scale based on UV area	基于 UV 面积计算缩放
+Z-Up RH: Z	向上右手系
+Z-Up LH: Z	向上左手系
+Y-Up RH: Y	向上右手系
+Y-Up LH: Y	向上左手系
+No meshes	无网格
+Open Mesh	打开网格
+Files for other LODs were detected	检测到其他 LOD 的文件。
+Loading a file will delete this asset's embedded data	加载文件将删除此资源的嵌入数据。
+Do you wish to continue?	是否继续？
+Save Mesh	保存网格
+Editing this mesh will convert it to embedded	编辑此网格将把它转换为嵌入。
+It will no longer reference files on disk	它将不再引用磁盘上的文件。
+Atlas Creator	图集创建器
+Mesh output	网格输出
+Separate meshes	分离网格
+SPM file: SPM	文件
+Reset weights	重置权重
+Reset manual edits	重置手动编辑
+Full height	全高
+Make UV area	创建 UV 区域
+Update cutouts	更新抠图
+Save Atlas	保存图集
+Do you wish to open the exported SPM now?	是否立即打开导出的 SPM？
+Changes were made to this atlas that are about to be lost	对此图集所做的更改即将丢失。
+Do you wish to save these settings in the tree?	是否在树中保存这些设置？
+Generate Points	生成点
+Point density	点密度
+Generating points will replace any existing points	生成点将替换任何现有点。
+Generate slices	生成切片
+Generate slices with center line	生成带中心线的切片
+Generate adaptive points	生成自适应点
+Curve is clamped	曲线已钳制
+Copy curve	复制曲线
+Invalid curve created	创建了无效曲线
+Zoom all	缩放全部
+Paste curve	粘贴曲线
+Select all control points	选择所有控制点
+Zoom selected	缩放所选
+Cannot collapse/expand handles	无法折叠/展开手柄
+Collapse/expand handles	折叠/展开手柄
+Flip curve horizontally	水平翻转曲线
+Make cyclical	使其周期化
+Scale curve	缩放曲线
+Flip curve vertically	垂直翻转曲线
+Allow negative scaling	允许负缩放
+Apply scale to handles	将缩放应用于手柄
+From middle	从中间
+From min	从最小
+From curve min	从曲线最小
+From max	从最大
+From curve average	从曲线平均
+From curve middle	从曲线中间
+From here	从此处
+From curve max	从曲线最大
+Insert pulse to here	在此插入脉冲
+Delete selected control points	删除所选控制点
+Insert step here	在此插入阶梯
+Cannot insert pulse to here	无法在此插入脉冲
+Insert point here	在此插入点
+Cannot insert step point here	无法在此插入阶梯点
+Insert collapsed point here	在此插入折叠点
+Cannot insert point here	无法在此插入点
+Copy curve for script	为脚本复制曲线
+Cannot insert collapsed point here	无法在此插入折叠点
+Could not make curve cyclical	无法使曲线周期化
+Paste color	粘贴颜色
+Copy color	复制颜色
+Export Mesh	导出网格
+Export type	导出类型
+File type	文件类型
+Atlas preview	图集预览
+Combine:Combine all open trees	合并:合并所有打开的树
+Grouping:Only selected	分组:仅所选
+Combine:Atlas filename	合并:图集文件名
+Combine:Tree filenames	合并:树文件名
+Grouping:Hierarchy level	分组:层级级别
+Include:Lightmap UVs	包含:光照贴图 UV
+Include:Vertex blends	包含:顶点混合
+Include:Leaf references	包含:叶子参考
+Include:Branch spines	包含:分支脊线
+Transform:Convert to unit	变换:转换为单位
+Include:Vertex color	包含:顶点颜色
+Transform:Scene unit	变换:场景单位
+Transform:Flip Y	变换:翻转 Y
+Transform:Flip Z	变换:翻转 Z
+Transform:Swap YZ	变换:交换 YZ
+Transform:Flip X	变换:翻转 X
+Textures:Max resolution	纹理:最大分辨率
+Transform:Flip V texcoord	变换:翻转 V 纹理坐标
+Textures:Unwrap UVs	纹理:展开 UV
+Textures:Include variations	纹理:包含变化
+Textures:Atlas resolution	纹理:图集分辨率
+Textures:Billboard atlas resolution	纹理:广告牌图集分辨率
+Textures:Allow separate atlases	纹理:允许分离图集
+Textures:Flip opacity	纹理:翻转不透明度
+Textures:Flip normal G	纹理:翻转法线 G
+Atlas:Ignore smooth LOD	图集:忽略平滑 LOD
+Atlas:Allow V wrapping	图集:允许 V 环绕
+Atlas:Separate materials	图集:分离材质
+Billboard:Top down	广告牌:俯视
+Animation:Wind strength from	动画:风强度来源
+Animation:Wind strength	动画:风强度
+Animation:Wind looping	动画:风循环
+Animation:Wind gusting	动画:风阵风
+Animation:Total frames	动画:总帧数
+Format-specific:Extra attributes	格式特定:额外属性
+Format-specific:Cache format	格式特定:缓存格式
+Format-specific:Compute velocity	格式特定:计算速度
+Format-specific:Leaf references	格式特定:叶子参考
+Format-specific:Smooth bones	格式特定:平滑骨骼
+Format-specific:Root object	格式特定:根对象
+Format-specific:File per frame	格式特定:每帧文件
+Format-specific:Mesh packing	格式特定:网格打包
+Extra:Show summary	额外:显示摘要
+Format-specific:Vertex packing	格式特定:顶点打包
+Format-specific:Billboard vertex packing	格式特定:广告牌顶点打包
+All LODs	所有 LOD
+Extra:Skip texture save	额外:跳过纹理保存
+Highest only	仅最高
+Geometry type	几何体类型
+Billboard only	仅广告牌
+Maya Y-up: Maya Y	向上
+Maya Z-up: Maya Z	向上
+Tree name	树名称
+LOD group: LOD	组
+Atlas:Allow separate atlases	图集:允许分离图集
+Manual atlas adjustments were made on this tree previously	此树之前进行过手动图集调整。
+Do you wish to use these adjustments again?	是否再次使用这些调整？
+Delete preset	删除预设
+New preset	新建预设
+Load options	加载选项
+Are you sure you wish to delete the current preset?	确定要删除当前预设吗？
+Save options	保存选项
+Legacy UE4/Unity	旧版 UE4/Unity
+This is a trial version of the SpeedTree Modeler	这是 SpeedTree 建模器的试用版。
+Export restrictions include	导出限制包括:
+Visual Effects	视觉效果
+Save Console Text	保存控制台文本
+Word wrap	自动换行
+The selected output file could not be opened	无法打开所选的输出文件
+A fatal error has occured	发生了致命错误
+Go to directory	转到目录
+Tree Window Display	树窗口显示
+Show me	显示:
+Icon only	仅图标
+Full message	完整消息
+Errors and warnings	错误和警告
+Errors only	仅错误
+Export Summary	导出摘要
+Save Image	保存图像
+Generating lightmap UVs	正在生成光照贴图 UV
+Something went wrong when exporting	导出时出现问题
+Hand Draw	手绘
+Mode Message	模式消息
+Rotate gizmo	旋转小工具
+Undo last bend	撤销上次弯曲
+New branches	新分支
+Control points	控制点
+Convert to hand drawn	转换为手绘
+Convert generator to hand drawn	将生成器转换为手绘
+Matching color	匹配颜色
+Vertex Edit	顶点编辑
+Clear edits on selection	清除所选上的编辑
+Wind Rigging	风绑定
+Ignore backfaces	忽略背面
+Select verts	选择顶点
+Make stationary	使其静止
+Update lower LODs	更新较低 LOD
+Change ID	更改 ID
+Clear all	清除全部
+Click placements	点击放置
+Trim Mode	修剪模式
+Hierarchy Level Range	层级级别范围
+Clear selected	清除所选
+Show range	显示范围
+Please select a node	请选择一个节点
+The current node cannot be displaced	当前节点无法置换
+Disable growth to use freehand editing	禁发生长以使用手绘编辑
+The selected node cannot be bent with this tool	所选节点无法使用此工具弯曲
+The current node cannot contain feature vertices	当前节点不能包含特征顶点
+The current node cannot be painted	当前节点无法绘制
+Hand Drawn:Resample:Curve fit scalar	手绘:重采样:曲线拟合标量
+Vertex editing is not available for the selected node	所选节点无法进行顶点编辑
+Revert to saved	恢复到已保存
+Generation Editor	生成编辑器
+Please load or create a tree	请加载或创建一棵树
+Add geometry	添加几何体
+Show all names	显示所有名称
+No statistics	无统计
+Total time	总时间
+Show selected names	显示所选名称
+Revert all to saved	全部恢复到已保存
+Average time	平均时间
+Polygon count	多边形数量
+Add geometry to selected	将几何体添加到所选
+Leaf mesh	叶子网格
+Clear node edits	清除节点编辑
+Toggle visibility	切换可见性
+Select and reveal hidden nodes	选择并显示隐藏节点
+Select nodes with edits	选择有编辑的节点
+Clear freehand edits	清除手绘编辑
+Randomize selected	随机化所选
+All gaussian	全部高斯
+All uniform	全部均匀
+All blended	全部混合
+All cohesive	全部凝聚
+All like selected	全部像所选
+All descendants	所有后代
+All like selected at this level	此层级全部像所选
+All descendants like selected	所有后代像所选
+Paste into	粘贴到
+Icon colors	图标颜色
+Geometry force actions	几何体力操作
+Add selected to	将所选添加到
+Make geometry force from selected	从所选创建几何体力
+Replace with selected in	在...中用所选替换
+Remove selected from	从...移除所选
+Layout generators	布局生成器
+Hand drawing	手绘
+Make all generator names unique	使所有生成器名称唯一
+Draw into selected	绘制到所选
+Add to this generator	添加到此生成器
+Toggle lock on selected	切换所选锁定
+Tree Generator	树生成器
+Default generator	默认生成器
+Open Template	打开模板
+Save Template	保存模板
+No specified mesh	未指定网格
+From selected generators	从所选生成器
+Clear variances	清除变化
+Uniform variances	均匀变化
+Background Color	背景颜色
+Foreground Color	前景颜色
+Collision Objects	碰撞对象
+Scene cameras	场景相机
+Mesh helpers	网格辅助
+Click here for a menu of generator operations	单击此处查看生成器操作菜单。
+New tree	新建树
+Tree library	树库
+New Games file	新建游戏文件
+New VFX file	新建 VFX 文件
+Show this dialog on startup	启动时显示此对话框
+Recently opened files	最近打开的文件
+Start with a file optimized for games	以针对游戏优化的文件开始
+Start with a file optimized for VFX	以针对 VFX 优化的文件开始
+Create a new tree	创建新树
+Learn a particular technique for creating trees in the SpeedTree Modeler	学习在 SpeedTree 建模器中创建树的特定技术。
+Recent files	最近文件
+License Request	许可请求
+License type	许可类型
+Host ID	主机 ID
+Trial License	试用许可
+Use a license	使用许可
+Licensing options	许可选项
+Login with Unity ID	使用 Unity ID 登录
+Licensing client write failed	许可客户端写入失败。
+SpeedTree Licensing: SpeedTree	许可
+Enter license here	在此输入许可
+Apply License	应用许可
+Error details	错误详情
+Force fresh login	强制重新登录
+Login message	登录消息
+Licensing server connection	许可服务器连接:
+Empty token response	空令牌响应
+State mismatch	状态不匹配
+Authorization error	授权错误
+Failed to start listener	无法启动监听器
+Could not open system browser	无法打开系统浏览器
+Licensing client executable not found	未找到许可客户端可执行文件。
+License granted	已授予许可。
+Logged in	已登录
+No SpeedTree Modeler entitlement found	未找到 SpeedTree 建模器授权
+Licensing client not found and could not be launched	未找到许可客户端且无法启动。
+Failed to activate all licenses	无法激活所有许可。
+No valid entitlements found for this account	未为此账户找到有效授权。
+Failed to update access token	无法更新访问令牌。
+Failed to connect	连接失败。
+Licensing client not detected	未检测到许可客户端。
+As saved	按已保存
+Coming Soon	即将推出。
+Map Dialog	贴图对话框
+Linear gradient	线性渐变
+Radial gradient	径向渐变
+Invert RGB	反转 RGB
+File Color Interpolation	文件颜色插值
+Linear Color Interpolation	线性颜色插值
+Radial Color Interpolation	径向颜色插值
+Noise Color Interpolation	噪波颜色插值
+Reset adjustments	重置调整
+Copy adjustments	复制调整
+Paste adjustments	粘贴调整
+What do you want to do with this mesh?	您想对此网格做什么？
+Mesh Wizard	网格向导
+Populate a world	填充世界
+Add it to the scene	将其添加到场景
+Assign to material	分配给材质
+Do nothing additional right now	目前不做其他操作
+Grow things off of it	在其上生长物体
+Grow things around it	在其周围生长物体
+Reset color	重置颜色
+Edit Color	编辑颜色
+Add new bookmark for the current directory	为当前目录添加新书签
+View as browser	以浏览器方式查看
+All files	所有文件
+Remove selected bookmark	移除所选书签
+View detailed information	查看详细信息
+View as icons	以图标方式查看
+Adjust icon size	调整图标大小
+Name Asc	名称升序
+Name Desc	名称降序
+Use Native Dialog	使用原生对话框
+Modified Asc	修改时间升序
+Modified Desc	修改时间降序
+Size Asc	大小升序
+Size Desc	大小降序
+Species categories	物种分类
+Scientific names	学名
+Model categories	模型分类
+Cull backfaces	剔除背面
+Show unique uvs	显示唯一 UV
+Show vertex colors	显示顶点颜色
+Edit Mesh	编辑网格
+Remove points	移除点
+Select points	选择点
+Add/Edit points	添加/编辑点
+Auto-generate points options	自动生成点选项
+Enable/disable mirror points	启用/禁用镜像点
+Reset/Clear points	重置/清除点
+Make straighten curve linear	使拉直曲线线性
+Edit straighten	编辑拉直
+Remove anchors	移除锚点
+Add/Edit anchors	添加/编辑锚点
+Reset straighten	重置拉直
+Paint mesh section	绘制网格截面
+Paint vertex color	绘制顶点颜色
+Paint polygon mask	绘制多边形遮罩
+Reset/Clear anchors	重置/清除锚点
+Collapse/Expand toolbar	折叠/展开工具栏
+Clear/Fill options	清除/填充选项
+Mesh options	网格选项
+Snap threshold	捕捉阈值
+Refine edges	细化边缘
+The color to paint	要绘制的颜色
+UV warnings: UV	警告
+Size type	大小类型
+Opacity margin	不透明度边距
+Show opacity	显示不透明度
+Show color	显示颜色
+Show all meshes	显示所有网格
+Show height	显示高度
+Delete current layer	删除当前层
+Fill with current color	用当前颜色填充
+Fill with white	用白色填充
+Fill with black	用黑色填充
+Discard unsaved changes?	放弃未保存的更改？
+Section 1	截面 1
+New section	新建截面
+Copy straighten from High	从高模复制拉直
+Copy pivot from High	从高模复制轴心
+Exporting mesh	正在导出网格
+Use the freehand tools to shape and edit individual nodes manually	使用手绘工具手动塑造和编辑单个节点。
+Listen failed	监听失败:
+Wrong path	路径错误
+Bad request	错误请求
+Login failed	登录失败。
+Not Found	未找到
+Missing code	缺少代码。
+Keep aspect ratio	保持纵横比
+Render Images	渲染图像
+Clip below ground	裁剪地面以下
+Streak colors	条纹颜色
+Override bkgd	覆盖背景
+Include wind	包含风
+Use timeline	使用时间轴
+Add Image	添加图像
+Export Tree Image	导出树图像
+Export Image Sequence	导出图像序列
+Export Material	导出材质
+Click to set focus	点击设置焦点
+Render Photo	渲染照片
+Shadow sharpness	阴影锐度
+Image Effects	图像效果
+Sepia color	棕褐色
+Initialization of rendering framebuffers failed	渲染帧缓冲初始化失败。
+Rendering photo	正在渲染照片
+Saving image	正在保存图像
+Computing focus	正在计算焦点
+Render Sequence	渲染序列
+Screen area far	屏幕面积远
+Screen area close	屏幕面积近
+Dynamic LOD	动态 LOD
+Include alpha	包含 Alpha
+Image Options	图像选项
+Transmission scalar	透射标量
+Draw ground	绘制地面
+To clipboard	到剪贴板
+Sequence Options	序列选项
+Reset to defaults	重置为默认值
+No rules configured	未配置规则
+Copy all visible	复制所有可见
+Copy simple block for script	为脚本复制简单块
+Copy edit line for script	为脚本复制编辑行
+Copy name for script	为脚本复制名称
+Show menu	显示菜单
+Reset to default	重置为默认
+Edit Season Labels	编辑季节标签
+Are you sure you wish to reset the season labels to default?	确定要将季节标签重置为默认值吗？
+Show dropped leaves	显示掉落的叶子
+Season Selector	季节选择器
+Shader Error	着色器错误
+Shader Source	着色器源码
+Spine:Orientation:Start angle	脊线:方向:起始角度
+Parent level	父级级别
+Curve Editor	曲线编辑器
+Kill action	终止操作
+Select force	选择力
+Texture Packing Setup	纹理打包设置
+New Texture Packer	新建纹理打包器
+Add Texture	添加纹理
+Full Texture	完整纹理
+Subsurface Color	次表面颜色
+Ambient occlusion	环境光遮蔽
+Subsurface Amount	次表面数量
+There is a limit of 16 textures during texture packing	纹理打包期间最多 16 个纹理
+SpeedTree Texture Packer: SpeedTree	纹理打包器
+Loop the animation	循环动画
+Fast forward to end	快进到末尾
+Rewind to beginning	倒回到开头
+Step back one frame	后退一帧
+Step forward one frame	前进一帧
+Very high	极高
+BranchRate change	分支速率变化
+EndFrame change	结束帧变化
+Tree Import Options	树导入选项
+Node edits	节点编辑
+Capture cameras	捕获相机
+Common info	通用信息
+Custom info	自定义信息
+Tree Info	树信息
+Training data finished	训练数据已完成。
+Clamp 0-1	钳制 0-1
+Show all areas	显示所有区域
+Edit UV Area	编辑 UV 区域
+Edit mode	编辑模式
+Area to favor	偏向区域
+Export Unwrapped Mesh	导出展开网格
+Control by	控制方式
+SubD branches: SubD	分支
+Facing leaves	面向叶子
+Tile Size	平铺大小
+Patch Options	面片选项
+UV Area: UV	区域
+Whole map	整张图
+Edit Vertex Color	编辑顶点颜色
+This model most closely resembles a	此模型最接近
+Wind Wizard	风向导
+Set them for me	为我设置
+Generator wind weights and levels	生成器风权重和级别
+The leaves/fronds of this model are most like	此模型的叶子/叶状体最像
+Pine needles	松针
+Stately shade tree	高大遮荫树
+Please identify what each of the following leaf generators represent	请指出以下每个叶子生成器代表什么:
+Individually modeled leaves/needles	单独建模的叶子/针叶
+Palm tree	棕榈树
+Tall pine tree	高大松树
+The model will develop into its final form gradually with branches and leaves beginning to grow once their parents have started growing	模型将逐渐发育为最终形态，一旦父级开始生长，分支和叶子便开始生长。
+Growth Wizard	生长向导
+SpeedTree Modeler: SpeedTree	建模器
+Exit the SpeedTree Modeler application	退出 SpeedTree 建模器应用程序
+Open a new SpeedTree file	打开新的 SpeedTree 文件
+Sa&ve incremental	增量保存
+U&ndo selection	撤销选择
+C&lear ambient occlusion	清除环境光遮蔽
+R&edo selection	重做选择
+Full Screen	全屏
+Switch to Substances where possible	尽可能切换到 Substance
+Cr&eate collection from selection	从所选创建集合
+Remove unused assets	移除未使用资源
+Reset lightmap scalars	重置光照贴图标量
+Material sets	材质集
+Create geometry force from selected generators	从所选生成器创建几何体力
+Import cameras from FBX	从 FBX 导入相机
+Process tree templates	处理树模板
+World Building Export	世界构建导出
+Generator name	生成器名称
+Mesh asset filename	网格资源文件名
+Object name source	对象名称来源
+Material name	材质名称
+Mesh asset name	网格资源名称
+Avoid size scalars	避免大小标量
+Scene Scale	场景缩放
+Current unit	当前单位:
+About SpeedTree Modeler	关于 SpeedTree 建模器
+Convert from	转换自
+Bake texture adjustments	烘焙纹理调整
+Change texture format	更改纹理格式
+Clamp texture size	钳制纹理大小
+Package Options	打包选项
+Maintain subdirectories	保留子目录
+All Rights Reserved	版权所有
+Open SpeedTree Model File	打开 SpeedTree 模型文件
+Restart the application for the changes to take effect	重新启动应用程序以使更改生效。
+Import SpeedTree Model File	导入 SpeedTree 模型文件
+New SpeedTree	新建 SpeedTree
+Note that overriding the display scale may cause problems on some platforms	请注意，覆盖显示缩放可能会在某些平台上导致问题。
+Your new display scale setting will take effect after restarting the SpeedTree Modeler	新的显示缩放设置将在重新启动 SpeedTree 建模器后生效。
+Save SpeedTree Model File	保存 SpeedTree 模型文件
+Save SpeedTree Package	保存 SpeedTree 包
+Nothing to undo	无可撤销
+Nothing to redo	无可重做
+There was an error compressing the tree package	压缩树包时出错
+All changes to this tree will be lost if you revert	如果恢复，对此树的所有更改都将丢失。
+Do you wish to revert the tree to the last saved state?	是否将树恢复到上次保存的状态？
+Do you wish to open the packaged tree now?	是否立即打开打包的树？
+Do you wish to save your changes?	是否保存更改？
+Import Camera from fbx	从 fbx 导入相机
+Close anyway?	仍要关闭？
+The following meshes were unembedded but their associated files have not been confirmed via reloading or reassigning	以下网格已取消嵌入，但其关联文件尚未通过重新加载或重新分配确认。
+This tree has been modified	此树已被修改。
+Arbitrary scene scale	任意场景缩放
+Scene unit conversion	场景单位转换
+Export World Building Data	导出世界构建数据
+This action will result in the loss of 1 node/freehand edit	此操作将导致丢失 1 个节点/手绘编辑
+Always Yes	始终是
+The SpeedTree Modeler has detected the presence of the following recovery file:: SpeedTree	建模器检测到以下恢复文件的存在:
+Would you like to load this file now?	是否立即加载此文件？
+Compiling Tree	正在编译树
+Shape Control	形状控制:
+All texture adjustments have been baked into new textures saved in	所有纹理调整已烘焙到新纹理并保存在
+Be sure to save your tree to keep these changes	请务必保存您的树以保留这些更改。
+The rule script is taking a long time to finish	规则脚本需要很长时间才能完成。
+Do you wish to stop execution?	是否停止执行？
+Output Textures	输出纹理
+This will bake all texture adjustments into new textures and update the SPM file to match	这将把所有纹理调整烘焙到新纹理并更新 SPM 文件以匹配。
+Open SpeedTree Raw File	打开 SpeedTree 原始文件
+Background image	背景图像
+Leaf style	叶子样式
+X position: X	位置
+Y position: Y	位置
+Open Image	打开图像
+Click place	点击放置
+Hand drawn extension	手绘延伸
+Please pick a node	请选择一个节点
+Branch capsules	分支胶囊
+Clear existing objects	清除现有对象
+Encompass percentage	包含百分比
+Generate Collision Objects	生成碰撞对象
+Mesh forces	网格力
+Only when multiple viewports are visible	仅当多个视口可见时
+Viewport:Show labels	视口:显示标签
+Viewport:Report vertices	视口:报告顶点
+Viewport:Show overlay	视口:显示叠加
+Viewport:Camera FBX file	视口:相机 FBX 文件
+Viewport:Label color	视口:标签颜色
+Viewport:Grid lines color	视口:网格线颜色
+Viewport:Grid:Line style	视口:网格:线样式
+Viewport:Show grid	视口:显示网格
+Viewport:Show height	视口:显示高度
+Viewport:Show light	视口:显示光照
+Viewport:Show ground	视口:显示地面
+Viewport:Show axis indicator	视口:显示轴指示器
+Viewport:Grid:Scale snap enabled	视口:网格:启用缩放捕捉
+Viewport:Grid:Rotation snap units	视口:网格:旋转捕捉单位
+Viewport:Grid:Apply changes to all projections	视口:网格:将更改应用于所有投影
+Viewport:Grid:Scale snap units	视口:网格:缩放捕捉单位
+Viewport:Grid:Translation snap spacing	视口:网格:平移捕捉间距
+Viewport:Grid:Translation snap enabled	视口:网格:启用平移捕捉
+Viewport:Grid:Rotation snap enabled	视口:网格:启用旋转捕捉
+Viewport:Grid spacing	视口:网格间距
+Full frame image	全帧图像
+Solid color	纯色
+Stretched image	拉伸图像
+Letterboxed image	加黑边图像
+Viewport:Reset to defaults	视口:重置为默认值
+Ambient light	环境光
+Viewport:Background:Panorama Adjustments:Rotation	视口:背景:全景调整:旋转
+Viewport:Background:Panorama Adjustments:Contrast	视口:背景:全景调整:对比度
+General Rendering:Level of detail	常规渲染:细节级别
+General Rendering:Frustum culling	常规渲染:视锥剔除
+Spherical panorama	球形全景
+Viewport:Background:Panorama Adjustments:Brightness	视口:背景:全景调整:亮度
+General Rendering:Transparency	常规渲染:透明度
+Blending only	仅混合
+Alpha test only	仅 Alpha 测试
+Common render states	常用渲染状态
+General Rendering:Initialize	常规渲染:初始化
+General Rendering:Render States:Lighting	常规渲染:渲染状态:光照
+No render states	无渲染状态
+General Rendering:Render States:Wireframe	常规渲染:渲染状态:线框
+General Rendering:Conserve graphics card memory	常规渲染:节省显卡内存
+General Rendering:Alpha test value	常规渲染:Alpha 测试值
+Alpha test and blending: Alpha	测试和混合
+General Rendering:Anisotropic filtering	常规渲染:各向异性过滤
+General Rendering:Render States:Point smooth	常规渲染:渲染状态:点平滑
+General Rendering:Render States:Point size	常规渲染:渲染状态:点大小
+General Rendering:Render States:Blending	常规渲染:渲染状态:混合
+General Rendering:Render States:Alpha test	常规渲染:渲染状态:Alpha 测试
+General Rendering:Render States:Backface culling	常规渲染:渲染状态:背面剔除
+General Rendering:Render States:Texture mapping	常规渲染:渲染状态:纹理映射
+General Rendering:Render States:Line smooth	常规渲染:渲染状态:线平滑
+General Rendering:Render States:Line width	常规渲染:渲染状态:线宽
+Manipulator:Coordinate system	操纵器:坐标系
+Selected only	仅所选
+General Rendering:3D icons	常规渲染:3D 图标
+General Rendering:Normals scale	常规渲染:法线缩放
+General Rendering:3D icon scale	常规渲染:3D 图标缩放
+Manipulator:Size scale	操纵器:大小缩放
+Manipulator:Smooth lines	操纵器:平滑线
+Frustum:Update automatic planes now	视锥:立即更新自动平面
+Frustum:Automatic clipping planes	视锥:自动裁剪平面
+Manipulator:Show text	操纵器:显示文本
+Frustum:Fog exponent	视锥:雾指数
+Frustum:Fog start	视锥:雾起点
+Frustum:Far clipping plane scale	视锥:远裁剪平面缩放
+Frustum:Near clipping plane scale	视锥:近裁剪平面缩放
+Frustum:Manual far clipping plane	视锥:手动远裁剪平面
+Frustum:Manual near clipping plane	视锥:手动近裁剪平面
+Screenshot Safe Frame:Height	截图安全框:高度
+Screenshot Safe Frame:Width	截图安全框:宽度
+Miscellaneous:Zoom selected bias	杂项:缩放所选偏移
+Miscellaneous:Print scene graph	杂项:打印场景图
+Hover:X percent	悬停:X 百分比
+Screenshot Safe Frame:Show	截图安全框:显示
+Hover:Y percent	悬停:Y 百分比
+Screenshot Assist:Variations:Value	截图辅助:变化:值
+Screenshot Assist:Variations:Saturation	截图辅助:变化:饱和度
+Screenshot Assist:Boosts:Hue	截图辅助:增强:色相
+Screenshot Assist:Variations:Chance	截图辅助:变化:几率
+Screenshot Assist:Enabled	截图辅助:启用
+Miscellaneous:Check for OpenGL errors on each object	杂项:检查每个对象的 OpenGL 错误
+Screenshot Assist:Variations:Hue	截图辅助:变化:色相
+Screenshot Assist:Seed	截图辅助:种子
+User Shader Constant 1:Z	用户着色器常量 1:Z
+User Shader Constant 1:Y	用户着色器常量 1:Y
+User Shader Constant 2:X	用户着色器常量 2:X
+User Shader Constant 1:W	用户着色器常量 1:W
+Screenshot Assist:Boosts:Value	截图辅助:增强:值
+Screenshot Assist:Boosts:Saturation	截图辅助:增强:饱和度
+User Shader Constant 1:X	用户着色器常量 1:X
+Screenshot Assist:Boosts:Normal	截图辅助:增强:法线
+Sequence Camera:Right X	序列相机:右 X
+Sequence Camera:Left Y	序列相机:左 Y
+Capture Camera:Style	捕获相机:样式
+Sequence Camera:Right Y	序列相机:右 Y
+User Shader Constant 2:Z	用户着色器常量 2:Z
+User Shader Constant 2:Y	用户着色器常量 2:Y
+Sequence Camera:Left X	序列相机:左 X
+User Shader Constant 2:W	用户着色器常量 2:W
+Capture Camera:Middle Y	捕获相机:中 Y
+Capture Camera:Middle X	捕获相机:中 X
+Capture Camera:Light pitch	捕获相机:光照俯仰
+Capture Camera:Light azimuth	捕获相机:光照方位
+Sequence render	序列渲染
+Capture Camera:Left Y	捕获相机:左 Y
+Capture Camera:Left X	捕获相机:左 X
+Control which geometry types are shown in the viewport	控制视口中显示哪些几何体类型。
+Force debug:Enabled	力调试:启用
+Click this button and then click any spot on the model to set the view's	单击此按钮，然后单击模型上的任意位置以设置视图的
+Specify the style in which the scene is rendered	指定场景的渲染样式。
+Compute Style	计算样式
+Set options for the transform gizmo	设置变换小工具的选项。
+Change the algorithm by which the model is computed	更改模型的计算算法。
+Set the polygonal resolution for this model	设置此模型的多边形分辨率。
+Eliminate leaves hidden in the interior of the tree	消除隐藏在树内部的叶子。
+Collapse or expand the toolbar	折叠或展开工具栏。
+Select which tool is used for selected scene objects	选择用于所选场景对象的工具。
+Access light properties	访问光照属性。
+Enable this option to speed up computation time during edits	启用此选项以加快编辑期间的计算时间。
+Enables lighting	启用光照
+Controls which render states are reset per frame	控制每帧重置哪些渲染状态
+Enables texture mapping	启用纹理映射
+Scales the size of all 3D icons	缩放所有 3D 图标的大小
+Determines when 3D icons are rendered	确定何时渲染 3D 图标
+Enables Level-of-Detail optimizations for those objects that use it	为使用它的对象启用细节级别优化
+Enables optimizations based on visibility	启用基于可见性的优化
+Enables anti-aliasing for points	启用点的抗锯齿
+Controls the size of points	控制点的大小
+Sets the value used for the alpha test	设置用于 Alpha 测试的值
+Enables alpha testing	启用 Alpha 测试
+Enables rendering optimizations based on polygon visibility	启用基于多边形可见性的渲染优化
+Enables anti-aliasing for lines	启用线的抗锯齿
+Controls the width of lines	控制线的宽度
+Determines how near and far clipping planes are computed	确定如何计算近裁剪平面和远裁剪平面
+Controls the size of the manipulator	控制操纵器的大小
+User controlled near clipping plane value	用户控制的近裁剪平面值
+Resets the automatic near and far clipping planes based on current scene extents	基于当前场景范围重置自动近裁剪平面和远裁剪平面
+Sets the coordinate system used for mouse-controlled manipulation	设置用于鼠标控制操作的坐标系
+Sets the type of mouse-controlled manipulation currently in use	设置当前使用的鼠标控制操作类型
+Enables anti-aliasing of manipulator lines	启用操纵器线的抗锯齿
+Enables text displaying transformation information on the manipulator	启用操纵器上显示变换信息的文本
+Sets the grid color	设置网格颜色
+Sets the background color	设置背景颜色
+Controls when viewports are labelled	控制何时标记视口
+Sets the color of the viewport labels	设置视口标签的颜色
+User controlled far clipping plane value	用户控制的远裁剪平面值
+Determines the number of viewports visible	确定可见视口的数量
+Enables rotation snapping	启用旋转捕捉
+Number of snap units between each grid line	每条网格线之间的捕捉单位数
+Enables scale snapping	启用缩放捕捉
+Smallest degrees of rotation when snap is enabled	启用捕捉时的最小旋转度数
+Sets the style used for the grid	设置用于网格的样式
+Enables the rendering of grid lines	启用网格线的渲染
+Smallest unit of movement when snapping is enabled	启用捕捉时的最小移动单位
+Enables translation snapping	启用平移捕捉
+Prints the scene graph to the console each frame	每帧将场景图打印到控制台
+Smallest amount of scaling when snap is enabled	启用捕捉时的最小缩放量
+The object under the pointer	指针下的对象
+Scales how far away cameras are placed from target objects during zoom operations	缩放缩放操作期间相机与目标对象的距离
+Collision disabled for growth	生长碰撞已禁用
+Computing collision solution	正在计算碰撞解决方案
+Some geometry hidden by view menu options	某些几何体被视图菜单选项隐藏
+Growth disabled due to generator based geometry forces	由于基于生成器的几何体力，生长已禁用
+Select a stitch in node editing mode to preview the texture blend	在节点编辑模式下选择缝合以预览纹理混合
+All siblings	所有同级
+Previous sibling	上一个同级
+All children	所有子级
+Next sibling	下一个同级
+Add force	添加力
+Add collision object	添加碰撞对象
+Add scene camera	添加场景相机
+From FBX file	从 FBX 文件
+Drop a camera here	在此放置相机
+Render mode	渲染模式
+Disable two sided rendering	禁用双面渲染
+Paste camera	粘贴相机
+Copy camera	复制相机
+Reset camera	重置相机
+Center window splitter	居中窗口分隔条
+Show all	显示全部
+Toggle selected	切换所选
+Drop new orthographic camera here	在此放置新的正交相机
+Drop new perspective camera here	在此放置新的透视相机
+XZ Plane: XZ	平面
+XY Plane: XY	平面
+Demo camera	演示相机
+YZ Plane: YZ	平面
+Restore camera	恢复相机
+Disable background image	禁用背景图像
+Lock camera	锁定相机
+Save camera	保存相机
+Height indicator	高度指示器
+Axis indicator	轴指示器
+Gust frequency	阵风频率
+Gust strength	阵风强度
+Using timeline	使用时间轴
+Screen area	屏幕面积
+LOD enabled	启用 LOD
+Toggle highlighting	切换高亮
+Selection style	选择样式
+Beauty render	美观渲染
+Art director gizmo	艺术指导小工具
+Edit selected object's wind properties	编辑所选对象的风属性
+Add camera	添加相机
+Orient Z to look vector	将 Z 朝向注视向量
+Local space	局部空间
+Orient X to look vector	将 X 朝向注视向量
+Orient Y to look vector	将 Y 朝向注视向量
+Set automatic wind weights	设置自动风权重
+Global space	全局空间
+Set conditions	设置条件
+Clear focus	清除焦点
+Focus ancestors	聚焦祖先
+Hide/unhide selected	隐藏/取消隐藏所选
+Focus siblings	聚焦同级
+Fast Edit	快速编辑Tool: 工具
+Low quality	低质量
+High quality	高质量
+Medium quality	中等质量
+Use spherical test for leaves	对叶子使用球形测试
+Cluster plane overlap prevention	簇平面重叠预防
+Orthographic camera	正交相机
+FBX camera: FBX	相机
+Add projector	添加投影器
+Mesh helper	网格辅助
+Add mesh helper	添加网格辅助
+Spine generators	脊线生成器
+Create fronds	创建叶状体
+Create caps	创建盖
+Best practices	最佳实践
+Upgrade now	立即升级
+Leaf generators	叶子生成器
+Faster computing	更快计算
+Favor outliers	偏向离群值
+Variance edit	变化编辑
+Variance Settings	变化设置
+Navigation type	导航类型
+Projection type	投影类型
+Field of view	视场
+Handle zooming by	缩放方式
+Icon size scale	图标大小缩放
+Rotation scale	旋转缩放
+Translation scale	平移缩放
+Grid size	网格大小
+Changing the field of view	更改视场
+Moving the camera	移动相机
+Display Object Properties:Contributes to scene extents	显示对象属性:影响场景范围
+Look at focal point	注视焦点
+Determines the type of mouse-based navigation	确定基于鼠标的导航类型
+Sets the outer limit of the grid in 3D projections	设置 3D 投影中网格的外边界
+Scales rotation of the camera	缩放相机的旋转
+The color of the 3D icon: 3D	图标的颜色
+Controls when and how the camera can be moved	控制何时以及如何移动相机
+Scales the icon	缩放图标
+Controls the projection's field of view	控制投影的视场
+No camera specified	未指定相机
+Perspective Camera	透视相机
+Dropped perspective camera	已放置的透视相机
+Dropped XY plane camera	已放置的 XY 平面相机
+Dropped XZ plane camera	已放置的 XZ 平面相机
+Dropped YZ plane camera	已放置的 YZ 平面相机
+Tools:Align with look vector	工具:与注视向量对齐
+Common:Anchor:Axis Z	通用:锚点:Z 轴
+Common:Anchor:Axis X	通用:锚点:X 轴
+Common:Anchor:Axis Y	通用:锚点:Y 轴
+Knock out others only	仅剔除其他
+Ignore siblings	忽略同级
+Collision object:Height	碰撞对象:高度
+Collision object:User data	碰撞对象:用户数据
+Collision object:Type	碰撞对象:类型
+Collision object:Radius	碰撞对象:半径
+Settings:Edit global properties	设置:编辑全局属性
+Tools:Fit to mesh	工具:适应网格
+Add Control Point:Before	添加控制点:之前
+Add Control Point:After	添加控制点:之后
+Transform:Translation:Reset translation	变换:平移:重置平移
+Control Point	控制点
+Generation:Shared:Extend parent	生成:共享:扩展父级
+Spine:Length style	脊线:长度样式
+Upgrade generator	升级生成器
+Spine:Break chance	脊线:断裂几率
+Spine:Start angle	脊线:起始角度
+Spine:Jink frequency	脊线:急转频率
+Geometry Types:Branch	几何体类型:分支
+Spine:Jink amount	脊线:急转数量
+Spine:Break spot	脊线:断裂点
+Branch:Clamp radius	分支:钳制半径
+Skin:Radius:Clamp to parent	蒙皮:半径:钳制到父级
+Branch:Radius style	分支:半径样式
+Branch:Light seam reduction	分支:光缝减少
+Skin:Light seam reduction	蒙皮:光缝减少
+Texture Coordinates:Base:Style	纹理坐标:基础:样式
+Displacement:Branch:V tile	置换:分支:V 平铺
+Displacement:Branch:U tile	置换:分支:U 平铺
+Displacement:V scale	置换:V 缩放
+Displacement:U scale	置换:U 缩放
+UV Mapping:V:Style: UV	映射:V:样式
+UV Mapping:V:Scale: UV	映射:V:缩放
+UV Mapping:U:Twist:Random flip: UV	映射:U:扭转:随机翻转
+Texture Coordinates:Base:Flip twist	纹理坐标:基础:翻转扭转
+UV Mapping:U:Twist:Amount: UV	映射:U:扭转:数量
+Texture Coordinates:Base:Twist	纹理坐标:基础:扭转
+Texture Coordinates:Base:U tile	纹理坐标:基础:U 平铺
+UV Mapping:U:Absolute: UV	映射:U:绝对
+Texture Coordinates:Base:V offset	纹理坐标:基础:V 偏移
+Texture Coordinates:Base:V tile	纹理坐标:基础:V 平铺
+UV Mapping:V:Offset: UV	映射:V:偏移
+Geometry Types:Cap	几何体类型:盖
+Displacement:Flares:Noise scale	置换:扩张:噪波缩放
+Displacement:Cap:V offset	置换:盖:V 偏移
+Displacement:UV tile	置换:UV 平铺
+Displacement:Cap:U offset	置换:盖:U 偏移
+Displacement:V offset	置换:V 偏移
+Displacement:U offset	置换:U 偏移
+Geometry Types:Frond	几何体类型:叶状体
+Displacement:Cap:UV tile	置换:盖:UV 平铺
+Segments:Frond shape	分段:叶状体形状
+Local Orientation:Sky influence	局部方向:天空影响
+Leaves:Use actual size	叶子:使用实际大小
+Final Adjustments:Right	最终调整:右
+Meshes:Right rotation	网格:右旋转
+Final Adjustments:Out	最终调整:外
+Meshes:Out rotation	网格:外旋转
+Final Adjustments:Up	最终调整:上
+Meshes:Up rotation	网格:上旋转
+Local Orientation:Align	局部方向:对齐
+Spine:Perturbance:Jink amount	脊线:扰动:急转数量
+Spine:Perturbance:Jink frequency	脊线:扰动:急转频率
+Lighting:Global smoothing	光照:全局平滑
+Lighting:Parent Puffiness:Anchor	光照:父级蓬松度:锚点
+Lighting:Parent Puffiness:Amount	光照:父级蓬松度:数量
+Branch:Intersection:Relax scale	分支:相交:放松缩放
+Segments:Absolute length	分段:绝对长度
+Skin:Subdivision:Relax scale	蒙皮:细分:放松缩放
+Segments:Length Style	分段:长度样式
+Segments:Relative length	分段:相对长度
+Branch:Absolute radius	分支:绝对半径
+Branch:Relative radius	分支:相对半径
+Texture Coordinates:Cap:Coverage	纹理坐标:盖:覆盖
+Segments:Cap rings	分段:盖环
+Texture Coordinates:Cap:Angle	纹理坐标:盖:角度
+Skin:Subdivision:Lower spread	蒙皮:细分:下部散布
+Branch:Intersection:Lower spread	分支:相交:下部散布
+Skin:Subdivision:Upper spread	蒙皮:细分:上部散布
+Branch:Intersection:Upper spread	分支:相交:上部散布
+Cannot link edge	无法链接边
+Edit Helper	编辑辅助
+Exp growth	指数增长
+Exp decay	指数衰减
+Linear growth	线性增长
+Linear decay	线性衰减
+Fade in/out	淡入/淡出
+Fan object	扇形对象
+Settings:Strength response time	设置:强度响应时间
+Wind Commands:Reset wind weights	风命令:重置风权重
+Wind Commands:Internal use	风命令:内部使用
+Wind Commands:Paste	风命令:粘贴
+Wind Commands:Reset to defaults	风命令:重置为默认值
+Wind Commands:Copy	风命令:复制
+Global Motion:Enabled	全局运动:启用
+Global Motion:Preserve shape	全局运动:保留形状
+Settings:Scalars:Direction adherence	设置:标量:方向粘附
+Settings:Wind Anchor:Distance scale	设置:风锚点:距离缩放
+Settings:Direction response time	设置:方向响应时间
+Settings:Wind Anchor:Vertical offset	设置:风锚点:垂直偏移
+Global Motion:Frequency	全局运动:频率
+Global Motion:Direction adherence	全局运动:方向粘附
+Global Motion:Height exponent	全局运动:高度指数
+Global Motion:Distance	全局运动:距离
+Vertex normal	顶点法线
+Leaf Motion:Enabled	叶子运动:启用
+Leaf Motion:Group	叶子运动:组
+One sided	单面
+Frond Motion:Ripple:Style	叶状体运动:波纹:样式
+Frond Motion:Ripple:Lighting scalar	叶状体运动:波纹:光照标量
+Frond Motion:Ripple:Tile	叶状体运动:波纹:平铺
+Frond Motion:Ripple:Adjust lighting	叶状体运动:波纹:调整光照
+Frond Motion:Ripple:Distance	叶状体运动:波纹:距离
+Frond Motion:Ripple:Frequency	叶状体运动:波纹:频率
+Rolling:Branches:Vertical offset	滚动:分支:垂直偏移
+Rolling:Leaves:Ripple min	滚动:叶子:波纹最小值
+Rolling:Branches:Field min	滚动:分支:场最小值
+Rolling:Branches:Lighting adjust	滚动:分支:光照调整
+Gusting:Response Scalars:Fall	阵风:响应标量:下降
+Gusting:Response Scalars:Rise	阵风:响应标量:上升
+Rolling:Leaves:Tumble min	滚动:叶子:翻滚最小值
+Settings:Response Times:Strength	设置:响应时间:强度
+Settings:Response Times:Direction	设置:响应时间:方向
+Rolling:Noise:Render height	滚动:噪波:渲染高度
+No wind	无风
+Main:Actions:Set anatomical weights	主:操作:设置解剖权重
+VFX Branch Motion:Scalars:Frequency: VFX	分支运动:标量:频率
+VFX Branch Motion:Scalars:Bend: VFX	分支运动:标量:弯曲
+Stationary object	静止对象
+VFX Branch Motion:Shared:Frequency: VFX	分支运动:共享:频率
+VFX Branch Motion:Shared:Twist: VFX	分支运动:共享:扭转
+VFX Branch Motion:Shared:Bend: VFX	分支运动:共享:弯曲
+VFX Branch Motion:Shared:Turbulence: VFX	分支运动:共享:湍流
+VFX Branch Motion:Scalars:Independence: VFX	分支运动:标量:独立
+VFX Branch Motion:Scalars:Chaos: VFX	分支运动:标量:混沌
+VFX Branch Motion:Scalars:Turbulence: VFX	分支运动:标量:湍流
+VFX Branch Motion:Scalars:Flexibility: VFX	分支运动:标量:柔韧性
+VFX Branch Motion:Shared:Disable: VFX	分支运动:共享:禁用
+VFX Branch Motion:Shared:Start: VFX	分支运动:共享:起点
+VFX Branch Motion:Shared:Chaos: VFX	分支运动:共享:混沌
+VFX Leaf Motion:Scalars:Frequency: VFX	叶子运动:标量:频率
+VFX Leaf Motion:Scalars:Independence: VFX	叶子运动:标量:独立
+VFX Leaf Motion:Scalars:Rotation: VFX	叶子运动:标量:旋转
+SDK Shared Motion:Oscillation: SDK	共享运动:振荡
+Games Shared Motion:Oscillation	游戏共享运动:振荡
+SDK Shared Motion:Bend: SDK	共享运动:弯曲
+Games Shared Motion:Bend	游戏共享运动:弯曲
+SDK Shared Motion:Enabled: SDK	共享运动:启用
+Games Shared Motion:Enabled	游戏共享运动:启用
+SDK Shared Motion:Flexibility: SDK	共享运动:柔韧性
+Games Shared Motion:Flexibility	游戏共享运动:柔韧性
+SDK Shared Motion:Turbulence: SDK	共享运动:湍流
+Games Shared Motion:Turbulence	游戏共享运动:湍流
+SDK Shared Motion:Speed: SDK	共享运动:速度
+Games Shared Motion:Speed	游戏共享运动:速度
+SDK Branch Motion:Level 1:Speed: SDK	分支运动:级别 1:速度
+Games Branch Motion:Level 1:Speed	游戏分支运动:级别 1:速度
+SDK Branch Motion:Level 1:Oscillation: SDK	分支运动:级别 1:振荡
+Games Branch Motion:Level 1:Oscillation	游戏分支运动:级别 1:振荡
+SDK Branch Motion:Level 1:Bend: SDK	分支运动:级别 1:弯曲
+Games Branch Motion:Level 1:Bend	游戏分支运动:级别 1:弯曲
+SDK Branch Motion:Level 1:Enabled: SDK	分支运动:级别 1:启用
+Games Branch Motion:Level 1:Enabled	游戏分支运动:级别 1:启用
+SDK Branch Motion:Level 1:Stretch limit: SDK	分支运动:级别 1:拉伸限制
+Games Branch Motion:Level 1:Stretch limit	游戏分支运动:级别 1:拉伸限制
+SDK Branch Motion:Level 1:Independence: SDK	分支运动:级别 1:独立
+Games Branch Motion:Level 1:Independence	游戏分支运动:级别 1:独立
+SDK Branch Motion:Level 1:Flexibility: SDK	分支运动:级别 1:柔韧性
+Games Branch Motion:Level 1:Flexibility	游戏分支运动:级别 1:柔韧性
+SDK Branch Motion:Level 1:Turbulence: SDK	分支运动:级别 1:湍流
+Games Branch Motion:Level 1:Turbulence	游戏分支运动:级别 1:湍流
+SDK Branch Motion:Level 2:Speed: SDK	分支运动:级别 2:速度
+Games Branch Motion:Level 2:Speed	游戏分支运动:级别 2:速度
+SDK Branch Motion:Level 2:Oscillation: SDK	分支运动:级别 2:振荡
+Games Branch Motion:Level 2:Oscillation	游戏分支运动:级别 2:振荡
+SDK Branch Motion:Level 2:Bend: SDK	分支运动:级别 2:弯曲
+Games Branch Motion:Level 2:Bend	游戏分支运动:级别 2:弯曲
+SDK Branch Motion:Level 2:Enabled: SDK	分支运动:级别 2:启用
+Games Branch Motion:Level 2:Enabled	游戏分支运动:级别 2:启用
+SDK Branch Motion:Level 2:Stretch limit: SDK	分支运动:级别 2:拉伸限制
+Games Branch Motion:Level 2:Stretch limit	游戏分支运动:级别 2:拉伸限制
+SDK Branch Motion:Level 2:Independence: SDK	分支运动:级别 2:独立
+Games Branch Motion:Level 2:Independence	游戏分支运动:级别 2:独立
+SDK Branch Motion:Level 2:Flexibility: SDK	分支运动:级别 2:柔韧性
+Games Branch Motion:Level 2:Flexibility	游戏分支运动:级别 2:柔韧性
+SDK Branch Motion:Level 2:Turbulence: SDK	分支运动:级别 2:湍流
+Games Branch Motion:Level 2:Turbulence	游戏分支运动:级别 2:湍流
+SDK Ripple Motion:Speed: SDK	波纹运动:速度
+Games Ripple Motion:Speed	游戏波纹运动:速度
+SDK Ripple Motion:Directional: SDK	波纹运动:定向
+Games Ripple Motion:Directional	游戏波纹运动:定向
+SDK Ripple Motion:Planar: SDK	波纹运动:平面
+Games Ripple Motion:Planar	游戏波纹运动:平面
+SDK Ripple Motion:Enabled: SDK	波纹运动:启用
+Games Ripple Motion:Enabled	游戏波纹运动:启用
+Lumberyard:Wind strength: Lumberyard	风强度
+SDK Ripple Motion:Shimmer: SDK	波纹运动:微光
+Games Ripple Motion:Shimmer	游戏波纹运动:微光
+SDK Ripple Motion:Independence: SDK	波纹运动:独立
+Games Ripple Motion:Independence	游戏波纹运动:独立
+SDK Ripple Motion:Flexibility: SDK	波纹运动:柔韧性
+Games Ripple Motion:Flexibility	游戏波纹运动:柔韧性
+Lumberyard:Detail frequency: Lumberyard	细节频率
+No generators currently use this wind level	当前没有生成器使用此风级别。
+Lumberyard:Branch amplitude: Lumberyard	分支振幅
+Lumberyard:Edges amplitude: Lumberyard	边缘振幅
+Force:Align strength	力:对齐强度
+Season wind	季节风
+Season light	季节光照
+Behavior:Force action	行为:力操作
+Mesh:Force action	网格:力操作
+Force:Normals projection	力:法线投影
+Force:Indicator scale	力:指示器缩放
+Behavior:Keep action	行为:保留操作
+Behavior:Collide action	行为:碰撞操作
+Mesh:Keep action	网格:保留操作
+Mesh:Collide action	网格:碰撞操作
+Geometry:Select generators	几何体:选择生成器
+Mesh asset	网格资源
+Geometry:Mesh Asset:Display color	几何体:网格资源:显示颜色
+Geometry:Mesh Asset:Ambient occluder	几何体:网格资源:环境光遮蔽体
+Geometry:Mesh Asset:Include in model	几何体:网格资源:包含在模型中
+Mesh:Ambient occluder	网格:环境光遮蔽体
+Geometry:Mesh Asset:Mesh	几何体:网格资源:网格
+Mesh:Include in model	网格:包含在模型中
+Mesh:Max iterations	网格:最大迭代次数
+Mesh:Max angle	网格:最大角度
+Geometry:Mesh Asset:Lightmap scale	几何体:网格资源:光照贴图缩放
+Mesh:Obstruction distance	网格:遮挡距离
+Geometry:Mesh Asset:Level of detail	几何体:网格资源:细节级别
+Geometry:Mesh Asset:Material	几何体:网格资源:材质
+Mesh:Level of detail	网格:细节级别
+Behavior:Max angle	行为:最大角度
+Behavior:Give up action	行为:放弃操作
+Behavior:Obstruction distance	行为:遮挡距离
+Behavior:Max iterations	行为:最大迭代次数
+Mesh:Give up action	网格:放弃操作
+Attenuation:Align:Falloff distance	衰减:对齐:衰减距离
+Attenuation:Container forces:Include	衰减:容器力:包含
+Attenuation:Falloff distance	衰减:衰减距离
+Animation:Start frame	动画:起始帧
+Attenuation:Container forces:Exclude	衰减:容器力:排除
+Forces:Obstruction:Keep action	力:遮挡:保留操作
+Forces:Obstruction:Max iterations	力:遮挡:最大迭代次数
+Forces:Obstruction:Deflection limit	力:遮挡:偏转限制
+Split 1	拆分 1
+Generation:Extend parent:Type	生成:扩展父级:类型
+Generation:Shared:Extend parent:Count	生成:共享:扩展父级:数量
+No breaks	无断裂
+Breaks only	仅断裂
+Split 2	拆分 2
+Generation:Extend parent:Count	生成:扩展父级:数量
+Generation:More:Click place	生成:更多:点击放置
+Generation:Force Containers:Exclude	生成:力容器:排除
+Generation:Shared:Click place	生成:共享:点击放置
+Generation:Force Containers:Include	生成:力容器:包含
+Generation:Shared:Force Mesh Containers:Exclude	生成:共享:力网格容器:排除
+Generation:Shared:Force Mesh Containers:Include	生成:共享:力网格容器:包含
+Parent Z	父级 Z
+World X	世界 X
+Parent X	父级 X
+Parent Y	父级 Y
+Generation:Shared:Mesh alignment	生成:共享:网格对齐
+Generation:More:Mesh alignment	生成:更多:网格对齐
+Forces:Allow forces	力:允许力
+Generation:Size scalar	生成:大小标量
+Generation:More:Size scalar	生成:更多:大小标量
+World Y	世界 Y
+World Z	世界 Z
+Random Seeds:Style	随机种子:样式
+Random Seeds:Forces	随机种子:力
+Random Seeds:Randomize all	随机种子:全部随机化
+Random Seeds:Generation	随机种子:生成
+Settings:Base filter	设置:基础过滤器
+Not the primary	非主要
+Simple leaf	简单叶子
+All anchors	所有锚点
+Proportional steps	比例步骤
+Absolute steps	绝对步骤
+Actions:Select buddy	操作:选择伙伴
+Spine Actions:Clear point sequence	脊线操作:清除点序列
+Point in sequence	序列中的点
+Please pick the parent node	请选择父级节点
+New generator	新建生成器
+Ultra quality	极致质量
+Very high quality	极高质量
+Icon:Attenuation segments	图标:衰减分段
+When selected	选中时
+Icon:Show influence	图标:显示影响
+Spot Light	聚光灯
+Directional light	定向光
+Point Light	点光源
+Rendering:Flip backside normals	渲染:翻转背面法线
+Environment:Ambient:Subsurface scale	环境:环境光:次表面缩放
+Environment:Ambient:Specular scale	环境:环境光:镜面反射缩放
+Environment:Ambient:Directional tint	环境:环境光:定向色调
+Ambient Occlusion:Min	环境光遮蔽:最小
+Ambient Occlusion:Contrast	环境光遮蔽:对比度
+Ambient Occlusion:Brightness	环境光遮蔽:亮度
+Ambient Occlusion:Computation:Clear	环境光遮蔽:计算:清除
+Ambient Occlusion:Computation:Render	环境光遮蔽:计算:渲染
+Ambient Occlusion:Ground Effect:Blur	环境光遮蔽:地面效果:模糊
+Ambient Occlusion:Ground Effect:Distance	环境光遮蔽:地面效果:距离
+Ambient Occlusion:Ground Effect:Value	环境光遮蔽:地面效果:值
+Ambient Occlusion:Quality	环境光遮蔽:质量
+Ambient Occlusion:Max	环境光遮蔽:最大
+Shadows:Ground weight	阴影:地面权重
+All normals	所有法线
+Some normals	部分法线
+When Light is selected	选中光照时
+3 Color	三色
+Global:Commands:Set all fronds to global	全局:命令:将所有叶状体设为全局
+Global:Commands:Set all leaves to global	全局:命令:将所有叶子设为全局
+Show the extents of the influence of this light when attenuated	显示此光照衰减时的影响范围
+Unable to fit curve to tiling region	无法将曲线拟合到平铺区域
+Error in the message system	消息系统出错
+Unable to fit curve to fixed region	无法将曲线拟合到固定区域
+Unable to fit curve to bottom blend region	无法将曲线拟合到底部混合区域
+Unable to fit curve to top blend region	无法将曲线拟合到顶部混合区域
+The parent generator can not be converted	父级生成器无法转换
+Cannot attach to parent at this position	无法在此位置附加到父级。
+Conflicted with sibling	与同级冲突。
+Failed to attach to parent	无法附加到父级
+Mesh Converter generators must be the child of a Mesh generator that creates a single Mesh node	网格转换器生成器必须是创建单个网格节点的网格生成器的子级。
+Parent generator must have exactly one node	父级生成器必须恰好有一个节点
+Unable to fit curve that results in the requested aspect ratio	无法拟合出可产生所请求纵横比的曲线
+Extension has a length of 0.0	延伸长度为 0.0
+Branches cannot be drawn directly off a mesh	分支不能直接从网格上绘制
+Could not find a valid spot on parent	无法在父级上找到有效位置。
+Empty spine detected	检测到空脊线
+Sink may have caused a collision	下沉可能导致碰撞
+Late noise disabled	晚期噪波已禁用
+This branch extension has not been pruned despite falling within the ground pruning value	此分支延伸尽管落在贴地修剪值范围内，但未被修剪。
+Ground pruning ignored on extension	延伸上忽略贴地修剪
+Left radial segment not equal to 1.0	左侧径向分段不等于 1.0
+Wind level offset causing mid-level skip	风级别偏移导致中间级别跳过
+This error results from trying to weld a mesh which has been too deformed	此错误源于尝试焊接变形过大的网格。
+Mesh weld failed	网格焊接失败
+Geometry cannot be grown off of a shell generator	几何体不能从壳生成器上生长。
+Growth not supported for shells	壳不支持生长
+The parent for this branch has no valid spine	此分支的父级没有有效脊线。
+No valid spine on parent	父级上没有有效脊线
+Branch nipped by geometry force	分支被几何体力夹断
+Mesh crawling error likely	可能存在网格爬行错误
+Mesh crawling error possible	可能发生网格爬行错误
+U offset and U twist disabled: U	偏移和 U 扭转已禁用
+Strong forces influencing the branch	强作用力影响分支
+Sink may be pushing a welded branch into its parent creating the appearance of bad welds	下沉可能将焊接分支推入其父级，造成焊接不良的外观。
+Weld and Sink enabled together	焊接和下沉同时启用
+Weld failed	焊接失败
+Invalid triangulation	无效三角化
+Bake stitches cannot be added to this type of generator	无法为此类生成器添加烘焙缝合
+Failed to attach fin	无法附加鳍
+Material with back is two-sided	带背面的材质为双面
+No part of the frond mesh has positive y coordinate	叶状体网格没有任何部分具有正 y 坐标
+Frond mesh has zero width	叶状体网格宽度为零
+Parent has insufficient length segments for front placement	父级的长度分段不足以进行正面放置
+No wind levels available for ribs	肋没有可用的风级别
+Anchor index out of bounds	锚点索引越界
+No material passed the season test	没有材质通过季节测试
+No mesh assigned to the assigned material	已分配材质未分配网格
+Problematic stitch loop detected	检测到有问题的缝合循环
+Stitch is invalid here	此处缝合无效
+Band geometry creation failed	带状几何体创建失败
+Insufficient vertices for stitching	顶点不足以进行缝合
+Blend region error	混合区域错误
+Stitch loop detection failed	缝合循环检测失败
+Feature vertices are currently unsupported on branches that split	分叉的分支目前不支持特征顶点。
+Feature vertices disabled due to split	由于分叉，特征顶点已禁用
+LOD generation failed: LOD	生成失败
+Child U mapping out of range	子级 U 映射超出范围
+Parent geometry cannot be stitched	父级几何体无法缝合
+Please consider converting this generator to a Leaf Mesh generator so that it will function properly in the LOD system	请考虑将此生成器转换为叶子网格生成器，以便其在 LOD 系统中正常工作。
+Batched Leaf generators do not work with the LOD system	批处理叶子生成器不适用于 LOD 系统
+At least one leaf found no materials for the season	至少有一个叶子在季节中未找到材质
+Stitch might have problems	缝合可能有问题
+Stitch needs to be baked in	缝合需要烘焙进去
+A non-manifold edge incident to more than two faces was found	发现一条非流形边连接了多于两个面。
+An edge was specified that connected a vertex to itself	指定了一条将顶点连接到自身的边。
+An edge was specified that connected a nonexistent vertex	指定了一条连接到不存在顶点的边。
+Subdivision error	细分错误
+Batched Twigs can only be placed on regular generators or other Batched Twig generators	批处理细枝只能放置在常规生成器或其他批处理细枝生成器上。
+Invalid parent for Batched Twigs	批处理细枝的父级无效
+No anchor found	未找到锚点
+Cap lip height curve invalid	盖唇高度曲线无效
+Internal subdivision surface error	内部细分曲面错误
+At least one error has occured and is preventing the surface from being subdivided	至少发生了一个错误，导致曲面无法细分。
+Subdivision surface models are only compatible with the VFX wind mode	细分曲面模型仅与 VFX 风模式兼容。
+Current wind mode unsupported	当前风模式不受支持
+Wind mode not supported	风模式不受支持
+Failed to weld to parent	无法焊接到父级。
+Failed weld	焊接失败
+Vertex edits lost	顶点编辑丢失
+Geometry Force is using a descendant	几何体力正在使用后代
+Geometry Force not ready	几何体力未就绪
+Generator pass too late for Projector	生成器传递对于投影器太晚
+Empty mesh assigned	已分配空网格
+Parent must be a Mesh	父级必须是网格
+No longer supported	不再支持
+No leaf parent to lock to	没有可锁定的叶子父级
+Reference generators currently do not work with the animated growth system	参考生成器目前不适用于动画生长系统。
+Reference generators do not support growth	参考生成器不支持生长
+Reference generator's pass too early	参考生成器的传递太早
+Invalid Base generator parent	基础生成器父级无效
+Common:Size scalar	通用:大小标量
+Common:Clear node edits	通用:清除节点编辑
+Common:Number of children	通用:子级数量
+Slide brush	滑动笔刷
+Drag to change strength	拖动以更改强度
+Drag to change falloff	拖动以更改衰减
+Drag to change size	拖动以更改大小
+Drag to move/rotate	拖动以移动/旋转
+Drag to twist	拖动以扭转
+Paint vertex colors	绘制顶点颜色
+Paint feature vertices	绘制特征顶点
+Paint displacement	绘制置换
+Vertex select	顶点选择
+Brush select	笔刷选择
+Vertex selection	顶点选择
+Spine assignment	脊线分配
+Pick a branch node to reveal associated vertices	选择分支节点以显示关联顶点
+Pick a branch node to assign wind values	选择分支节点以分配风值
+Use material	使用材质
+Ray Casting:Attributes:Distance	射线投射:属性:距离
+Ray Casting:Count:Absolute	射线投射:数量:绝对
+Settings:Icon scale	设置:图标缩放
+Ray Casting:Target Generators:Style	射线投射:目标生成器:样式
+All available	所有可用
+Ray Casting:Attributes:Blockers	射线投射:属性:阻挡器
+Ray Casting:Attributes:Fuzziness	射线投射:属性:模糊度
+Ray Casting:Attributes:Angle threshold	射线投射:属性:角度阈值
+Ray Casting:Attributes:Direction	射线投射:属性:方向
+Ray Casting:Base Generators:Filter	射线投射:基础生成器:过滤器
+Ray Casting:Base Generators:Style	射线投射:基础生成器:样式
+Ray Casting:Target Generators:Filter	射线投射:目标生成器:过滤器
+Duplicate rule names detected	检测到重复的规则名称。
+Dynamically adding/removing rules is not supported	不支持动态添加/移除规则。
+Parent levels must be 1 or greater	父级级别必须为 1 或更大
+Property count mismatch	属性数量不匹配
+Property type mismatch	属性类型不匹配
+Parent curve count mismatch	父级曲线数量不匹配
+Capture Object	捕获对象
+Export:Custom resolution	导出:自定义分辨率
+Visualization:Icon scale	可视化:图标缩放
+Settings:FBX scale	设置:FBX 缩放
+Settings:FBX filename	设置:FBX 文件名
+Actions:Paste placement	操作:粘贴放置
+Actions:Copy placement	操作:复制放置
+Conversion Tools Helper	转换工具辅助
+Meshes:Face camera	网格:面向相机
+Random Seeds	随机种子:
+This file was created in the SpeedTree Learning Edition	此文件在 SpeedTree 学习版中创建。
+It cannot be opened in this version of the Modeler	它无法在此版本的建模器中打开。
+Exporting materials	正在导出材质
+Generated using SpeedTree tools	使用 SpeedTree 工具生成
+Generating billboards	正在生成广告牌
+Unwrapping geometry	正在展开几何体
+Do you wish to continue rendering the tiles?	是否继续渲染平铺？
+Rendering unwrapped textures	正在渲染展开纹理
+Tree Model	树模型
+Wind strength	风强度
+CStartNode Template: CStartNode	模板
+CSpineNode Template: CSpineNode	模板
+CLeafNode Template: CLeafNode	模板
+CKnotNode Template: CKnotNode	模板
+CBranchMeshNode Template: CBranchMeshNode	模板
+CConversionToolsNode Template: CConversionToolsNode	模板
+CStitchNode Template: CStitchNode	模板
+CTargetNode Template: CTargetNode	模板
+CZoneNode Template: CZoneNode	模板
+CCardNode Template: CCardNode	模板
+CCageNode Template: CCageNode	模板
+CProxyNode Template: CProxyNode	模板
+CSubDivNode Template: CSubDivNode	模板
+CBranchNode Template: CBranchNode	模板
+CLeafMeshNode Template: CLeafMeshNode	模板
+CBatchedLeafNode Template: CBatchedLeafNode	模板
+CFrondNode Template: CFrondNode	模板
+CCapNode Template: CCapNode	模板
+CFinNode Template: CFinNode	模板
+CMeshDetailNode Template: CMeshDetailNode	模板
+CDecalNode Template: CDecalNode	模板
+CBaseNode Template: CBaseNode	模板
+CBaseRefNode Template: CBaseRefNode	模板
+CBlankNode Template: CBlankNode	模板
+Restoring leaf positions	正在恢复叶子位置
+Restoring culled leaves	正在恢复剔除的叶子
+Culling Proxies	正在剔除代理
+Generation:Phyllotaxy:Nodes:Internode length	生成:叶序:节点:节间长度
+Restoring Proxies	正在恢复代理
+Add geometry force to the scene	将几何体力添加到场景
+Toggle hand drawn	切换手绘
+No vertex selected	未选择顶点
+Select a single vertex to see its values	选择单个顶点以查看其值。
+Invalid selection	无效选择
+Missing mesh	缺少网格
+Vertex move	顶点移动
+Display System Template	显示系统模板
+Interpolated Color	插值颜色
+Input Object	输入对象
+Display Object	显示对象
+Display System	显示系统
+Manipulator Object	操纵器对象
+Container Object	容器对象
+Object pointer to this object	指向此对象的对象指针
+Transform:Rotation:Axis X	变换:旋转:X 轴
+Transform:Rotation:Axis Y	变换:旋转:Y 轴
+Transform:Rotation:Axis Z	变换:旋转:Z 轴
+Transform:Rotation:Reset rotation	变换:旋转:重置旋转
+Transform:Scale:Reset scaling	变换:缩放:重置缩放
+Long Tons	长吨
+Short Tons	短吨
+Cubic meters	立方米
+Fluid Ounces	液量盎司
+Square kilometers	平方千米
+Square millimeters	平方毫米
+Circular mil	圆密耳
+Square feet	平方英尺
+Standard atmospheres	标准大气压
+Millimeters of mercury	毫米汞柱
+Inches of mercury	英寸汞柱
+Square meters	平方米
+Square centimeters	平方厘米
+Feet per second	英尺每秒
+Inches per second	英寸每秒
+Knots per hour	节每小时
+Miles per hour	英里每小时
+Miles per min	英里每分
+Miles per sec	英里每秒
+Meters per second squared	米每二次方秒
+Acceleration of free fall	自由落体加速度
+Square inches	平方英寸
+Square miles	平方英里
+Square yards	平方码
+Meters per second	米每秒
+Kilometers per second	千米每秒
+Kilometers per hour	千米每小时
+Feet per hour	英尺每小时
+Feet per min	英尺每分
+Feet per second squared	英尺每二次方秒
+Inches per second squared	英寸每二次方秒
+My Scene	我的场景
+Please wait!	请稍候！
+Unable to create the FBX SDK manager	无法创建 FBX SDK 管理器
+Click on the right mouse button to enter menu	单击鼠标右键进入菜单。
+Esc to exit	按 Esc 退出。
+Camera Switcher	相机切换器
+Generation:Absolute:Favor splits	生成:绝对:偏向分叉
+Generation:Absolute:Align style	生成:绝对:对齐样式
+Generation:Absolute Steps:Align style	生成:绝对步骤:对齐样式
+Generation:Absolute Steps:Align	生成:绝对步骤:对齐
+Generation:Absolute Steps:Steps	生成:绝对步骤:步骤
+Generation:Absolute Steps:Per Step:Number	生成:绝对步骤:每步:数量
+Generation:Absolute Steps:Per Step:Spread	生成:绝对步骤:每步:散布
+Generation:Absolute Steps:Per Step:Roll	生成:绝对步骤:每步:滚转
+Generation:Absolute Steps:Jumble	生成:绝对步骤:混杂
+Generation:Absolute Steps:Sweep	生成:绝对步骤:扫掠
+Generation:Absolute Steps:Roll	生成:绝对步骤:滚转
+Before bend edits	弯曲编辑前
+After bend edits	弯曲编辑后
+Centered align	居中对齐
+Generation:Steps:Per step frequency	生成:步骤:每步频率
+Generation:Classic:Steps:Per step frequency	生成:经典:步骤:每步频率
+Generation:Interval:Align style	生成:间隔:对齐样式
+Generation:Phyllotaxy:Arrangement:Children per node	生成:叶序:排列:每节点子级数
+Generation:Phyllotaxy:Arrangement:Align style	生成:叶序:排列:对齐样式
+Generation:Proportional:Align style	生成:比例:对齐样式
+Generation:Proportional:Favor splits	生成:比例:偏向分叉
+Generation:Proportional Steps:Align	生成:比例步骤:对齐
+Generation:Proportional Steps:Align style	生成:比例步骤:对齐样式
+Generation:Proportional Steps:Steps	生成:比例步骤:步骤
+Generation:Proportional Steps:Per Step:Offset	生成:比例步骤:每步:偏移
+Generation:Proportional Steps:Per Step:Number	生成:比例步骤:每步:数量
+Generation:Proportional Steps:Jumble	生成:比例步骤:混杂
+Generation:Proportional Steps:Per Step:Roll	生成:比例步骤:每步:滚转
+Generation:Proportional Steps:Roll	生成:比例步骤:滚转
+Generation:Proportional Steps:Sweep	生成:比例步骤:扫掠
+Exporting animation	正在导出动画
+Exporting geometry	正在导出几何体
+Packing textures	正在打包纹理
+Swizzle index out of bounds	重组索引越界
+Attribute index out of bounds	属性索引越界
+Keep orientation	保留方向
+Use Point/Align	使用点/对齐
+Object X	对象 X
+Object Z	对象 Z
+Object Y	对象 Y
+Random Seeds:Base	随机种子:基础
+Projector ray	投影射线
+Face normal	面法线
+Reflection right	反射右
+Random Seeds:Instance	随机种子:实例
+Batched leaf	批处理叶子
+Leaves:Resolution:Mesh LOD	叶子:分辨率:网格 LOD
+Leaves:Keep failed welds	叶子:保留失败的焊接
+Leaves:Initial orientation	叶子:初始方向
+Random Seeds:Leaves	随机种子:叶子
+Forces:Geometry:Kill action	力:几何体:终止操作
+Forces:Align:Match branch parent	力:对齐:匹配分支父级
+Local Orientation:Face	局部方向:面
+Local Orientation:Fold	局部方向:折叠
+Local Orientation:3D anchor style	局部方向:3D 锚点样式
+Leaves:Fix winding	叶子:修复环绕
+Local Orientation:Unification	局部方向:统一
+Match parent	匹配父级
+Lighting:AO bias	光照:AO 偏移
+Surface Z	表面 Z
+Lighting:Parent Puffiness:Anchor Shift:Amount	光照:父级蓬松度:锚点偏移:数量
+Lighting:Parent Puffiness:Anchor Shift:Position	光照:父级蓬松度:锚点偏移:位置
+Lighting:Global Adjustments:Small	光照:全局调整:小
+Lighting:Global Adjustments:Tiny	光照:全局调整:极小
+Lighting:Global Adjustments:Large	光照:全局调整:大
+Lighting:Global Adjustments:Medium	光照:全局调整:中
+Surface Y	表面 Y
+Surface X	表面 X
+Wind:Legacy UE4/Unity:Cross	风:旧版 UE4/Unity:交叉
+Wind:Legacy UE4/Unity:Weight	风:旧版 UE4/Unity:权重
+Lighting:Global Adjustments:World:Up	光照:全局调整:世界:上
+Lighting:Global Adjustments:Huge	光照:全局调整:巨大
+Lighting:Global Adjustments:World:Projectors	光照:全局调整:世界:投影器
+Season:Fallen:Slope limit	季节:掉落:坡度限制
+Collision:Pivot threshold	碰撞:轴心阈值
+Season:Time scale	季节:时间缩放
+Season:Start offset	季节:起始偏移
+Season:Drop time	季节:掉落时间
+Season:Fallen:Ground duration	季节:掉落:地面持续时间
+Post:Collision:Ignore parent	后期:碰撞:忽略父级
+Post:Shade Pruning:Threshold	后期:着色修剪:阈值
+Vertex Color:Green:Value	顶点颜色:绿:值
+Vertex Color:Red:Value	顶点颜色:红:值
+Vertex Color:Mesh Asset:Style	顶点颜色:网格资源:样式
+Vertex Color:Blue:Value	顶点颜色:蓝:值
+Vertex Color:Mesh Asset:Contribution	顶点颜色:网格资源:贡献
+Collision:Take parent	碰撞:采用父级
+Post:Collision:Pivot threshold	后期:碰撞:轴心阈值
+Shade Pruning:Style	着色修剪:样式
+Post:Take parent	后期:采用父级
+Post:Shade Pruning:Style	后期:着色修剪:样式
+Shade Pruning:Threshold	着色修剪:阈值
+Right rotation	右旋转
+Up rotation	上旋转
+Offset from parent	从父级偏移
+Vertex Color:Red:Style	顶点颜色:红:样式
+Vertex Color:Blue:Style	顶点颜色:蓝:样式
+Vertex Color:Green:Style	顶点颜色:绿:样式
+Vertex Color	顶点颜色:
+Sky sensitivity	天空灵敏度
+Out rotation	外旋转
+Parent sensitivity	父级灵敏度
+Random Seeds:Vertex colors	随机种子:顶点颜色
+Random Seeds:LOD	随机种子:LOD
+Mesh:Child relative scale	网格:子级相对缩放
+Mesh:Render Material	网格:渲染材质
+Mesh:Use actual size	网格:使用实际大小
+Random Seeds:Geometry	随机种子:几何体
+Mesh:Adjust size for group	网格:调整组大小
+Deformation:Lock to parent	变形:锁定到父级
+Mesh:Resolution:Mesh LOD offset	网格:分辨率:网格 LOD 偏移
+Mesh:Group size scale	网格:组大小缩放
+Mesh:Resolution:Mesh LOD	网格:分辨率:网格 LOD
+Bake Stitch Tools:Resolution	烘焙缝合工具:分辨率
+Dynamic LOD:Treat as	动态 LOD:视为
+Dynamic LOD:Mesh index	动态 LOD:网格索引
+Dynamic LOD:Weight	动态 LOD:权重
+Vertex Color:Hidden Green:Value	顶点颜色:隐藏绿:值
+Wind:Compute weights from spines	风:从脊线计算权重
+Deformation:Radial scale	变形:径向缩放
+Random Seeds:Welding	随机种子:焊接
+Length only	仅长度
+Segments:Length:Relative basis	分段:长度:相对基础
+Parent's length segments	父级的长度分段
+Random Seeds:Branch	随机种子:分支
+Random Seeds:Spine	随机种子:脊线
+Spine:Shape:Parent Curl:Right	脊线:形状:父级卷曲:右
+Spine:Shape:Parent Curl:Up	脊线:形状:父级卷曲:上
+Spine:Length:Stop shape control	脊线:长度:停止形状控制
+Spine:Length:Shape scale	脊线:长度:形状缩放
+Spine:Orientation:Start roll	脊线:方向:起始滚转
+Spine:Length:Nearest whole v tile	脊线:长度:最近整数 V 平铺
+Spine:Length:Match one v tile	脊线:长度:匹配一个 V 平铺
+Spine:Shape:Zigzag:Segment length:Absolute	脊线:形状:锯齿:分段长度:绝对
+Spine:Shape:Parent Curl:Out	脊线:形状:父级卷曲:外
+Spine:Orientation:Weld start	脊线:方向:焊接起点
+Parent's radial segments	父级的径向分段
+Segments:Radial:Relative basis	分段:径向:相对基础
+Segments:Features:Mesh:Keep chance	分段:特征:网格:保留几率
+Segments:Features:Mesh:LOD offset	分段:特征:网格:LOD 偏移
+Preserve cross section	保留横截面
+No new segments	无新分段
+Segments:Features:Mesh:Stitching:Scale V	分段:特征:网格:缝合:缩放 V
+Segments:Features:Mesh:Stitching:Scale U	分段:特征:网格:缝合:缩放 U
+Spine:Match parent:End	脊线:匹配父级:终点
+Spine:Match parent:Start	脊线:匹配父级:起点
+Enabled geometry forces	启用的几何体力
+Shape Control:Style	形状控制:样式
+Shape Control:Size:Absolute	形状控制:大小:绝对
+Shape Control:Position	形状控制:位置
+Spine:Droop:Resolve steps	脊线:下垂:求解步骤
+Skin:Radius:Length compensation	蒙皮:半径:长度补偿
+Skin:Radius:Length kill ratio	蒙皮:半径:长度终止比率
+Shape Control:Distribution	形状控制:分布
+Branches only	仅分支
+Shape Control:Distribution style	形状控制:分布样式
+Spine only	仅脊线
+UV Mapping:Tiling:V tolerance: UV	映射:平铺:V 容差
+UV Mapping:Tiling:Optimize segments: UV	映射:平铺:优化分段
+UV Mapping:U:Offset: UV	映射:U:偏移
+UV Mapping:Tiling:Seed: UV	映射:平铺:种子
+UV Mapping:U:Fractional:Auto: UV	映射:U:分数:自动
+UV Mapping:U:Fractional:Enable: UV	映射:U:分数:启用
+Skin:Subdivision:Texture density	蒙皮:细分:纹理密度
+UV Mapping:Style: UV	映射:样式
+UV Mapping:Tiling:Style: UV	映射:平铺:样式
+Use UVs	使用 UV
+Displacement:Radial amount	置换:径向数量
+Fit to geometry	适应几何体
+Displacement:Length amount	置换:长度数量
+UV Mapping:U:Fractional:Value: UV	映射:U:分数:值
+UV Mapping:V:Pinch: UV	映射:V:收缩
+UV Mapping:V:Anchor: UV	映射:V:锚点
+UV Mapping:V:Override V coords for extensions: UV	映射:V:覆盖延伸的 V 坐标
+UV Mapping:V:Skew correction: UV	映射:V:倾斜校正
+UV Mapping:Extension style: UV	映射:延伸样式
+Dynamic LOD:Length segments	动态 LOD:长度分段
+Dynamic LOD:Features	动态 LOD:特征
+Dynamic LOD:Radial segments	动态 LOD:径向分段
+Dynamic LOD:Optimization	动态 LOD:优化
+Skin:Welding:Spread:Start angle adjust	蒙皮:焊接:散布:起始角度调整
+Skin:Welding:Spread:Lower scale	蒙皮:焊接:散布:下部缩放
+Skin:Welding:Spread:Upper scale	蒙皮:焊接:散布:上部缩放
+Skin:Intersection:Texture Blend:Pull	蒙皮:相交:纹理混合:拉
+Skin:Intersection:Texture Blend:Enabled	蒙皮:相交:纹理混合:启用
+Skin:Welding:Keep failed	蒙皮:焊接:保留失败
+Segments:Length:Weld scalar	分段:长度:焊接标量
+Skin:Welding:Force ray casts	蒙皮:焊接:强制射线投射
+Skin:Welding:Blend:Texture scale	蒙皮:焊接:混合:纹理缩放
+Wind:Edit global wind	风:编辑全局风
+Wind:VFX:Level offset	风:VFX:级别偏移
+Wind:VFX:Inherited weight scale	风:VFX:继承权重缩放
+Wind:Level offset	风:级别偏移
+Skin:Intersection:Texture Blend:Offset	蒙皮:相交:纹理混合:偏移
+Wind:Inherited weight scale	风:继承权重缩放
+Physics:Bone style	物理:骨骼样式
+Physics:Breakable chance	物理:可断裂几率
+Physics:Length scalar	物理:长度标量
+Physics:Radius scalar	物理:半径标量
+Hand Drawn:Fit to mesh	手绘:适应网格
+Hand Drawn:Convert to hand drawn	手绘:转换为手绘
+Wind:Legacy UE4/Unity:Apply	风:旧版 UE4/Unity:应用
+Wind:Games:Level offset	风:游戏:级别偏移
+Wind:Legacy UE4/Unity:Rotation	风:旧版 UE4/Unity:旋转
+Season:Descendant offset	季节:后代偏移
+Parent's start and end	父级的起点和终点
+Hand Drawn:New:Curve fit	手绘:新建:曲线拟合
+Hand Drawn:New:Control point style	手绘:新建:控制点样式
+Growth:Speed scale	生长:速度缩放
+Hand Drawn:Resample:Control point style	手绘:重采样:控制点样式
+Reveal profile	显露轮廓
+Growth:Radius style	生长:半径样式
+Stretch profile	拉伸轮廓
+Growth:Mapping:Animate texture	生长:映射:动画纹理
+Growth:Mapping:Animate displacement	生长:映射:动画置换
+Growth:Allow extension control	生长:允许延伸控制
+Skin:Splits:Expand:Side 1	蒙皮:拆分:展开:侧 1
+Skin:Splits:Expand:Side 2	蒙皮:拆分:展开:侧 2
+Decorator:Extension style	装饰器:延伸样式
+Skin:Splits:Spread 1	蒙皮:拆分:散布 1
+Skin:Splits:Spread 2	蒙皮:拆分:散布 2
+Skin:Splits:Spread:Side 1	蒙皮:拆分:散布:侧 1
+Skin:Splits:Spread:Side 2	蒙皮:拆分:散布:侧 2
+Keep it	保留它
+Geometry Force Crawling:Results:Failed	几何体力爬行:结果:失败
+Stop it	停止它
+Geometry Force Crawling:Results:Succeeded	几何体力爬行:结果:成功
+Destroy it	销毁它
+Keep hits	保留命中
+Keep all	保留所有
+Geometry Force Crawling:Max iterations	几何体力爬行:最大迭代次数
+Geometry Force Crawling:Hit backfaces	几何体力爬行:击中背面
+Forces:Obstruction:Hit backfaces	力:遮挡:击中背面
+Geometry Force Crawling:Max bend angle	几何体力爬行:最大弯曲角度
+Forces:Obstruction:Give up action	力:遮挡:放弃操作
+Geometry Force Crawling:Tolerance	几何体力爬行:容差
+Geometry Force Crawling:Follow:Noise:Amount	几何体力爬行:跟随:噪波:数量
+Geometry Force Crawling:Follow:Noise:Turbulence	几何体力爬行:跟随:噪波:湍流
+Geometry Force Crawling:Follow:Noise:Seed	几何体力爬行:跟随:噪波:种子
+Geometry Force Crawling:Follow:Bounce:Chance	几何体力爬行:跟随:反弹:几率
+Reject mesh escapees	拒绝网格逸出
+Keep misses	保留未命中
+Geometry Force Crawling:Look ahead	几何体力爬行:前瞻
+Forces:Obstruction:Look ahead	力:遮挡:前瞻
+Geometry Force Crawling:Follow:Strength	几何体力爬行:跟随:强度
+Geometry Force Crawling:Follow:Angle	几何体力爬行:跟随:角度
+Extensions:Skin:Normal smooth	延伸:蒙皮:法线平滑
+Extensions:Skin:Displacement scale	延伸:蒙皮:置换缩放
+Geometry Force Crawling:Follow:Bounce:Strength	几何体力爬行:跟随:反弹:强度
+Geometry Force Crawling:Follow:Bounce:Recovery	几何体力爬行:跟随:反弹:恢复
+Geometry Force Crawling:Follow:Bounce:Variation	几何体力爬行:跟随:反弹:变化
+Extensions:Spine:Length scale	延伸:脊线:长度缩放
+UV Mapping:: UV	映射:
+Start angle	起始角度
+Texture Coordinates:Detail:U tile	纹理坐标:细节:U 平铺
+Texture Coordinates:Detail:Style	纹理坐标:细节:样式
+Texture Coordinates:Detail:Twist	纹理坐标:细节:扭转
+Texture Coordinates:Detail:V tile	纹理坐标:细节:V 平铺
+Texture Coordinates:Detail:Clamp:Style	纹理坐标:细节:钳制:样式
+Texture Coordinates:Detail:Random twist direction	纹理坐标:细节:随机扭转方向
+Texture Coordinates:Detail:Clamp:Right	纹理坐标:细节:钳制:右
+Texture Coordinates:Detail:Clamp:Left	纹理坐标:细节:钳制:左
+Change how descendants are computed to achieve structured looks	更改后代的计算方式以实现结构化外观
+Set how UV coordinates are computed for texture mapping and light mapping	设置如何为纹理映射和光照映射计算 UV 坐标
+Texture Coordinates:Detail:Clamp:Top	纹理坐标:细节:钳制:上
+Texture Coordinates:Detail:Clamp:Bottom	纹理坐标:细节:钳制:下
+Sets how many nodes are made and where they start on their parent	设置生成多少节点以及它们在父级上的起始位置
+Skeleton setup for exported models	导出模型的骨骼设置
+Hand drawn branch properties	手绘分支属性
+Hand Drawn	手绘:
+Droop properties	下垂属性
+Apply materials and influence season transitions	应用材质并影响季节过渡
+Control wind and growth animations	控制风和生长动画
+Influence how LOD transitions are computed	影响 LOD 过渡的计算方式
+Control the polygon count	控制多边形数量
+Fit to mesh	适应网格
+Random Seeds:Cage	随机种子:笼
+Could not split cycle!	无法拆分循环！
+Segments:Rings resolution	分段:环分辨率
+Segments:Lip resolution	分段:唇分辨率
+Lightmap:Branch weight	光照贴图:分支权重
+Dynamic LOD:Ring segments	动态 LOD:环分段
+Lightmap:Cap weight	光照贴图:盖权重
+Random Seeds:Displacement	随机种子:置换
+Cap:Variation seed	盖:变化种子
+Lip thickness	唇厚度
+Dynamic LOD:Lip segments	动态 LOD:唇分段
+Lip height	唇高度
+Leaves:Resolution:Mesh LOD offset	叶子:分辨率:网格 LOD 偏移
+Collision:Sphere threshold	碰撞:球体阈值
+Dynamic LOD:Scale factor	动态 LOD:缩放因子
+Top blend range	顶部混合范围
+Region:Curve Capture:Style	区域:曲线捕获:样式
+Region:Curve Capture:Relax	区域:曲线捕获:放松
+Region:Curve Capture:Extra points	区域:曲线捕获:额外点
+Mesh converter	网格转换器
+Tile bottom	平铺底部
+Bottom blend range	底部混合范围
+Custom point	自定义点
+From above	从上方
+Region:Tiling:Top:Blend range	区域:平铺:顶部:混合范围
+Region:Tiling:Bottom:Blend range	区域:平铺:底部:混合范围
+Region:V scale	区域:V 缩放
+Region:Curve Capture:Max iterations	区域:曲线捕获:最大迭代次数
+Region:Aspect ratio	区域:纵横比
+Aspect ratio restricted	纵横比限制
+From below	从下方
+Region:Tiling:Blend source	区域:平铺:混合源
+Region:Tiling:Height localization	区域:平铺:高度局部化
+Blends only	仅混合
+Preview:Show tiles	预览:显示平铺
+Background only	仅背景
+Region:Geometry normal capture	区域:几何体法线捕获
+Region:Fixed:Aspect ratio	区域:固定:纵横比
+Actions:Settings:Segment style	操作:设置:分段样式
+Actions:Settings:Vertex height map	操作:设置:顶点高度贴图
+Height based	基于高度
+In a displacement asset	在置换资源中
+In the material's height channel	在材质的高度通道中
+Actions:Settings:Target polygons	操作:设置:目标多边形
+Decal:Failures:Stretch limit	贴花:失败:拉伸限制
+Mesh:Mesh LOD offset	网格:网格 LOD 偏移
+Post:Collision:Sphere threshold	后期:碰撞:球体阈值
+Orientation:Start angle	方向:起始角度
+Lighting:Match surface	光照:匹配表面
+Random Seeds:Fins	随机种子:鳍
+Fins:Resolution:Mesh LOD	鳍:分辨率:网格 LOD
+Fins:Resolution:Mesh LOD offset	鳍:分辨率:网格 LOD 偏移
+Vertex Color:Mesh contribution	顶点颜色:网格贡献
+Growth:Transitions:Orientation style	生长:过渡:方向样式
+Wind:Ripple scale	风:波纹缩放
+Random Seeds:Fronds	随机种子:叶状体
+Shape:Left-Right Variance:Amount	形状:左右变化:数量
+Shape:Left-Right Variance:Seed	形状:左右变化:种子
+Shape:Section Variance:Fold:Amount	形状:截面变化:折叠:数量
+Material:Two sided	材质:双面
+Shape:Section Variance:Seed	形状:截面变化:种子
+Collision:Also remove descendants	碰撞:同时移除后代
+Post:Take descendants	后期:采用后代
+Wind:Ribs:Apply branch wind	风:肋:应用分支风
+Shape:Section Variance:Favor outliers	形状:截面变化:偏向离群值
+Shape:Section Variance:Fold:Offset	形状:截面变化:折叠:偏移
+Shape:Section Variance:Gravity:Offset	形状:截面变化:重力:偏移
+Shape:Section Variance:Gravity:Amount	形状:截面变化:重力:数量
+Shape:Section Variance:Curl:Offset	形状:截面变化:卷曲:偏移
+Shape:Section Variance:Curl:Amount	形状:截面变化:卷曲:数量
+Shape:Section Variance:Roll:Offset	形状:截面变化:滚转:偏移
+Shape:Section Variance:Roll:Amount	形状:截面变化:滚转:数量
+Dynamic LOD:Mesh	动态 LOD:网格
+Wind:Legacy UE4/Unity:Boost	风:旧版 UE4/Unity:增强
+Vertex Color:Green:Cross	顶点颜色:绿:交叉
+Vertex Color:Red:Cross	顶点颜色:红:交叉
+Width scale	宽度缩放
+Vertex Color:Blue:Cross	顶点颜色:蓝:交叉
+Wind:VFX:Ribs:Apply branch wind	风:VFX:肋:应用分支风
+Wind:Games:Ribs:Apply branch wind	风:游戏:肋:应用分支风
+Match trunk	匹配树干
+Inner:UV:V offset	内侧:UV:V 偏移
+Inner:UV:U offset	内侧:UV:U 偏移
+Lightmap:Inner weight	光照贴图:内侧权重
+Lightmap:Outer weight	光照贴图:外侧权重
+Dynamic LOD:Slice segments	动态 LOD:切片分段Outer size: 外侧大小
+Lightmap:Core weight	光照贴图:核心权重
+Outer rotation	外侧旋转
+Outer size	外侧大小
+Outer offset	外侧偏移
+Core:UV:V offset	核心:UV:V 偏移
+Core:UV:U offset	核心:UV:U 偏移
+Wind:VFX:Lock to parent	风:VFX:锁定到父级
+Wind:Lock to parent	风:锁定到父级
+Wind:Legacy UE4/Unity:Lock to parent	风:旧版 UE4/Unity:锁定到父级
+Wind:Games:Lock to parent	风:游戏:锁定到父级
+Collision:Ignore parent	碰撞:忽略父级
+Lighting:World up	光照:世界上方
+Random Seeds:Level of detail	随机种子:细节级别
+Random Seeds:Skin	随机种子:蒙皮
+Placement:Spread scalar	放置:散布标量
+Placement:Cull scalar	放置:剔除标量
+Cards:X pivot offset	卡片:X 轴心偏移
+Cards:Aspect ratio	卡片:纵横比
+Cards:Y pivot offset	卡片:Y 轴心偏移
+Random Seeds:Placement	随机种子:放置
+Placement:Unify orientation	放置:统一方向
+Meshes:Sensitivity:Parent amount	网格:灵敏度:父级数量
+Placement:Min distance	放置:最小距离
+Placement:Max distance	放置:最大距离
+Cards:Leaf card offset B	卡片:叶子卡片偏移 B
+Cards:Leaf card offset A	卡片:叶子卡片偏移 A
+Cards:Leaf card offset D	卡片:叶子卡片偏移 D
+Cards:Leaf card offset C	卡片:叶子卡片偏移 C
+Sky sensitive	天空敏感
+Camera facing	面向相机
+Lighting:Global anchor	光照:全局锚点
+Lighting:Global reference	光照:全局参考
+Ambient Occlusion:Dimming	环境光遮蔽:变暗
+Lighting:Card smoothing	光照:卡片平滑
+Lighting:Per vertex smoothing	光照:逐顶点平滑
+Level of Detail:Size scale	细节级别:大小缩放
+Level of Detail:Keep override	细节级别:保留覆盖
+Placement:Surface adhesion	放置:表面粘附
+Placement:Ignore spread	放置:忽略散布
+Lighting:Global style	光照:全局样式
+Lighting:Local smoothing	光照:局部平滑
+Anatomical anchor	解剖锚点
+Parent curve reference	父级曲线参考
+Level of Detail:Grow:Size Scale:Y	细节级别:生长:大小缩放:Y
+Level of Detail:Grow:Size Scale:X	细节级别:生长:大小缩放:X
+Growth:Start Scalars:Size	生长:起始标量:大小
+Level of Detail:Grow:Size Scale:Z	细节级别:生长:大小缩放:Z
+Growth:Start Scalars:Rotation	生长:起始标量:旋转
+Growth:Start Scalars:Orientation	生长:起始标量:方向
+Growth:Timing:Sync with	生长:计时:同步于
+Level of Detail:Mesh index	细节级别:网格索引
+Level of Detail:Position influence	细节级别:位置影响
+Level of Detail:Keep	细节级别:保留
+Level of Detail:Size influence	细节级别:大小影响
+Level of Detail:Fuzziness	细节级别:模糊度
+Season:Start distance	季节:起始距离
+Growth:Timing:Orientation time	生长:计时:方向时间
+Season:Change duration	季节:变化持续时间
+Season:Anatomical sensitivity	季节:解剖灵敏度
+Season:Life duration	季节:生命周期
+Season:Visibility style	季节:可见性样式
+Mesh detail	网格细节
+Blend:Vertex:Strip shift	混合:顶点:条带偏移
+Placement:Attach:Edge source	放置:附加:边缘源
+Placement:Attach:Edges source	放置:附加:边源
+Vertex alpha	顶点 alpha
+Collision:Self scale	碰撞:自身缩放
+Collision:Weight scale	碰撞:权重缩放
+Collision:Global scale	碰撞:全局缩放
+Geometry:Spike height	几何体:尖刺高度
+Geometry:Spike radius	几何体:尖刺半径
+Z offset: Z	偏移
+X offset: X	偏移
+Y offset: Y	偏移
+Bifurcation:Right angle	分叉:右角度
+Bifurcation:Right radius scale	分叉:右半径缩放
+Bifurcation:Left angle	分叉:左角度
+Bifurcation:Left radius scale	分叉:左半径缩放
+Length relative	长度相对
+Radial/width relative	径向/宽度相对
+Random Seeds:Frond	随机种子:叶状体
+Spine:Break seed	脊线:断裂种子
+Spine:Limit length	脊线:限制长度
+Spine:Disturbance seed	脊线:扰动种子
+Bifurcation:Break:Right break spot	分叉:断裂:右断裂点
+Bifurcation:Break:Cap variance	分叉:断裂:盖变化
+Materials:Sync index	材质:同步索引
+Texture Coordinates:Layer	纹理坐标:层
+Bifurcation:Adjust frond start	分叉:调整叶状体起点
+Spine:Unify orientation	脊线:统一方向
+Bifurcation:Adjust frequency	分叉:调整频率
+Bifurcation:Break:Left break spot	分叉:断裂:左断裂点
+Bifurcation:Radius scale	分叉:半径缩放
+Texture Coordinates:Detail:U lock	纹理坐标:细节:U 锁定
+Texture Coordinates:Detail:Flip twist	纹理坐标:细节:翻转扭转
+Texture Coordinates:Base:U lock	纹理坐标:基础:U 锁定
+Displacement:Branch:Jaggedness tile	置换:分支:锯齿平铺
+Use base tex coords	使用基础纹理坐标
+Override base tex coords	覆盖基础纹理坐标
+U relative: U	相对
+Texture Coordinates:Base:U correction	纹理坐标:基础:U 校正
+Texture Coordinates:Detail:U offset	纹理坐标:细节:U 偏移
+Texture Coordinates:Detail:V offset	纹理坐标:细节:V 偏移
+V relative: V	相对
+Texture Coordinates:Base:U offset	纹理坐标:基础:U 偏移
+Right side	右侧
+Full width	全宽
+Segments:Frond optimization	分段:叶状体优化
+Frond:Shape:Lock aspect ratio	叶状体:形状:锁定纵横比
+Displacement:Branch:V offset	置换:分支:V 偏移
+Displacement:Branch:U offset	置换:分支:U 偏移
+Frond:Shape:Contour style	叶状体:形状:轮廓样式
+Centered surface	居中表面
+Frond:Mesh:Z scale	叶状体:网格:Z 缩放
+Frond:Normals:Two sided	叶状体:法线:双面
+Frond:Mesh:Normal bias	叶状体:网格:法线偏移
+Frond:Mesh:Offset direction	叶状体:网格:偏移方向
+Displacement:Frond:U tile	置换:叶状体:U 平铺
+Displacement:Frond:V tile	置换:叶状体:V 平铺
+Frond:Normals:Light seam reduction	叶状体:法线:光缝减少
+Displacement:Frond:U offset	置换:叶状体:U 偏移
+Displacement:Frond:V offset	置换:叶状体:V 偏移
+Level of Detail:Bones	细节级别:骨骼
+Level of Detail:Optimization	细节级别:优化
+Level of Detail:Cap threshold	细节级别:盖阈值
+Level of Detail:Frond area threshold	细节级别:叶状体面积阈值
+Growth friendly	生长友好
+Level of Detail:Frond size scalar	细节级别:叶状体大小标量
+Level of Detail:Frond mesh index	细节级别:叶状体网格索引
+Level of Detail:Length segments	细节级别:长度分段
+Level of Detail:Radial segments	细节级别:径向分段
+Level of Detail:Segment multiplier	细节级别:分段倍数
+Level of Detail:Cap rings	细节级别:盖环
+Level of Detail:Branch volume threshold	细节级别:分支体积阈值
+Level of Detail:Frond shape segments	细节级别:叶状体形状分段
+Level of Detail:Frond count	细节级别:叶状体数量
+Geometry Types:Leaf style fronds	几何体类型:叶子样式叶状体
+Wind:Fronds:Ripple U	风:叶状体:波纹 U
+Branch:Welding:Intersection Blending:Offset	分支:焊接:相交混合:偏移
+Branch:Welding:Intersection Blending:Style	分支:焊接:相交混合:样式
+Wind:Frond style ripple	风:叶状体样式波纹
+Physics:Cap override	物理:盖覆盖
+Wind:Fronds:Ripple V	风:叶状体:波纹 V
+Wind:Fronds:Ripple scale	风:叶状体:波纹缩放
+Branch:Welding:Intersection Blending:Texture pull	分支:焊接:相交混合:纹理拉
+Branch:Welding:Normal blending	分支:焊接:法线混合
+Branch:Welding:Blend texture	分支:焊接:混合纹理
+Branch:Welding:Upper spread	分支:焊接:上部散布
+Branch:Welding:Lower spread	分支:焊接:下部散布
+Growth:Start Scalars:Start angle	生长:起始标量:起始角度
+Growth:Mapping:Pull texture	生长:映射:拉纹理
+Physics:Use frond geometry	物理:使用叶状体几何体
+Hand Drawn:Toggle hand drawn	手绘:切换手绘
+Global:Randomize with seed	全局:使用种子随机化
+Compute Flags:Vertex colors	计算标志:顶点颜色
+Shape:Unify child orientations	形状:统一子级方向
+Vertex Color:Green	顶点颜色:绿
+Vertex Color:Blue	顶点颜色:蓝
+Vertex Color:Compute	顶点颜色:计算
+Vertex Color:Red	顶点颜色:红
+SpeedTree SDK:User data: SpeedTree SDK	用户数据
+Random Seeds:Physics	随机种子:物理
+Use distances	使用距离
+Level of Detail:Transition range	细节级别:过渡范围
+Level of Detail:Preview style	细节级别:预览样式
+Use screen area	使用屏幕面积
+Compile:Billboard atlas size	编译:广告牌图集大小
+Dynamic LOD:Number	动态 LOD:数量
+Compile:Make billboards	编译:生成广告牌
+Compile:Horizontal billboard	编译:水平广告牌
+Level of Detail:Count	细节级别:数量
+Level of Detail:Near	细节级别:近
+Level of Detail:Enabled	细节级别:启用
+Level of Detail:Billboard end	细节级别:广告牌结束
+Level of Detail:Screen area scale	细节级别:屏幕面积缩放
+Level of Detail:Far	细节级别:远
+Level of Detail:Billboard start	细节级别:广告牌开始
+Leaf Collision:Cull	叶子碰撞:剔除
+Leaf Collision:Restore culled	叶子碰撞:恢复剔除
+Leaf Collision:Enabled	叶子碰撞:启用
+Leaf Collision:Cull tolerance	叶子碰撞:剔除容差
+Leaf Collision:Spread factor	叶子碰撞:散布因子
+Leaf Collision:Automatic	叶子碰撞:自动
+Leaf Collision:Spread out	叶子碰撞:展开
+Leaf Collision:Restore spread	叶子碰撞:恢复散布
+Dynamic LOD:Leaves	动态 LOD:叶子
+Dynamic LOD:Fronds	动态 LOD:叶状体
+Dynamic LOD:Branches	动态 LOD:分支
+Dynamic LOD:Decorations	动态 LOD:装饰
+Dynamic LOD:Leaf Settings:Jumble	动态 LOD:叶子设置:混杂
+Dynamic LOD:Leaf Settings:Seed	动态 LOD:叶子设置:种子
+Dynamic LOD:Leaf Settings:Grow scale	动态 LOD:叶子设置:生长缩放
+Dynamic LOD:Enabled	动态 LOD:启用
+Leaf Collision:Cull siblings	叶子碰撞:剔除同级
+Interactive Degradation:Enabled	交互降级:启用
+Favor speed	偏向速度
+Favor accuracy	偏向精度
+File:Embed geometry	文件:嵌入几何体
+File:Compute AO on load	文件:加载时计算 AO
+Interactive Degradation:Low detail navigation	交互降级:低细节导航
+File:Use compression	文件:使用压缩
+Cull then spread	先剔除后散布
+Leaf Collision:Style	叶子碰撞:样式
+Spread then cull	先散布后剔除
+Leaf Collision:View based	叶子碰撞:基于视图
+Leaf Collision:Collision test	叶子碰撞:碰撞测试
+Best guess	最佳猜测
+Proxy Collision:Scale	代理碰撞:缩放
+Lightmap:Target resolution	光照贴图:目标分辨率
+Lightmap:World units scale	光照贴图:世界单位缩放
+Lightmap:Display multiplier	光照贴图:显示倍数
+File:Fix leaf winding	文件:修复叶子环绕
+File:Maximize compatibility	文件:最大化兼容性
+Proxy Collision:Cull	代理碰撞:剔除
+Proxy Collision:Restore culled	代理碰撞:恢复剔除
+Proxy Collision:Automatic	代理碰撞:自动
+Leaf Collision	叶子碰撞:
+Settings:Weld threshold	设置:焊接阈值
+Settings:Weld Scale:Position	设置:焊接缩放:位置
+Settings:Tools:Paste placement	设置:工具:粘贴放置
+Settings:Tools:Align length scale	设置:工具:对齐长度缩放
+Blend Region:Clearance	混合区域:间隙
+Settings:Weld Scale:UV	设置:焊接缩放:UV
+Blend Region:Height	混合区域:高度
+Settings:Tools:Orient to look vector	设置:工具:朝向注视向量
+Settings:In place	设置:原地
+Settings:Tools:Copy placement	设置:工具:复制放置
+Blend Region:Opacity:Noise:Contrast	混合区域:不透明度:噪波:对比度
+Blend Region:Opacity:Noise:Scale	混合区域:不透明度:噪波:缩放
+Blend Region:Geometry:Seal	混合区域:几何体:封口
+Blend Region:Opacity:Fade	混合区域:不透明度:淡出
+Settings:Loop tolerance scale	设置:循环容差缩放
+Blend Region:Geometry:Child shaping	混合区域:几何体:子级塑形
+Blend Region:Clearance spread	混合区域:间隙散布
+Settings:Clearance spread	设置:间隙散布
+Blend Region:Opacity:Noise:Amount	混合区域:不透明度:噪波:数量
+Wrap:Geometry:Child shaping	环绕:几何体:子级塑形
+Blend Region:Opacity:Enable	混合区域:不透明度:启用
+Wrap:Texture Blend:Noise scale	环绕:纹理混合:噪波缩放
+Blend Region:Texture Blend:Pinch	混合区域:纹理混合:收缩
+Blend Region:Texture Blend:Noise scale	混合区域:纹理混合:噪波缩放
+Wrap:Texture Blend:Normal map amount	环绕:纹理混合:法线贴图数量
+Blend Region:Texture Blend:Normal map sharpness	混合区域:纹理混合:法线贴图锐度
+Wrap:Texture Blend:Pinch	环绕:纹理混合:收缩
+Blend Region:Texture Blend:Normal map amount	混合区域:纹理混合:法线贴图数量
+Wrap:Geometry:Minimum gap	环绕:几何体:最小间隙
+Blend Region:Geometry:Tesselate	混合区域:几何体:镶嵌
+Blend Region:Geometry:Minimum gap	混合区域:几何体:最小间隙
+Blend Region:Geometry:Segments	混合区域:几何体:分段
+Blend Region:Opacity:Noise:Seed	混合区域:不透明度:噪波:种子
+Band Region:Geometry:Tesselate	带状区域:几何体:镶嵌
+Wrap:Texture Blend:Randomize	环绕:纹理混合:随机化
+Band Region:Enable	带状区域:启用
+Band:Geometry:Child radius scale	带状:几何体:子级半径缩放
+Band Region:Geometry:Segments	带状区域:几何体:分段
+Band Region:Geometry:Child radius scale	带状区域:几何体:子级半径缩放
+Wrap:Texture Blend:Custom map amount	环绕:纹理混合:自定义贴图数量
+Blend Region:Texture Blend:5	混合区域:纹理混合:5
+Wrap:Texture Blend:Normal map sharpness	环绕:纹理混合:法线贴图锐度
+Blend Region:Texture Blend:Custom map amount	混合区域:纹理混合:自定义贴图数量
+Wrap:Texture Blend:Sharpness	环绕:纹理混合:锐度
+Blend Region:Texture Blend:Randomize	混合区域:纹理混合:随机化
+Wrap:Texture Blend:5	环绕:纹理混合:5
+Blend Region:Texture Blend:Sharpness	混合区域:纹理混合:锐度
+Band Region:Band Material:Allow UV areas	带状区域:带状材质:允许 UV 区域
+Band:Band Material:Allow UV areas	带状:带状材质:允许 UV 区域
+Band Region:Geometry:Pinch V:High	带状区域:几何体:收缩 V:高
+Band:Geometry:UV:Pinch V:High	带状:几何体:UV:收缩 V:高
+Band Region:Geometry:Pinch V:Low	带状区域:几何体:收缩 V:低
+Band:Geometry:UV:Pinch V:Low	带状:几何体:UV:收缩 V:低
+Band Region:Band Material:Material	带状区域:带状材质:材质
+Band Region:Geometry:Overlap	带状区域:几何体:重叠
+Band:Band Material:Texture size	带状:带状材质:纹理大小
+Band:Band Material:Material	带状:带状材质:材质
+Band Region:Band Material:Texture size	带状区域:带状材质:纹理大小
+Band Region:Texture Blend:Stretch	带状区域:纹理混合:拉伸
+Band:Texture Blend:Stretch	带状:纹理混合:拉伸
+Band Region:Texture Blend:Mask	带状区域:纹理混合:遮罩
+Band:Texture Blend:Mask	带状:纹理混合:遮罩
+Band Region:Texture Blend:Repeat	带状区域:纹理混合:重复
+Band:Texture Blend:Repeat	带状:纹理混合:重复
+Band Region:Texture Blend:Shift	带状区域:纹理混合:偏移
+Band:Texture Blend:Shift	带状:纹理混合:偏移
+Make new maps	创建新贴图
+Use existing maps	使用现有贴图
+Band Region:Geometry:UV style	带状区域:几何体:UV 样式
+Band Region:Geometry:V Scale	带状区域:几何体:V 缩放
+Band:Geometry:UV:V Scale	带状:几何体:UV:V 缩放
+Band Region:Geometry:U shift	带状区域:几何体:U 偏移
+Band:Geometry:UV:U shift	带状:几何体:UV:U 偏移
+Snap Region:Blend:Relax	捕捉区域:混合:放松
+Snap Region:Blend:Range	捕捉区域:混合:范围
+Snap Region:Blend:Shift	捕捉区域:混合:偏移
+Snap Region:Blend:Stretch	捕捉区域:混合:拉伸
+Snap Region:Reverse	捕捉区域:反转
+Band Region:Texture Blend:Show	带状区域:纹理混合:显示
+Band:Texture Blend:Show	带状:纹理混合:显示
+Snap Region:Falloff	捕捉区域:衰减
+Snap Region:Rotate	捕捉区域:旋转
+Dynamic LOD:Tesselation	动态 LOD:镶嵌
+Dynamic LOD:Restitch lower LODs	动态 LOD:重新缝合较低 LOD
+Dynamic LOD:Segments	动态 LOD:分段
+Snap Region:Blend:Repeat	捕捉区域:混合:重复
+Snap Region:Blend:Mask	捕捉区域:混合:遮罩
+Center stitch	中心缝合
+General stitch properties	常规缝合属性
+Orient stitch to look vector	将缝合朝向注视向量
+Stitch properties	缝合属性
+Lightmap settings	光照贴图设置
+Branch:Squeeze:Vertical dampening	分支:挤压:垂直阻尼
+Branch:Contribute to collections	分支:贡献到集合
+Branch:Collision radius scale	分支:碰撞半径缩放
+Branch:Intersection:Texture density	分支:相交:纹理密度
+Branch:Intersection:Texture pull	分支:相交:纹理拉
+Texture Coordinates:Detail:Start	纹理坐标:细节:起点
+From bottom	从底部
+Cap:Lip sharpness	盖:唇锐度
+Ambient Occlusion:Offset	环境光遮蔽:偏移
+From top	从顶部
+Displacement:Branch:Direction offset	置换:分支:方向偏移
+Random Seeds:Target	随机种子:目标
+Closest point	最近点
+Target locked	目标锁定
+Meshes:Use actual size	网格:使用实际大小
+Meshes:Place at origin	网格:放置在原点
+Meshes:Include in model	网格:包含在模型中
+Meshes:Apply wind	网格:应用风
+Meshes:Growth:Constant sink	网格:生长:恒定下沉
+Meshes:Growth:Slope based sink	网格:生长:基于坡度下沉
+Meshes:Growth:Area influence	网格:生长:区域影响
+Meshes:Growth:Surface Adhesion	网格:生长:表面粘附
+Placement:Orientation:Right rotation	放置:方向:右旋转
+Meshes:Level of detail	网格:细节级别
+Placement:Orientation:Up rotation	放置:方向:上旋转
+Placement:Orientation:Out rotation	放置:方向:外旋转
+Meshes:Growth:Iteration scale	网格:生长:迭代缩放
+Meshes:Growth:Adapt to masks	网格:生长:适应遮罩
+Placement:Fan out children	放置:展开子级
+Meshes:Growth:Influence of forces	网格:生长:力的影响
+Level of detail	细节级别
+Light object	光照对象
+Relative elevation	相对海拔
+Accurate	精确
+Nipped	夹断
+Rejected escapee	拒绝逸出
+Position2	位置2
+Remove all manual edits	移除所有手动编辑
+Messages for	消息对象:
+Subdiv Branches	细分分支
+Leaf Cards Wind 1	叶子卡片风 1
+Leaf Meshes Wind 1	叶子网格风 1
+Leaf Cards Wind 2	叶子卡片风 2
+Leaf Meshes Wind 2	叶子网格风 2
+Leaf Particles	叶子粒子
+Invalid stage	无效阶段
+Reveal	显露
+Ring	环
+In place	原地
+Activation Key	激活密钥
+Order	订单
+Thank you!	谢谢！
+Your license request has been processed	您的许可请求已处理。
+A SpeedTree associate will contact you by email: SpeedTree	相关人员将通过电子邮件与您联系
+Log in to SpeedTree Indie subscription	登录 SpeedTree Indie 订阅
+Log in to SpeedTree Learning Edition	登录 SpeedTree 学习版
+Learning Edition	学习版
+SpeedTree account: SpeedTree	账户
+Password	密码
+Log In	登录
+Forgot password?	忘记密码？
+Proxy Settings	代理设置
+Use Proxy	使用代理
+Host	主机
+Port	端口
+Username	用户名
+Sep 19 2024: 2024	年9月19日
+Data1	数据1
+Data2	数据2
+Data3	数据3
+Data4	数据4
+Data5	数据5
+Your	您的
+The license in use has been revoked	正在使用的许可已被撤销。
+Please enter a new license to continue	请输入新许可以继续。
+URL Protocol: URL	协议
+The SpeedTree Modeler is currently in Learning Edition mode.: SpeedTree	建模器当前处于学习版模式。
+The files you save cannot be opened in any of the licensed versions of the Modeler	您保存的文件无法在任何许可版本的建模器中打开。
+Leaf Card	叶子卡片
+Cutout data has been updated and may not match saved	抠图数据已更新，可能与已保存的不匹配
+More points may be needed to represent straightened texture	可能需要更多点来表示拉直的纹理
+Target Generators	目标生成器:
+Base Generators	基础生成器:
+Late	晚期
+Degradation	降级
+Lightmap	光照贴图
+SpeedTree Runtime SDK: SpeedTree	运行时 SDK
+Instance	实例
+Branch1	分支1
+Branch2	分支2
+Universal Scene Description	通用场景描述
+Computing	正在计算
+0 Pivot: 0	轴心
+Screenshot Assist	截图辅助
+Paint action	绘制操作
+Importing file	正在导入文件
+Unable to open file	无法打开文件
+Error reported	报告的错误:
+Unable to import file	无法导入文件
+Disables plugin URI resolver implementations	禁用插件 URI 解析器实现。
+Invalid resolver type	无效解析器类型
+Cannot open package-relative paths for write	无法打开包相对路径进行写入
+Unexpected cache scope data	意外缓存范围数据
+Invalid output file	无效输出文件
+Write	写
+Read	读
+Search path	搜索路径:
+Print debug output during asset resolver initialization	在资源解析器初始化期间打印调试输出
+Too many arguments to postmortem command	事后命令参数过多
+Too many arguments to log session command	日志会话命令参数过多
+Cannot create a log file	无法创建日志文件
+This stack trace was requested because	请求此堆栈跟踪的原因:
+Postmortem Stack Trace	事后堆栈跟踪
+A stack trace has been requested by	堆栈跟踪已由以下方请求
+ArchCrashHandlerSystemv unimplemented for Windows: ArchCrashHandlerSystemv	未在 Windows 上实现
+ArchMallocHook only available for Linux/glibc systems: ArchMallocHook	仅适用于 Linux/glibc 系统
+Call to GetTempPath failed	调用 GetTempPath 失败。
+Big-endian byte order not supported	不支持大端字节序。
+Key is empty	键为空
+No Error	无错误
+The document is empty	文档为空。
+The document root must not be followed by other values	文档根之后不得跟随其他值。
+Invalid value	无效值。
+Missing a name for object member	缺少对象成员名称。
+Missing a colon after a name of object member	对象成员名称后缺少冒号。
+The surrogate pair in string is invalid	字符串中的代理对无效。
+Invalid escape character in string	字符串中的转义字符无效。
+Missing a closing quotation mark in string	字符串中缺少右引号。
+Invalid encoding in string	字符串中的编码无效。
+Number too big to be stored in double	数字太大，无法存储在 double 中。
+Miss fraction part in number	数字中缺少小数部分。
+Miss exponent in number	数字中缺少指数。
+Terminate parsing due to Handler error	由于处理程序错误而终止解析。
+Unspecific syntax error	未指定的语法错误。
+UNKNOWN error	未知错误
+JSON string is empty: JSON	字符串为空
+Kinds	种类
+Expected string for baseKind: baseKind	应为字符串
+Create Singleton	创建单例
+Diagnostics from discovering nodes for Node Definition Registry	为节点定义注册表发现节点时的诊断信息
+Diagnostics from parsing nodes for Node Definition Registry	为节点定义注册表解析节点时的诊断信息
+Advisory information for Node Definition Registry	节点定义注册表的建议信息
+Statistics for registries derived from NdrRegistry	从 NdrRegistry 派生的注册表统计信息
+Advanced debugging for Node Definition Registry	节点定义注册表的高级调试
+Nodes are not siblings	节点不是同级
+Did not find copied specialize node	未找到复制的特化节点。
+Did not find either origin root	未找到任一源根
+Did not find either origin	未找到任一源
+Nodes are not part of the same prim index	节点不属于同一图元索引
+If enabled then standin preference is weakest opinion	如果启用，则替身偏好为最弱意见。
+The hash table exceeds its maximum size	哈希表超出其最大大小。
+Append	追加
+Unexpected child node encountered	遇到意外子节点
+No appropriate site for inheriting opinions	没有合适的位置继承意见
+Skipping ancestral class	跳过祖先类
+Transfer function	传递函数
+Implied class	隐含类:
+Found previously added implied inherit node	找到之前添加的隐含继承节点
+Deferring to variant fallback	推迟到变体回退
+The map exceeds its maximum bucket count	映射超出其最大桶计数。
+Null map function	空映射函数
+Dereference	解引用
+Dereferenced an invalid map proxy iterator	解引用了无效的映射代理迭代器
+Accessing an invalid map proxy	访问无效的映射代理
+Compose	合成
+Cannot set value for non-variable	无法为非变量设置值
+Disables automatic layer offset scaling from time codes per second metadata in layers	禁用基于层中每秒时间码元数据的自动层偏移缩放。
+Accessing expired list editor	访问过期的列表编辑器
+Comparing SdfListProxy iterators from different proxies!	正在比较来自不同代理的 SdfListProxy 迭代器！
+Cannot decrement invalid iterator	无法递减无效迭代器
+Variant selections	变体选择:
+Cycle detected	检测到循环:
+Composition graph capacity exceeded	合成图容量超出:
+Prim index has no dynamic file format dependencies	图元索引没有动态文件格式依赖
+Resync	重新同步
+Spec changes	规格更改
+Resync end	重新同步结束
+Controls whether culling is enabled in Pcp caches	控制是否在 Pcp 缓存中启用剔除。
+PcpLayerStack does not belong to this PcpCache: PcpLayerStack	不属于此 PcpCache
+Computing prim indexes in parallel only supported for USD caches	并行计算图元索引仅支持 USD 缓存。
+Unhandled range type	未处理的范围类型
+Invalid range type specified	指定的范围类型无效
+Finalize	完成
+Cannot build layer stack with null rootLayer	无法使用空 rootLayer 构建层堆栈
+Overrides Pcp's default computation for whether a PrimIndex is instanceable	覆盖 Pcp 对 PrimIndex 是否可实例化的默认计算:
+Invalid arc type	无效弧类型
+Removed last dep on site	移除了站点上的最后一个依赖
+No subtree deps	无子树依赖
+Pcp change processing: Pcp	更改处理
+Pcp dependencies: Pcp	依赖
+Print debug output to terminal during prim indexing	在图元索引期间将调试输出打印到终端
+Pcp namespace edits: Pcp	命名空间编辑
+Registering plugins	正在注册插件
+Plug	插件
+Unknown base type	未知基础类型
+Types	类型
+Includes	包含
+Plugins	插件
+Info	信息
+Will check plugin info paths	将检查插件信息路径
+Plugin loading	插件加载
+Plugin registration	插件注册
+Plugins loaded from non-main threads	从非主线程加载的插件
+Plugin info file search	插件信息文件搜索
+Internal layer parser error	内部层解析器错误。
+Attempted invalid increment operation on a VtDictionary iterator	尝试对 VtDictionary 迭代器执行无效增量操作
+NULL owner variant set	空所有者变体集
+NULL owner prim	空所有者图元
+Over	覆盖
+Class	类
+Public	公开
+Private	私有
+Varying	可变
+Angular	角度
+Dimensionless	无量纲
+Direct Manip	直接操纵
+Pipeline	管线
+Symmetry	对称
+User Interface	用户界面
+Failed to write bytes	无法写入字节
+Expected value of type double	应为 double 类型的值
+Value must be greater than 0	值必须大于 0
+Expected value of type string	应为 string 类型的值
+Expected non-empty string	应为非空字符串
+Expected value of type TfToken	应为 TfToken 类型的值
+Expected value of type SdfPath	应为 SdfPath 类型的值
+Expected value of type SdfPayload	应为 SdfPayload 类型的值
+Expected value of type SdfReference	应为 SdfReference 类型的值
+Relocate paths cannot contain variant selections	重定位路径不能包含变体选择
+Inherit paths cannot contain variant selections	继承路径不能包含变体选择
+Inherit paths must be an absolute prim path	继承路径必须是绝对图元路径
+Specializes paths cannot contain variant selections	特化路径不能包含变体选择
+Specializes paths must be absolute prim path	特化路径必须是绝对图元路径
+Attribute connection paths cannot contain variant selections	属性连接路径不能包含变体选择
+Relationship target paths cannot contain variant selections	关系目标路径不能包含变体选择
+Reference paths cannot contain variant selections	引用路径不能包含变体选择
+Payload paths cannot contain variant selections	载荷路径不能包含变体选择
+Sublayer paths must not be empty	子层路径不得为空
+Inserting invalid value into list editor	正在将无效值插入列表编辑器
+List editor is expired	列表编辑器已过期
+Permission Denied	权限被拒绝
+Could not copy from list editor of different type	无法从不同类型的列表编辑器复制
+Cannot apply from list editor of different type	无法从不同类型的列表编辑器应用
+Cannot copy from list editor of different type	无法从不同类型的列表编辑器复制
+Cannot copy from list editor in different mode	无法从不同模式的列表编辑器复制
+Invalid owner	无效所有者。
+Layer is not editable	层不可编辑。
+Can only append a target to a property path	只能将目标追加到属性路径。
+Target path cannot be invalid	目标路径不能无效。
+Invalid property name	无效属性名称。
+Can only append a relational attribute to a target path	只能将关系属性追加到目标路径。
+Invalid arg name	无效参数名称。
+Can only append a mapper arg to a mapper path	只能将映射器参数追加到映射器路径。
+Can only append an expression to a property path	只能将表达式追加到属性路径。
+Compare	比较
+Added	已添加
+Prepended	已前置
+Ordered	已排序
+Invalid anchor layer	无效锚点层
+Layer path is empty	层路径为空
+Cannot determine file format for anonymous SdfLayer	无法确定匿名 SdfLayer 的文件格式
+Invalid file format for anonymous SdfLayer	匿名 SdfLayer 的文件格式无效
+Anchor layer is invalid	锚点层无效
+Invalid sublayer index	无效子层索引
+Setting layer data	正在设置层数据
+File format did not return detached data object	文件格式未返回分离的数据对象。
+Invalid layer handle	无效层句柄
+Invalid empty path	无效空路径
+Incompatible source and destination paths	不兼容的源路径和目标路径
+Spec does not exist at destination target path	目标路径处不存在规格
+Invalid object type	无效对象类型
+Invalid name	无效名称
+Insert	插入
+Cannot create an SdfAttributeSpec with a null owner	无法使用空所有者创建 SdfAttributeSpec
+Equals	等于
+Types must have names	类型必须有名称
+Sublayer offsets do not match sublayer paths	子层偏移与子层路径不匹配
+Non-square shaped value	非方形形状值
+Shaped value with a zero dimension	具有零维度的形状值
+Found authored opinion for opaque attribute	找到不透明属性的创作意见
+Schema	模式
+Expired layer handle	过期的层句柄
+Success	成功
+Failed	失败
+Found	找到
+Tried to write opaque value to layer	尝试将不透明值写入层
+Stringify	字符串化
+Cannot find file format for empty id	无法为空 ID 找到文件格式
+Cannot find file format for empty string	无法为空字符串找到文件格式
+Registering file format plugins	正在注册文件格式插件
+SdfLayer loading and lifetime: SdfLayer	加载和生命周期
+Sdf change notification: Sdf	更改通知
+Sdf asset resolution: Sdf	资源解析
+Post stack trace when opening an SdfLayer with no path resolver context	在没有路径解析器上下文的情况下打开 SdfLayer 时发布堆栈跟踪
+Sdf file format plugins: Sdf	文件格式插件
+Improperly nested SdfChangeBlocks!	嵌套不当的 SdfChangeBlocks！
+Diagnostcs from parsing and conforming default values for Sdr and Sdf type conformance	解析和符合 Sdr 和 Sdf 类型一致性的默认值时的诊断信息
+Cannot ask for ancestor types of Unknown type	无法查询未知类型的祖先类型
+Declare	声明
+Thread	线程
+Scope Descriptions	范围描述
+Assign	赋值
+Define	定义
+RECURSIVE FATAL ERROR	递归致命错误
+Fatal Error	致命错误
+Coding Error	编码错误
+Fatal Coding Error	致命编码错误
+Runtime Error	运行时错误
+Status	状态
+Application Exit	应用程序退出
+Empty fileName	空文件名
+Main Thread	主线程
+Trace	跟踪
+Report	报告
+Number of iterations	迭代次数:
+MallocTags enabled	启用 MallocTags
+Trace global reporter	跟踪全局报告器
+TraceRegistry global collector: TraceRegistry	全局收集器
+Corrupt stack state	堆栈状态损坏。
+Invalid stack state	无效堆栈状态。
+Marker has no or expired parent	标记没有父级或父级已过期。
+NULL child is not allowed	不允许空子级。
+Invalid asset	无效资源
+Could not retrieve buffer from asset	无法从资源检索缓冲区
+Writing usdz layers is not allowed via this API	不允许通过此 API 写入 usdz 层。
+Typed	类型化
+UsdStageCacheRequest failed to manufacture a valid stage.: UsdStageCacheRequest	未能生成有效阶段。
+Inserted null stage in cache	在缓存中插入了空阶段
+Load all loadable prims	加载所有可加载图元
+Load no loadable prims	不加载任何可加载图元
+Invalid root layer	无效根层
+UsdStages in aggregate	聚合中的 UsdStage
+Recomposing stage	正在重组阶段
+No cache changes	无缓存更改
+Nothing to recompose in cache changes	缓存更改中无可重组内容
+Set to true to disable the application of all auto-apply API schemas	设置为 true 以禁用所有自动应用 API 模式的应用。
+Built-in fallback value	内置回退值
+Attribute default value	属性默认值
+Attribute time samples	属性时间采样
+Value clips	值片段
+Cannot target a prototype or an object within a prototype	无法将原型或原型内的对象作为目标。
+Iterator past-the-end	迭代器越界
+Relationsip	关系
+Attempted to construct with null stage	尝试使用空阶段构造
+Instance name must be non-empty	实例名称必须非空
+USD API schema auto application details: USD API	模式自动应用详情
+USD change processing: USD	更改处理
+USD clip details: USD	片段详情
+USD composition details: USD	合成详情
+USD BD file format traces: USD BD	文件格式跟踪
+USD instancing diagnostics: USD	实例化诊断
+USD path resolution diagnostics: USD	路径解析诊断
+USD payload load/unload messages: USD	载荷加载/卸载消息
+USD prim ctor/dtor messages: USD	图元构造/析构消息
+USD schema registration details.: USD	模式注册详情。
+USD stage cache details: USD	阶段缓存详情
+USD stage ctor/dtor messages: USD	阶段构造/析构消息
+USD stage opening details: USD	阶段打开详情
+USD stage instantiation timing: USD	阶段实例化计时
+USD attribute variability validation: USD	属性可变性验证
+USD trace of layers inspected as values are resolved	解析值时检查的层的 USD 跟踪
+Set to usdRi when models can interchange UsdShade prims	当模型可以互换 UsdShade 图元时设置为 usdRi。
+The front of the prepend list	前置列表的前端。
+The back of the prepend list	前置列表的后端。
+The front of the append list	追加列表的前端。
+The back of the append list	追加列表的后端。
+Load prim and all descendants	加载图元及所有后代
+Load prim and no descendants	加载图元但不加载后代
+Cannot refer to a prototype or an object within a prototype	无法引用原型或原型内的对象。
+A SdfPayloadListOp value was detected which requires crate version 0.8.0	检测到需要 crate 版本 0.8.0 的 SdfPayloadListOp 值。
+TimeSamples with: TimeSamples	具有
+File too small to contain bootstrap structure	文件太小，无法包含引导结构
+Usd crate bootstrap section corrupt: Usd crate	引导部分损坏
+Tokens section not null-terminated in crate file: crate	文件中的标记部分未以空字符结尾
+Corrupt field sets in crate file: crate	文件中的字段集损坏
+Tried to save to empty fileName	尝试保存到空文件名
+Invalid clip layer	无效片段层
+Lifeboat	救生艇
+Double	双精度
+Xform	变换
+Scope	范围
+NULL dataArray	空 dataArray。
+Plane	平面
+Invalid UsdStage	无效 UsdStage
+Cube	立方体
+Cone	圆锥
+Resolve	解析
+Extent	范围
+Boundable	可绑定
+Curves	曲线
+Gprim	几何图元
+Imageable	可成像
+Xformable	可变换
+Reports when Boundable extents are computed dynamically because no cached authored attribute is present in the scene	当由于场景中不存在缓存创作属性而动态计算 Boundable 范围时报告。
+UsdGeom bounding box computation: UsdGeom	边界框计算
+Consult lightList cache	查询 lightList 缓存
+Ignore lightList cache	忽略 lightList 缓存
+Parse	解析
+Warn	警告
+Input connectability is unspecified	输入可连接性未指定
+Invalid output	无效输出
+Invalid source	无效源
+Validate	验证
+Skeleton	骨骼
+UsdSkel cache population.: UsdSkel	缓存填充。
+Populate	填充
+PackedJointAnimation schema object is invalid.: PackedJointAnimation	模式对象无效。
+UsdUtils USDZ package creation details: UsdUtils USDZ	包创建详情
+Register	注册
+Make WorkSwapDestroyAsync and WorkMoveDestroyAsync wait for destruction completion rather than destroying asynchronously	使 WorkSwapDestroyAsync 和 WorkMoveDestroyAsync 等待销毁完成，而不是异步销毁
+Time per cycle must be greater than 0	每周期时间必须大于 0
+Sample	采样
+Sample 0 must have valid data for all mesh components	采样 0 必须为所有网格组件提供有效数据
+Sample 0 must provide the faces that make up the faceset	采样 0 必须提供构成面集的面。
+Sample 0 must have valid data for points and ids	采样 0 必须为点和 ID 提供有效数据
+Cannot update mismatched op-type in already-setted	无法在已设置的情况下更新不匹配的操作类型
+Invalid sample topology!	无效采样拓扑！
+ITypedScalarProperty ctor: ITypedScalarProperty	构造函数
+NULL CompoundPropertyReader passed into	传入了空 CompoundPropertyReader
+Nonexistent scalar property	不存在的标量属性:
+Incorrect match of header datatype	头数据类型匹配不正确:
+Incorrect match of schema	模式匹配不正确:
+Invalid WrittenSampleIDPtr	无效 WrittenSampleIDPtr
+Could not open file	无法打开文件:
+Invalid index provided to getTimeSampling	提供给 getTimeSampling 的索引无效。
+ITypedArrayProperty ctor: ITypedArrayProperty	构造函数
+Nonexistent array property	不存在的数组属性:
+Jun 3 2024: 2024	年6月3日
+NULL Impl Ptr	空 Impl 指针
+Illegal NULL character found in string data	字符串数据中发现非法空字符
+Illegal NULL character found in wstring data: wstring	数据中发现非法空字符
+Last Changed Index	最后更改索引:
+First Changed Index	首次更改索引:
+Num Samples	采样数:
+Illegal Sampling!	非法采样！
+No TimeSamples to write!	没有要写入的时间采样！
+Invalid parent group	无效父组
+Invalid child header	无效子头:
+Already have an Object named	已有名为以下名称的对象:
+Object has illegal name	对象具有非法名称:
+Invalid archive	无效归档
+Invalid data	无效数据
+Invalid parent	无效父级
+Invalid header	无效头
+Illegal start of Ogawa stream: Ogawa	流非法起始
+Out of range index in	索引越界于
+Invalid property header ptr in CpwImpl: CpwImpl	中的属性头指针无效
+Already have a property named	已有名为以下名称的属性:
+Invalid object	无效对象
+Invalid compound data	无效复合数据
+Invalid parent object	无效父对象
+Can't calculate key for	无法计算以下项的键:
+Invalid property header	无效属性头
+Invalid group	无效组
+Attempted to create a ScalarPropertyWriter from a non-scalar property type	尝试从非标量属性类型创建 ScalarPropertyWriter
+Can not set more samples than we have times for when using Acyclic sampling	使用非循环采样时，设置的采样数不能超过可用时间数。
+Can't set from previous sample before any samples have been written	在写入任何采样之前无法从上一个采样设置
+Can not write more samples than we have times for when using Acyclic sampling	使用非循环采样时，写入的采样数不能超过可用时间数。
+Already have written more samples than we have times for when using Acyclic sampling	使用非循环采样时，已写入的采样数已超过可用时间数。
+Attempted to create a ArrayPropertyWriter from a non-array property type	尝试从非数组属性类型创建 ArrayPropertyWriter
+DataType on ArraySample iSamp:: ArraySample iSamp	上的 DataType:
+Invalid sample index	无效采样索引:
+CPU does not support SSE2: CPU	不支持 SSE2
+Embree Ray Tracing Kernels: Embree	光线追踪内核
+Release	发布
+Config	配置
+Memory allocation failed	内存分配失败
+Parsing error	解析错误
+Invalid magic number	无效魔数
+Unsupported format	不支持格式
+Unsupported compression type	不支持压缩类型
+Memory buffer is read only	内存缓冲区为只读
+Image width	图像宽度
+Image height	图像高度
+Number of bits per component	每分量位数
+Compression	压缩
+Compression scheme	压缩方案
+Pixel composition	像素构成
+Image title	图像标题
+Make	制造商
+Image input equipment manufacturer	图像输入设备制造商
+Image input equipment model	图像输入设备型号
+Image data location	图像数据位置
+Orientation of image	图像方向
+Number of components	分量数
+Number of rows per strip	每带行数
+Bytes per compressed strip	每压缩带字节数
+Image resolution in width direction	宽度方向图像分辨率
+Image resolution in height direction	高度方向图像分辨率
+Image data arrangement	图像数据排列
+Name of the page	页面名称
+X position of the image	图像 X 位置
+Y position of the image	图像 Y 位置
+Unit of X and Y resolution: X	和 Y 分辨率单位
+Page number	页码
+Software	软件
+Software used	使用的软件
+File change date and time	文件更改日期和时间
+Artist	艺术家
+Person who created the image	创建图像的人
+Host computer used to generate the image	用于生成图像的宿主计算机
+White point chromaticity	白点色度
+Chromaticities of primaries	原色色度
+Offset to JPEG SOI: JPEG SOI	偏移
+Bytes of JPEG data: JPEG	数据字节数
+Color space transformation matrix coefficients	色彩空间变换矩阵系数
+Subsampling ratio of Y to C: Y	与 C 的二次采样比
+Y and C positioning: Y	和 C 定位
+Pair of black and white reference values	黑白参考值对
+Copyright	版权
+Copyright holder	版权持有者
+Exposure time	曝光时间
+F number: F	数
+ICC profile data: ICC	配置文件数据
+Exposure program	曝光程序
+Spectral sensitivity	光谱灵敏度
+ISO speed rating: ISO	感光度
+Optoelectric conversion factor	光电转换因子
+Exif version: Exif	版本
+Date and time of original data generation	原始数据生成日期和时间
+Date and time of digital data generation	数字数据生成日期和时间
+Meaning of each component	每个分量的含义
+Image compression mode	图像压缩模式
+Shutter speed	快门速度
+Exposure bias	曝光偏差
+Maximum lens aperture	最大镜头光圈
+Subject distance	主体距离
+Metering mode	测光模式
+Light source	光源
+Flash	闪光灯
+Lens focal length	镜头焦距
+Subject area	主体区域
+Manufacturer notes	制造商注释
+User comments	用户注释
+DateTime subseconds	日期时间亚秒
+DateTimeOriginal subseconds: DateTimeOriginal	亚秒
+DateTimeDigitized subseconds: DateTimeDigitized	亚秒
+Supported Flashpix version	支持的 Flashpix 版本
+Color space information	色彩空间信息
+Valid image width	有效图像宽度
+Valid image height	有效图像高度
+Related audio file	相关音频文件
+Flash energy	闪光能量
+Spatial frequency response	空间频率响应
+Focal plane X resolution	焦平面 X 分辨率
+Focal plane Y resolution	焦平面 Y 分辨率
+Focal plane resolution unit	焦平面分辨率单位
+Subject location	主体位置
+Exposure index	曝光指数
+Sensing method	感测方法
+File source	文件源
+Scene type	场景类型
+CFA pattern: CFA	图案
+Custom image processing	自定义图像处理
+Exposure mode	曝光模式
+White Balance	白平衡
+Digital zoom ratio	数字变焦比
+Focal length in 35 mm film: 35 mm	胶片焦距
+Scene capture type	场景拍摄类型
+Gain control	增益控制
+Sharpness	锐度
+Device settings description	设备设置描述
+Subject distance range	主体距离范围
+Unique image ID	唯一图像 ID
+Camera owner name	相机所有者名称
+Body serial number	机身序列号
+Lens specification	镜头规格
+Lens make	镜头制造商
+Lens model	镜头型号
+Lens serial number	镜头序列号
+Rating	评分
+Rating tag used by Windows: Windows	使用的评分标签
+GPS tag version: GPS	标签版本
+North or South Latitude	北纬或南纬
+Latitude	纬度
+East or West Longitude	东经或西经
+Longitude	经度
+Altitude reference	海拔参考
+Altitude	海拔
+GPS satellites used for measurement	用于测量的 GPS 卫星
+GPS receiver status: GPS	接收器状态
+GPS measurement mode: GPS	测量模式
+Measurement precision	测量精度
+Speed unit	速度单位
+Speed of GPS receiver: GPS	接收器速度
+Reference for direction of movement	移动方向参考
+Direction of movement	移动方向
+Reference for direction of image	图像方向参考
+Direction of image	图像方向
+Geodetic survey data used	使用的大地测量数据
+Reference for latitude of destination	目的地纬度参考
+Latitude of destination	目的地纬度
+Reference for longitude of destination	目的地经度参考
+Longitude of destination	目的地经度
+Reference for bearing of destination	目的地方位参考
+Bearing of destination	目的地方位
+Reference for distance to destination	目的地距离参考
+Distance to destination	目的地距离
+Name of GPS processing method: GPS	处理方法名称
+Name of GPS area: GPS	区域名称
+GPS date: GPS	日期
+GPS differential correction: GPS	差分校正
+Interoperability Identification	互操作性标识
+Interoperability version	互操作性版本
+File format of image file	图像文件的文件格式
+Canon CameraSettings Tags: Canon CameraSettings	标签
+Canon FocalLength Tags: Canon FocalLength	标签
+Canon ShotInfo Tags: Canon ShotInfo	标签
+Canon Panorama Tags: Canon Panorama	标签
+Canon UnknownD30 Tags: Canon UnknownD30	标签
+Canon CameraInfo Tags: Canon CameraInfo	标签
+Custom Functions	自定义功能
+Canon AFInfo Tags: Canon AFInfo	标签
+Categories	类别
+Canon AFInfo2 Tags: Canon AFInfo2	标签
+CanonCustom Functions1D Tags: CanonCustom Functions1D	标签
+CanonCustom PersonalFuncs Tags: CanonCustom PersonalFuncs	标签
+CanonCustom PersonalFuncValues Tags: CanonCustom PersonalFuncValues	标签
+Canon FileInfo Tags: Canon FileInfo	标签
+Canon ColorData Tags: Canon ColorData	标签
+Focal Units per mm	每毫米焦距单位
+Quality	质量
+Enhancement	增强
+Macro	微距
+Parallax	视差
+Print Image Matching Info	打印图像匹配信息
+Olympus TextInfo Tags: Olympus TextInfo	标签
+Firmware	固件
+PrintIM Tags: PrintIM	标签
+Equipment	设备
+Olympus Equipment Tags: Olympus Equipment	标签
+Olympus CameraSettings Tags: Olympus CameraSettings	标签
+Olympus RawDevelopment Tags: Olympus RawDevelopment	标签
+Olympus ImageProcessing Tags: Olympus ImageProcessing	标签
+Olympus FocusInfo Tags: Olympus FocusInfo	标签
+Olympus FE Tags: Olympus FE	标签
+Olympus RawInfo Tags: Olympus RawInfo	标签
+Olympus MainInfo Tags: Olympus MainInfo	标签
+Teleconverter	增距镜
+Lens	镜头
+Panasonic FaceDetInfo Tags: Panasonic FaceDetInfo	标签
+Panasonic FaceRecInfo Tags: Panasonic FaceRecInfo	标签
+Location	位置
+Country	国家
+State	州
+City	城市
+Landmark	地标
+Capture Mode	拍摄模式
+Quality Level	质量级别
+Focus Mode	对焦模式
+Flash Mode	闪光模式
+Digital Zoom	数字变焦
+ISO Speed: ISO	感光度
+Time Zone	时区
+Daylight Savings	夏令时
+Pentax PentaxModelID Values: Pentax PentaxModelID	值
+Pentax City Values: Pentax	城市值
+Pentax LensType Values: Pentax LensType	值
+Pentax SRInfo Tags: Pentax SRInfo	标签
+Pentax FaceInfo Tags: Pentax FaceInfo	标签
+Pentax AWBInfo Tags: Pentax AWBInfo	标签
+Pentax TimeInfo Tags: Pentax TimeInfo	标签
+Pentax LensCorr Tags: Pentax LensCorr	标签
+Pentax CameraSettings Tags: Pentax CameraSettings	标签
+Pentax AEInfo Tags: Pentax AEInfo	标签
+Pentax LensInfo Tags: Pentax LensInfo	标签
+Pentax FlashInfo Tags: Pentax FlashInfo	标签
+Pentax CameraInfo Tags: Pentax CameraInfo	标签
+Pentax BatteryInfo Tags: Pentax BatteryInfo	标签
+Pentax AFInfo Tags: Pentax AFInfo	标签
+Pentax ColorInfo Tags: Pentax ColorInfo	标签
+Pentax EVStepInfo Tags: Pentax EVStepInfo	标签
+Pentax ShotInfo Tags: Pentax ShotInfo	标签
+Pentax FacePos Tags: Pentax FacePos	标签
+Pentax FaceSize Tags: Pentax FaceSize	标签
+Pentax FilterInfo Tags: Pentax FilterInfo	标签
+Pentax LevelInfo Tags: Pentax LevelInfo	标签
+Panorama	全景
+Quality2	质量2
+Highlight	高光
+Calibration	校准
+Application Record Version	应用程序记录版本
+Object Type Reference	对象类型参考
+Object Attribute Reference	对象属性参考
+Edit Status	编辑状态
+Editorial Update	编辑更新
+Urgency	紧急程度
+Subject Reference	主题参考
+Category	类别
+Supplemental Categories	补充类别
+Fixture Identifier	固定标识符
+Keywords	关键词
+Content Location Code	内容位置代码
+Content Location Name	内容位置名称
+Release Date	发布日期
+Release Time	发布时间
+Expiration Date	到期日期
+Expiration Time	到期时间
+Instructions	说明
+Action Advised	建议操作
+Reference Service	参考服务
+Reference Date	参考日期
+Reference Number	参考编号
+Date Created	创建日期
+Time Created	创建时间
+Digital Creation Date	数字创建日期
+Digital Creation Time	数字创建时间
+Originating Program	原始程序
+Program Version	程序版本
+Object Cycle	对象周期
+By-line	作者署名
+Author's Position	作者职位
+Country Code	国家代码
+Country Name	国家名称
+Transmission Reference	传输参考
+Headline	标题
+Credit	鸣谢
+Copyright Notice	版权声明
+Contact	联系人
+Caption	说明文字
+Caption Writer	说明文字作者
+Rasterized Caption	光栅化说明文字
+Image Type	图像类型
+Image Orientation	图像方向
+Language Identifier	语言标识符
+Audio Type	音频类型
+Audio Sampling Rate	音频采样率
+Audio Sampling Resolution	音频采样分辨率
+Audio Duration	音频时长
+Audio Outcue	音频尾提示
+Job ID	作业 ID
+Master Document ID	主文档 ID
+Short Document ID	短文档 ID
+Unique Document ID	唯一文档 ID
+Owner ID	所有者 ID
+Object Preview File Format	对象预览文件格式
+Object Preview File Version	对象预览文件版本
+PhotoMechanic preferences: PhotoMechanic	首选项
+Classify State	分类状态
+Similarity Index	相似度索引
+Document Notes	文档注释
+Document History	文档历史
+Exif Camera Info: Exif	相机信息
+JPL Carto IFD offset: JPL Carto IFD	偏移
+Logical width	逻辑宽度
+Logical height	逻辑高度
+Global Palette	全局调色板
+Loop	循环
+Frame left	帧左
+Frame top	帧顶
+No Local Palette	无局部调色板
+Interlaced	隔行
+Frame display time	帧显示时间
+Frame disposal method	帧处置方法
+Error encountered while decoding BMP data	解码 BMP 数据时遇到错误
+Error encountered while decoding RLE4 BMP data	解码 RLE4 BMP 数据时遇到错误
+Error encountered while decoding RLE8 BMP data	解码 RLE8 BMP 数据时遇到错误
+Windows or OS/2 Bitmap: Windows	或 OS/2 位图
+Windows Icon: Windows	图标
+Page doesn't exist	页面不存在
+File is not an ICO file	文件不是 ICO 文件
+IFF Interleaved Bitmap: IFF	交错位图
+Comment	注释
+C64 Koala Graphics: C64 Koala	图形
+Multiple-image Network Graphics	多图像网络图形
+Portable Network Graphics	便携式网络图形
+Embedded Profile	嵌入配置文件
+Portable Network Media	便携式网络媒体
+Sun Raster Image: Sun Raster	图像
+Invalid palette	无效调色板
+Image data corrupted	图像数据损坏
+Tagged Image File Format	标记图像文件格式
+Error encountered while opening TIFF file	打开 TIFF 文件时遇到错误
+Only support SGILOG compressed LogLuv data	仅支持 SGILOG 压缩的 LogLuv 数据
+Failed to allocate temporary alpha channel	无法分配临时 Alpha 通道
+Invalid tiled TIFF image	无效平铺 TIFF 图像
+Corrupted tiled TIFF file	损坏的平铺 TIFF 文件
+Separated tiled TIFF images are not supported	不支持分离的平铺 TIFF 图像
+Wireless Bitmap	无线位图
+Only 1-bit depth bitmaps can be saved as WBMP	仅 1 位深度位图可保存为 WBMP
+Syntax error	语法错误
+Line too long	行过长
+Invalid width	无效宽度
+Invalid height	无效高度
+X11 Bitmap Format: X11	位图格式
+X11 Pixmap Format: X11	像素图格式
+Could not find starting brace	无法找到起始大括号
+Error reading info string	读取信息字符串错误
+Improperly formed info string	信息字符串格式不正确
+Error reading color strings	读取颜色字符串错误
+Improperly formed hex color value	十六进制颜色值格式不正确
+Only color visuals are supported	仅支持彩色视觉
+Error reading pixel strings	读取像素字符串错误
+Graphics Interchange Format	图形交换格式
+EOF reading Logical Screen Descriptor	读取逻辑屏幕描述符时遇到 EOF
+EOF reading blocks	读取块时遇到 EOF
+EOF reading Image Descriptor	读取图像描述符时遇到 EOF
+EOF reading extension	读取扩展时遇到 EOF
+Invalid GIF block found	发现无效 GIF 块
+EOF reading sub-block	读取子块时遇到 EOF
+RGBE read error: RGBE	读取错误
+RGBE write error: RGBE	写入错误
+High Dynamic Range Image	高动态范围图像
+No such conversion exists	不存在此类转换。
+I9Incorrect header size: I9	头大小不正确
+No 16 bit support	不支持 16 位
+No colormap support	不支持颜色映射
+EOF in run length encoding	游程编码中遇到 EOF
+EOF in image data	图像数据中遇到 EOF
+Invalid channel count	无效通道数
+SGI Image Format: SGI	图像格式
+Unsupported color model	不支持的颜色模型:
+Bad image type	错误图像类型
+Convert the image to float before saving as OpenEXR	在保存为 OpenEXR 之前将图像转换为浮点。
+JPEG-2000 codestream: JPEG-2000	码流
+Failed to setup the decoder	无法设置解码器
+Failed to read the header	无法读取头
+Failed to import JPEG2000 image	无法导入 JPEG2000 图像
+Failed to decode image!	无法解码图像！
+Failed to encode image	无法编码图像
+JPEG-2000 File Format: JPEG-2000	文件格式
+Portable floatmap	便携式浮点图
+Read Error	读取错误
+RGB foreColor: RGB	前景色
+RGB backColor: RGB	背景色
+RGB hilite color: RGB	高亮色
+Use default hilite color	使用默认高亮色
+RGB OpColor for arithmetic modes	算术模式的 RGB OpColor
+Bad bits per pixel in expandBuf.: expandBuf	中的每像素位数错误。
+Bad bits per pixel in expandBuf8.: expandBuf8	中的每像素位数错误。
+No palette for bitmap!	位图无调色板！
+PICT contained only vector data!: PICT	仅包含矢量数据！
+Unknown pattern type	未知图案类型。
+PICT file contains unrecognized quicktime data.: PICT	文件包含无法识别的 QuickTime 数据。
+Invalid PICT file	无效 PICT 文件
+RAW camera image: RAW	相机图像
+JPEG Network Graphics: JPEG	网络图形
+Error while reading input stream	读取输入流时出错
+Google WebP image format: Google WebP	图像格式
+Failed to create mux object from file	无法从文件创建复用对象
+Failed to create empty mux object	无法创建空复用对象
+Library version mismatch	库版本不匹配
+Couldn't initialize WebPPicture	无法初始化 WebPPicture
+Failed to initialize encoder	无法初始化编码器
+Failed to create webp output file	无法创建 webp 输出文件
+Failed to write webp output file	无法写入 webp 输出文件
+Not yet implemented	尚未实现
+File I/O error	文件 I/O 错误
+Buffer overflow	缓冲区溢出
+Invalid parameter	无效参数
+Invalid argument	无效参数
+Incorrect codec version	编解码器版本不正确
+Must be multiple of 16 lines until last call	直到最后一次调用必须是 16 行的倍数
+Planar alpha banded encoder requires temp files	平面 Alpha 带状编码器需要临时文件
+Alpha mode cannot be transcoded: Alpha	模式无法转码
+Incorrect codec subversion	编解码器子版本不正确
+JPEG XR image format: JPEG XR	图像格式
+Invalid number of channels	无效通道数
+Unsupported color mode	不支持的颜色模式
+Cannot open file	无法打开文件
+Error in header	头错误
+Error in Image Resource	图像资源错误
+Error in Mask Info	遮罩信息错误
+Error in Image Data	图像数据错误
+Missing GL version	缺少 GL 版本
+GL 1.1 and up are not supported	不支持 GL 1.1 及以上
+GLX 1.2 and up are not supported	不支持 GLX 1.2 及以上
+Bogus buffer control mode	虚假缓冲区控制模式
+Bogus Huffman table definition	虚假霍夫曼表定义
+Bogus input colorspace	虚假输入色彩空间
+Bogus JPEG colorspace	虚假 JPEG 色彩空间
+Bogus marker length	虚假标记长度
+Sampling factors too large for interleaved scan	采样因子对于交错扫描过大
+Bogus sampling factors	虚假采样因子
+Bogus virtual array access	虚假虚拟数组访问
+Buffer passed to JPEG library is too small	传递给 JPEG 库的缓冲区太小
+Suspension not allowed here	此处不允许挂起
+CCIR601 sampling not implemented yet: CCIR601	采样尚未实现
+Unsupported color conversion request	不支持的颜色转换请求
+Read from EMS failed	从 EMS 读取失败
+Write to EMS failed	写入 EMS 失败
+Didn't expect more than one scan	未预期超过一次扫描
+Input file read error	输入文件读取错误
+Fractional sampling not implemented yet	分数采样尚未实现
+Huffman code size table overflow	霍夫曼码大小表溢出
+Missing Huffman code table entry	缺少霍夫曼码表条目
+Empty input file	空输入文件
+Premature end of input file	输入文件过早结束
+Scan script does not transmit all data	扫描脚本未传输所有数据
+Invalid color quantization mode change	无效颜色量化模式更改
+Requested features are incompatible	请求的功能不兼容
+Requested feature was omitted at compile time	请求的功能在编译时被省略
+Backing store not supported	不支持后备存储
+JPEG datastream contains no image: JPEG	数据流不包含图像
+Read failed on temporary file	临时文件读取失败
+Seek failed on temporary file	临时文件定位失败
+Application transferred too few scanlines	应用程序传输的扫描行过少
+Virtual array controller messed up	虚拟数组控制器混乱
+Image too wide for this implementation	图像对此实现过宽
+Read from XMS failed	从 XMS 读取失败
+Write to XMS failed	写入 XMS 失败
+End Of Image	图像结束
+Smoothing not supported with nonstandard sampling ratios	非标准采样比不支持平滑
+Start of Image	图像开始
+Premature end of JPEG file: JPEG	文件过早结束
+Invalid SOS parameters for sequential JPEG	顺序 JPEG 的 SOS 参数无效
+Application transferred too many scanlines	应用程序传输的扫描行过多
+Invalid crop request	无效裁剪请求
+Insufficient memory	内存不足
+Index out of range	索引超出范围
+Invalid password	无效密码
+Unsupported file version	不支持的文件版本
+Invalid file	无效文件
+Malformed scene	格式错误的场景
+Fbx User Libraries: Fbx	用户库
+File not created	文件未创建
+Out of disk space	磁盘空间不足
+Uninitialized filename	未初始化文件名
+Layer0	层0
+There is no Off-load peripheral associated to the Document	文档没有关联的卸载外设
+Failed to off-load one or more objects	无法卸载一个或多个对象
+Slerp	球面线性插值
+Squad	球面四边形插值
+Freeze	冻结
+Euler XYZ	欧拉 XYZ
+Euler XZY	欧拉 XZY
+Euler YZX	欧拉 YZX
+Euler YXZ	欧拉 YXZ
+Euler ZXY	欧拉 ZXY
+Euler ZYX	欧拉 ZYX
+Spheric XYZ	球面 XYZ
+Cannot find node attribute	无法找到节点属性
+World	世界
+Floating-point Absolute	浮点绝对值
+Signed Encoding	有符号编码
+Spherical Reflection Map	球面反射贴图
+Sphere Map	球面贴图
+Shadow Map	阴影贴图
+Light Map	光照贴图
+Texture alpha	纹理 alpha
+Repeat	重复
+Spherical	球面
+Cylindrical	柱面
+Projection	投影
+Clamp	钳制
+Translucent	半透明
+Additive	叠加
+Modulate	调制
+Modulate2	调制2
+Frames120	帧120
+Frames100	帧100
+Frames60	帧60
+Frames50	帧50
+Frames48	帧48
+Frames30	帧30
+Frames24	帧24
+Frames1000	帧1000
+Frames96	帧96
+Frames72	帧72
+Frames5994	帧5994
+The cache file can not be opened	无法打开缓存文件
+The file index is invalid	文件索引无效
+Failed to get the cache file's name	无法获取缓存文件的名称
+Invalid/unspecified cache format	无效/未指定的缓存格式
+Invalid sampling rate	无效采样率
+Alembic Cache file write is not supported	不支持写入 Alembic 缓存文件
+Cache file not opened	缓存文件未打开
+Invalid open flag	无效打开标志
+Cache file not open!	缓存文件未打开！
+BeginWriteAt not called	未调用 BeginWriteAt
+Error retrieving channel interpretation data	检索通道解释数据时出错
+Sampling type for this channel is irregular	此通道的采样类型不规则
+Error retrieving channel sampling rate	检索通道采样率时出错
+Specified time is out of range	指定时间超出范围
+Error retrieving channel point count	检索通道点数时出错
+Error reading sample data	读取采样数据时出错
+Error writing sample data	写入采样数据时出错
+Conversion from PC2 to MC failed	从 PC2 转换到 MC 失败
+Conversion from MC to PC2 failed	从 MC 转换到 PC2 失败
+Cannot retrieve deformer	无法检索变形器
+Limb	肢体
+Active	活动
+Custom unit	自定义单位
+Thresholds	阈值
+Property not found in IOSettings	在 IOSettings 中未找到属性
+Primary Visibility	主可见性
+Casts Shadows	投射阴影
+Receive Shadows	接收阴影
+Infinite Light	无限光
+Area Light	区域光
+Volume Light	体积光
+Cubic	三次
+Invalid bind pose object	无效绑定姿势对象
+Not all the parents are stored in this BindPose	并非所有父级都存储在此 BindPose 中
+Not all the deformers are stored in this BindPose	并非所有变形器都存储在此 BindPose 中
+Not all the deformers parents are stored in this BindPose	并非所有变形器父级都存储在此 BindPose 中
+The relative matrices do not match	相对矩阵不匹配
+Unexpected file type	意外的文件类型
+Reader doesn't support streams	读取器不支持流
+Re-center Root Node	重新居中根节点
+Mute	静音
+Solo	独奏
+Lock	锁定
+Unable to find specified camera	无法找到指定的相机
+No Fit	无适配
+Motion Blur Intensity	运动模糊强度
+Window Size	窗口大小
+Fixed Ratio	固定比例
+Fixed Resolution	固定分辨率
+Fixed Width	固定宽度
+Fixed Height	固定高度
+Aperture Format	光圈格式
+16mm Theatrical: 16mm	影院
+Super 16mm	超 16mm
+35mm Academy: 35mm	学院
+35mm TV Projection: 35mm	电视投影
+35mm Full Aperture: 35mm	全光圈
+35mm 185 Projection: 35mm 185	投影
+35mm Anamorphic: 35mm	变形
+70mm Projection: 70mm	投影
+Horizontal And Vertical	水平和垂直
+Horizontal	水平
+Focal Length	焦距
+Vertical Fit	垂直适配
+Horizontal Fit	水平适配
+Fill Fit	填充适配
+Overscan Fit	过扫描适配
+Stretch Fit	拉伸适配
+Custom Format	自定义格式
+When Media	当媒体时
+Relative To Interest	相对于兴趣点
+Absolute From Camera	从相机绝对
+Background Texture	背景纹理
+Foreground Opacity	前景不透明度
+Foreground Texture	前景纹理
+2D Magnifier Zoom: 2D	放大镜缩放
+2D Magnifier X: 2D	放大镜 X
+2D Magnifier Y: 2D	放大镜 Y
+Orthogonal	正交
+Camera Interest	相机兴趣点
+Specific Distance	特定距离
+Stochastic	随机
+Constants	常量
+Project	项目
+CRC check failed: CRC	校验失败
+FBX file version: FBX	文件版本
+Minute	分钟
+Month	月
+Second	秒
+Encryption type is not supported	不支持加密类型
+Year	年
+Hour	小时
+Millisecond	毫秒
+Creator	创建者
+Kaydara FBX Binary: Kaydara FBX	二进制
+Autodesk FBX Binary: Autodesk FBX	二进制
+Unable to initialize array compressor	无法初始化数组压缩器
+Error writing compressed array data	写入压缩数组数据时出错
+Raw data size too large for current file mode	原始数据大小对于当前文件模式过大
+File not opened	文件未打开
+FBX SDK/FBX Plugins: FBX SDK/FBX	插件
+Write Error	写入错误
+Channels	通道
+Duration	持续时间
+Edge	边
+Fields	字段
+Posture	姿势
+Damping	阻尼
+Stabilization	稳定
+User	用户
+Ankle	脚踝
+Toes	脚趾
+Biped	双足
+Quadruped	四足
+Hoof	蹄
+Wrist	手腕
+Sticky	粘性
+Never Sync	从不同步
+Sync On Key	关键帧时同步
+Always Sync	始终同步
+World Rigid	世界刚性
+Body Rigid	身体刚性
+Actor	演员
+Characterize	角色化
+Hips	臀部
+Head	头
+Neck	颈
+Spine1	脊柱1
+Spine2	脊柱2
+Spine3	脊柱3
+Spine4	脊柱4
+Spine5	脊柱5
+Spine6	脊柱6
+Spine7	脊柱7
+Spine8	脊柱8
+Spine9	脊柱9
+Neck1	颈1
+Neck2	颈2
+Neck3	颈3
+Neck4	颈4
+Neck5	颈5
+Neck6	颈6
+Neck7	颈7
+Neck8	颈8
+Neck9	颈9
+Props0	道具0
+Props1	道具1
+Props2	道具2
+Props3	道具3
+Props4	道具4
+Constrained Object	受约束对象
+Aim At Object	瞄准对象
+World Up Object	世界上方对象
+First Joint	第一关节
+End Joint	末端关节
+Effector	效应器
+Pole Vector Object	极向量对象
+IK Only	仅 IK
+Stereo	立体
+Converged	汇聚
+Off-axis	离轴
+Parallel	平行
+Renderable	可渲染
+IK Pull: IK	拉伸
+IK Pull Hips: IK	拉伸臀部
+Look	注视
+Hard Cross	硬交叉
+Light Cross	轻交叉
+Stick	粘附
+Marker	标记
+Cross	交叉
+Restore	恢复
+This object is not a BindPose	此对象不是 BindPose。
+The pRoot pointer is NULL.: pRoot	指针为空。
+While reading or writing a file the following notifications have been raised	在读取或写入文件时引发了以下通知。
+Reading or writing file	正在读取或写入文件。
+Invalid or unsupported Alembic archive	无效或不支持的 Alembic 归档
+NULL parent passed into ISchema ctor	传入了空父级到 ISchema 构造函数
+NULL CompoundPropertyReaderPtr	空 CompoundPropertyReaderPtr
+Nonexistent compound property	不存在的复合属性:
+Bad child	错误子级:
+Corrupted animation data	动画数据损坏。
+Repetition	重复
+Path	路径
+Memory	内存
+Parameters	参数
+Device	设备
+Invalid document handle	无效文档句柄
+Document not supported	不支持文档
+Summary	摘要
+Template	模板
+Media	媒体
+Takes	镜头
+Comments	注释
+Online	在线
+Takes and animation section	镜头和动画部分
+Limits	限制
+Models animation	模型动画
+Textures animation	纹理动画
+Materials animation	材质动画
+Switcher	切换器
+Shadow Planes Section	阴影平面部分
+Gobo	遮光片
+Constraints	约束
+Constraint Group	约束组
+Flags	标志
+Content	内容
+Video input 1	视频输入 1
+Live	直播
+Input	输入
+Interleave	交错
+Delay	延迟
+Shading	着色
+Animated	动画
+Children	子级
+Subject	主体
+Revision	修订
+35mm 1.85 Projection: 35mm 1.85	投影
+Dimensions	尺寸
+Periodic	周期性
+Bezier	贝塞尔
+Cardinal	基数
+Cropping	裁剪
+Reflectivity	反射率
+Total1	总计1
+Indexes	索引
+Weights	权重
+Unroll Filter	展开过滤器
+Number of animation curves is not 3	动画曲线数量不是 3
+At least one of the 3 channels should have one or more animation keys: 3	个通道中至少有一个应具有一个或多个动画关键帧
+Not an Euler rotation node	不是欧拉旋转节点
+Not enough animation curves found	找到的动画曲线不足
+No keys	无关键帧
+No key to be filtered	没有要过滤的关键帧
+Nothing was modified	未修改任何内容
+FCurve Matrix Converter: FCurve	矩阵转换器
+Not enough curves provided	提供的曲线不足
+No key were changed by filter	过滤器未更改任何关键帧
+9 curves required	需要 9 条曲线
+Invalid time interval definition	无效时间间隔定义。
+Bad time interval range	错误时间间隔范围
+This filter only works on 2 curves	此过滤器仅适用于 2 条曲线
+Filter Scale	过滤器缩放
+Pivots	轴心
+Package	包
+Type of nurb unknown: NURBS	类型未知
+Invalid parameter while reading shape indices	读取形状索引时参数无效
+Invalid shape control points size	无效形状控制点大小
+Invalid shape control points size greater than indices array	无效形状控制点大小大于索引数组
+Connections	连接
+Connect	连接
+Wrong password	密码错误
+Version5	版本5
+Definitions	定义
+Retrieving take	正在检索镜头
+Malformed scene graph	格式错误的场景图
+Frame Start	帧起始
+Frame Count	帧数
+Actor Prefix	演员前缀
+Rename Duplicate Names	重命名重复名称
+Exact Zero As Occluded	精确零视为遮挡
+Binary	二进制
+Set Occluded To Last Valid Pos	将遮挡设置为最后有效位置
+As Optical Segments	作为光学段
+ASF Scene Owned: ASF	场景拥有
+Up Axis Used in File	文件中使用的上轴
+Labels	标签
+From Global Position	从全局位置
+Gaps As Valid Data	间隙作为有效数据
+C3d Real Format: C3d	实数格式
+Compatible with Autodesk 2009 applications/FBX plug-ins	与 Autodesk 2009 应用程序/FBX 插件兼容
+Compatible with Autodesk 2010 applications/FBX plug-ins and MotionBuilder 2009	与 Autodesk 2010 应用程序/FBX 插件和 MotionBuilder 2009 兼容
+Compatible with Autodesk 2020 applications/FBX plug-ins	与 Autodesk 2020 应用程序/FBX 插件兼容
+Compatible with Autodesk 2019 applications/FBX plug-ins	与 Autodesk 2019 应用程序/FBX 插件兼容
+Compatible with Autodesk 2018 applications/FBX plug-ins	与 Autodesk 2018 应用程序/FBX 插件兼容
+Compatible with Autodesk 2016/2017 applications/FBX plug-ins	与 Autodesk 2016/2017 应用程序/FBX 插件兼容
+Compatible with Autodesk 2014/2015 applications/FBX plug-ins	与 Autodesk 2014/2015 应用程序/FBX 插件兼容
+Compatible with Autodesk 2013 applications/FBX plug-ins	与 Autodesk 2013 应用程序/FBX 插件兼容
+Compatible with Autodesk 2012 applications/FBX plug-ins	与 Autodesk 2012 应用程序/FBX 插件兼容
+Compatible with Autodesk 2011 applications/FBX plug-ins	与 Autodesk 2011 应用程序/FBX 插件兼容
+Current Take Name	当前镜头名称
+LayerElement Normal	层元素法线
+LayerElement Binormal	层元素副法线
+LayerElement Tangent	层元素切线
+LayerElement Vertex Color	层元素顶点颜色
+LayerElement Polygon Groups	层元素多边形组
+LayerElement Smoothing Groups	层元素平滑组
+LayerElement User Data	层元素用户数据
+LayerElement Visibility	层元素可见性
+LayerElement Edges Crease	层元素边折痕
+LayerElement Vertices Crease	层元素顶点折痕
+LayerElement Holes	层元素孔洞
+Global settings	全局设置
+Pivot	轴心
+Merge Layer and Timewarp	合并层和时间扭曲
+Password Enable	启用密码
+Model Count	模型数量
+Device Count	设备数量
+Character Count	角色数量
+Actor Count	演员数量
+Constraint Count	约束数量
+Media Count	媒体数量
+FBX File Format: FBX	文件格式
+Desc	描述
+COLLAPSE EXTERNALS	折叠外部
+Compress Arrays	压缩数组
+Compress Level	压缩级别
+Compress MinSize	压缩最小大小
+Skipped Properties	跳过的属性
+Triangulate	三角化
+Single Matrix	单矩阵
+Reference Node	参考节点
+Ambien light	环境光
+Rescaling light	重新缩放光照
+Rescaling	重新缩放
+Smoothgroup	平滑组
+Ambiant light	环境光
+Texture UV by Polygon	按多边形纹理 UV
+Weld Vertices	焊接顶点
+Object Derivation	对象派生
+By layer	按层
+By entity	按实体
+By block	按块
+Deformed Models	变形模型
+Create reference node	创建参考节点
+Rename Base T in Offset	在偏移中重命名基础 T
+Rename Base R in Prerotation	在预旋转中重命名基础 R
+Dummy nodes	虚拟节点
+Frame rate used	使用的帧率
+Frame range	帧范围
+Write default as base TR	将默认写为基础 TR
+Reference mode is not eDirect	参考模式不是 eDirect。
+Reference mode is not eIndexToDirect	参考模式不是 eIndexToDirect。
+Reference mode is eDirect but	参考模式是 eDirect，但
+Bad value in index array	索引数组中的值错误
+Invalid NURBS	无效 NURBS
+LayerElement has been emptied because of unexpected bad data	由于意外的错误数据，LayerElement 已被清空。
+Invalid Link object	无效链接对象
+Invalid size of internal arrays	内部数组大小无效
+Unexpected size of the ControlPointIndices array: ControlPointIndices	数组大小意外
+Invalid TimeMode value	无效 TimeMode 值
+Invalid TimeProtocol value	无效 TimeProtocol 值
+Invalid SnapOnFrameMode value	无效 SnapOnFrameMode 值
+Time value of key is not incremental	关键帧的时间值不是增量的
+Unknown Interpolation flag	未知插值标志
+Unknown ConstantMode flag	未知 ConstantMode 标志
+Unknown TangentMode flag	未知 TangentMode 标志
+Unknown TangentWeightMode flag	未知 TangentWeightMode 标志
+Unknown VelocityMode flag	未知 VelocityMode 标志
+Duration is zero	持续时间为零
+Incomplete Animation data	动画数据不完整。
+Trigger	触发器
+Pedagogical C code	教学 C 代码
+Cannot remove zero scaling from matrix	无法从矩阵中移除零缩放。
+FCurve Key Synchronizer: FCurve	关键帧同步器
+Key count is different in the Curves to be filtered	要过滤的曲线中关键帧数量不同
+Keys are not synchronized	关键帧未同步
+FCurve Resample: FCurve	重采样
+Bad interval	错误间隔
+Bad period	错误周期
+Tick	刻度
+An FBX extension plug-in used during the import process is missing	导入过程中使用的 FBX 扩展插件缺失。
+Missing FBX Plug-in Extension	缺少 FBX 插件扩展
+The FBX plug-in cannot locate FBX plug-in extension: FBX	插件无法定位 FBX 插件扩展
+Take 001	镜头 001
+Base Layer	基础层
+Unable to load texture file	无法加载纹理文件:
+Duplicate names found in	在以下位置发现重复名称
+File is corrupted	文件损坏
+Scene must have a single root node	场景必须具有单个根节点
+Spaces are not allowed in ASF node names: ASF	节点名称中不允许有空格
+Superfluo MCD File Importer: Superfluo MCD	文件导入器
+Adaptive Optics AOA File Importer	自适应光学 AOA 文件导入器
+Superfluo MCD File Exporter: Superfluo MCD	文件导出器
+Adaptive Optics AOA File Exporter	自适应光学 AOA 文件导出器
+Can not find root node	无法找到根节点
+Spaces are not allowed in BVH node names:: BVH	节点名称中不允许有空格:
+No vertices defined in mesh	网格中未定义顶点
+Corrupted data structure	数据结构损坏
+Structure	结构
+This format is weakly supported and could cause read errors	此格式支持较弱，可能导致读取错误。
+Unable to parse xml/dae file	无法解析 xml/dae 文件
+Bad weight index detected	检测到错误权重索引
+Unknown camera type	未知相机类型:
+Camera type will be set to Perspective	相机类型将设置为透视。
+Unrecognized camera parameter	无法识别的相机参数:
+Unrecognized camera technique parameter	无法识别的相机技术参数:
+Unknown light type	未知光照类型:
+Material parameter not supported	不支持材质参数:
+Texture blend mode not recognized	无法识别纹理混合模式:
+This texture parameter not supported	不支持此纹理参数:
+Bad polygon size detected	检测到错误多边形大小。
+Camera Focal Length converted to Field Of View	相机焦距已转换为视场
+FBX COLLADA exporter: FBX COLLADA	导出器
+Could not export node	无法导出节点
+Nurbs and Patches not supported by COLLADA.: COLLADA	不支持 NURBS 和面片。
+Controller	控制器
+Unknown type	未知类型。
+Could not get mesh for node	无法获取节点的网格
+Bad Polygon Size	错误多边形大小
+Could not export texture	无法导出纹理
+Could not find common profile in library effect	无法在库效果中找到通用配置文件
+Could not find technique in library effect	无法在库效果中找到技术
+Could not find phong node in library effect	无法在库效果中找到 phong 节点
+Could not find texture	无法找到纹理
+Mapping mode not supported for textures	不支持纹理的映射模式:
+Could not find a material to export the texture	无法找到用于导出纹理的材质
+Could not get camera for node	无法获取节点的相机
+Could not get light for node	无法获取节点的光照
+Not able to export all links for mesh	无法导出网格的所有链接
+Could not find geometry library	无法找到几何体库
+Solid line	实线
+Unsupported NURBS	不支持的 NURBS
+Edges	边
+3D Curve: 3D	曲线
+Hole	孔洞
+Smoothness	平滑度
+Dimension	维度
+Rational	有理
+Entry	条目
+Renderer	渲染器
+Instrument	仪器
+Story Take	故事镜头
+Darken	变暗
+Darkercolor	加深颜色
+Divide	划分
+Lighten	变亮
+Linearburn	线性加深
+Lineardodge	线性减淡
+Dissolve	溶解
+Colorburn	颜色加深
+Colordodge	颜色减淡
+Lightercolor	变亮颜色
+Softlight	柔光
+Hardlight	强光
+Vividlight	亮光
+Linearlight	线性光
+Pinlight	点光
+Hardmix	实色混合
+Difference	差值
+Exclusion	排除
+Subtract	减去
+Luminosity	明度
+Unresolved external references	未解析的外部引用
+External	外部
+References	引用
+Documents	文档
+Invalid parameter while reading shape vertices	读取形状顶点时参数无效
+Invalid parameter while reading layered texture Alphas	读取分层纹理 Alpha 时参数无效
+Embedding	嵌入
+Consumers	消费者
+Consumer	消费者
+Version 5 settings	版本 5 设置
+Document Description	文档描述
+Document References	文档引用
+Library	库
+Object definitions	对象定义
+Object properties	对象属性
+Object connections	对象连接
+Storing take	正在存储镜头
+Generic nodes animation	通用节点动画
+Constraints animation	约束动画
+Direct	直接
+Documents Description	文档描述
+Takes section	镜头部分
+Externals	外部
+Embedded Files	嵌入文件
+Motion Analysis TRC File Importer	运动分析 TRC 文件导入器
+Load	加载
+Time Code File	时间码文件
+Unable to open	无法打开
+System Clock	系统时钟
+Spaces are not allowed in HTR node names:: HTR	节点名称中不允许有空格:
+Motion Analysis TRC File Exporter	运动分析 TRC 文件导出器
+Unable to load material library	无法加载材质库
+Vicon C3D File Importer: Vicon C3D	文件导入器
+Vicon C3D File Exporter: Vicon C3D	文件导出器
+Error while accessing Zip file content	访问 Zip 文件内容时出错
+Cannot access file content	无法访问文件内容
+Unsupported file content	不支持的文件内容
+Gimble Killer	万向节消除器
+Not a Rotation node	不是旋转节点
+CurveNode does not have 3 childs: CurveNode	没有 3 个子级
+Need 3 KFCurve to apply a gimble killer filter	需要 3 条 KFCurve 才能应用万向节消除过滤器
+Works only on rotation CurveNodes	仅适用于旋转 CurveNode
+Out-of-range acyclic index	越界的非循环索引:
+Meaningless to set translate on non-translate op	在非平移操作上设置平移无意义。
+Meaningless to set scale on non-scale op	在非缩放操作上设置缩放无意义。
+Meaningless to set rotation axis on non-rotation or fixed angle rotation op	在非旋转或固定角度旋转操作上设置旋转轴无意义。
+Meaningless to set rotation angle on non-rotation op	在非旋转操作上设置旋转角度无意义。
+Meaningless to get translate vector from non-translate op	从非平移操作获取平移向量无意义。
+Meaningless to get scaling vector from non-scale op	从非缩放操作获取缩放向量无意义。
+Meaningless to get rotation axis from non-rotation op	从非旋转操作获取旋转轴无意义。
+Meaningless to get rotation angle from non-rotation op	从非旋转操作获取旋转角度无意义。
+Can't get matrix from non-matrix op	无法从非矩阵操作获取矩阵。
+ITypedGeomParam ctor: ITypedGeomParam	构造函数
+Nonexistent GeomParam	不存在的 GeomParam:
+Invalid ITypedGeomParam	无效 ITypedGeomParam:
+The requested FaceSet name can't be found in PolyMesh	在 PolyMesh 中找不到请求的 FaceSet 名称。
+The requested FaceSet name can't be found in SubD	在 SubD 中找不到请求的 FaceSet 名称。
+Regular	规则
+Irregular	不规则
+Not Implemented	未实现
+File exists	文件存在
+End Of File	文件结束
+An I/O problem has occurred	发生了 I/O 问题
+No write permission	无写入权限
+No read permission	无读取权限
+No Overwrite permission	无覆盖权限
+File is not open	文件未打开
+File is open	文件已打开
+Resource is not a directory	资源不是目录
+Resource is not a file	资源不是文件
+The path is too long	路径过长
+The directory is not empty	目录不为空
+The URL is invalid: URL	无效
+Authentication Failed	认证失败
+File does not exist	文件不存在
+Cannot become the parent of a root directory	无法成为根目录的父级
+Bezier Fit/Key Reducer	贝塞尔拟合/关键帧精简
+Unknown error code was encountered	遇到未知错误代码
+ASF file generated by Kaydara	由 Kaydara 生成的 ASF 文件
+Untitled	无标题
+Unknown unit token	未知单位标记
+Unknown rotation order	未知旋转顺序
+Can't read bone id value	无法读取骨骼 ID 值
+Can't read bone name	无法读取骨骼名称
+Forbidden bone name	禁止的骨骼名称
+Can't read bone direction	无法读取骨骼方向
+Can't read bone length	无法读取骨骼长度
+Can't read bone local coordinate system	无法读取骨骼局部坐标系
+Can't read dof limits	无法读取自由度限制
+Can't read bodymass value	无法读取体重值
+Can't read cofmass value	无法读取质心值
+Unknown bonedata token	未知骨骼数据标记
+Bone has no name	骨骼没有名称
+Bone has no direction	骨骼没有方向
+Bone has no length	骨骼没有长度
+Begin/End keyword expected	应为 Begin/End 关键字
+Can't read parent bone name	无法读取父骨骼名称
+Dummy	虚拟
+Unsupported DOF line format	不支持的自由度行格式
+Unexpected end of file	意外的文件结束
+Unknown keyword	未知关键字
+Some objects have been renamed due to naming conflicts	由于命名冲突，某些对象已被重命名:
+End Site	末端站点
+Xposition: X	位置
+Yposition: Y	位置
+Zposition: Z	位置
+Xrotation: X	旋转
+Yrotation: Y	旋转
+Zrotation: Z	旋转
+Frame Time	帧时间:
+It will be interpreted as BEZIER	它将被解释为 BEZIER。
+This interpolation type is not supported	不支持此插值类型:
+Header not found	未找到头
+Bad segment count	错误段数
+Hierarchy not found	未找到层级
+Animation data not found	未找到动画数据
+Unknown file type	未知文件类型
+Unknown data type	未知数据类型
+Can't read version	无法读取版本
+Can't read segment count	无法读取段数
+Can't read frame count	无法读取帧数
+Can't read data frame rate	无法读取数据帧率
+Unknown euler rotation order	未知欧拉旋转顺序
+Unknown calibration units	未知校准单位
+Unknown rotation units	未知旋转单位
+Unknown axis of gravity	未知重力轴
+Unknown bone length axis	未知骨骼长度轴
+Can't read scale factor	无法读取缩放因子
+Can't read segment name	无法读取段名称
+Can't read parent name	无法读取父级名称
+Can't read segment base translation	无法读取段基础平移
+Can't read segment base rotation	无法读取段基础旋转
+Can't read segment length	无法读取段长度
+Can't read frame name	无法读取帧名称
+Can't read frame number	无法读取帧号
+Can't read frame translation	无法读取帧平移
+Can't read frame rotation	无法读取帧旋转
+Can't read frame scaling	无法读取帧缩放
+Unnamed	未命名
+No keys were changed by filter	过滤器未更改任何关键帧
+Cyclic	循环
+Acyclic	非循环
+Could not use the given ostream	无法使用给定的 ostream。
+Could not open as Ogawa file	无法作为 Ogawa 文件打开:
+Ogawa file not cleanly closed while being written:: Ogawa	文件在写入时未干净关闭:
+Could not open as Ogawa file from provided streams	无法从提供的流作为 Ogawa 文件打开。
+Ogawa streams not cleanly closed while being written.: Ogawa	流在写入时未干净关闭。
+Invalid Alembic file	无效 Alembic 文件。
+Unsupported file version detected	检测到不支持的文件版本:
+Unsupported Alembic version detected	检测到不支持的 Alembic 版本:
+This function is not implemented	此功能未实现。
+This function still not supported	此功能仍不受支持。
+Not all channels are animated	并非所有通道都有动画
+Not enough animation curves	动画曲线不足
+Empty Space	空空间
+Jul 15 2022: 2022	年7月15日
+Ogawa IData illegal size.: Ogawa IData	大小非法。
+Invalid object data group	无效对象数据组
+ReadObjectHeaders Invalid data at index: ReadObjectHeaders	索引处数据无效
+Read invalid POD type	读取无效 POD 类型:
+Ogawa currently only supports little-endian writing.: Ogawa	目前仅支持小端写入。
+Tried to read a scalar property from a non-scalar	尝试从非标量读取标量属性:
+Scalar Property not backed by a valid group	标量属性未由有效组支持。
+Tried to read an array property from a non-array	尝试从非数组读取数组属性:
+Array Property not backed by a valid group	数组属性未由有效组支持。
+Tried to read a compound property from a non-compound	尝试从非复合读取复合属性:
+Compound Property not backed by a valid group	复合属性未由有效组支持。
+Tried to create compound property with the wrong property type	尝试使用错误的属性类型创建复合属性:
+A component of either path prefix deniessearch permission	任一路径前缀的组件拒绝搜索权限
+Unkown system error	未知系统错误。
+Invalid scalar property group	无效标量属性组
+Attempted to create a ScalarPropertyReader from a non-array property type	尝试从非数组属性类型创建 ScalarPropertyReader
+Invalid array property group	无效数组属性组
+Attempted to create a ArrayPropertyReader from a non-array property type	尝试从非数组属性类型创建 ArrayPropertyReader
+Too many bytes for PNG signature: PNG	签名字节过多
+Ignoring invalid time value	忽略无效时间值
+PCS illuminant is not D50: PCS	光源不是 D50
+RGB color space not permitted on grayscale PNG	灰度 PNG 不允许 RGB 色彩空间
+Gray color space not permitted on RGB PNG: RGB PNG	不允许灰度色彩空间
+ICC profile tag outside profile: ICC	配置文件标签在配置文件之外
+ICC profile tag start not a multiple of 4: ICC	配置文件标签起始不是 4 的倍数
+Not recognizing known sRGB profile that has been edited	无法识别已编辑的已知 sRGB 配置文件
+Image width is zero in IHDR: IHDR	中图像宽度为零
+Invalid image width in IHDR: IHDR	中图像宽度无效
+Image width exceeds user limit in IHDR: IHDR	中图像宽度超出用户限制
+Image height is zero in IHDR: IHDR	中图像高度为零
+Invalid image height in IHDR: IHDR	中图像高度无效
+Image height exceeds user limit in IHDR: IHDR	中图像高度超出用户限制
+Invalid bit depth in IHDR: IHDR	中位深度无效
+Invalid color type in IHDR: IHDR	中颜色类型无效
+Invalid color type/bit depth combination in IHDR: IHDR	中颜色类型/位深度组合无效
+Unknown interlace method in IHDR: IHDR	中未知隔行方法
+Unknown compression method in IHDR: IHDR	中未知压缩方法
+MNG features are not allowed in a PNG datastream: PNG	数据流中不允许 MNG 功能
+Unknown filter method in IHDR: IHDR	中未知过滤器方法
+Invalid filter method in IHDR: IHDR	中过滤器方法无效
+Invalid IHDR data	无效 IHDR 数据
+Missing IHDR before IDAT: IDAT	之前缺少 IHDR
+Missing PLTE before IDAT: IDAT	之前缺少 PLTE
+Too many IDATs found	发现过多 IDAT
+Invalid attempt to read row data	无效尝试读取行数据
+Writing zero-length unknown chunk	正在写入零长度未知块
+Valid palette required for paletted images	调色板图像需要有效调色板
+No IDATs written into file	未将 IDAT 写入文件
+Unknown row filter for method 0	方法 0 的未知行过滤器
+Unknown custom filter method	未知自定义过滤器方法
+0123456789ABCDEFfixed point overflow in: 0123456789ABCDEF	定点溢出位于
+Palette is NULL in indexed image	索引图像中调色板为空
+NULL row buffer	空行缓冲区
+Uninitialized row	未初始化行
+Call to NULL write function	调用了空写入函数
+Call to NULL read function	调用了空读取函数
+Insufficient memory for eXIf chunk data: eXIf	块数据内存不足
+Insufficient memory for hIST chunk data: hIST	块数据内存不足
+Invalid pCAL equation type	无效 pCAL 方程类型
+Invalid pCAL parameter count	无效 pCAL 参数计数
+Invalid format for pCAL parameter: pCAL	参数格式无效
+Insufficient memory for pCAL purpose: pCAL	用途内存不足
+Insufficient memory for pCAL units: pCAL	单位内存不足
+Insufficient memory for pCAL params: pCAL	参数内存不足
+Insufficient memory for pCAL parameter: pCAL	参数内存不足
+Invalid sCAL unit	无效 sCAL 单位
+Invalid sCAL width	无效 sCAL 宽度
+Invalid sCAL height	无效 sCAL 高度
+Memory allocation failed while processing sCAL	处理 sCAL 时内存分配失败
+Invalid palette length	无效调色板长度
+Invalid iCCP compression method	无效 iCCP 压缩方法
+Insufficient memory to process iCCP chunk	处理 iCCP 块内存不足
+Insufficient memory to process iCCP profile	处理 iCCP 配置文件内存不足
+Insufficient memory to store text	存储文本内存不足
+Invalid bit depth for grayscale image	灰度图像位深度无效
+Invalid bit depth for RGB image: RGB	图像位深度无效
+Invalid bit depth for paletted image	调色板图像位深度无效
+Invalid bit depth for grayscale+alpha image	灰度+Alpha 图像位深度无效
+Invalid bit depth for RGBA image: RGBA	图像位深度无效
+Invalid image color type specified	指定的图像颜色类型无效
+Invalid compression type specified	指定的压缩类型无效
+Invalid filter type specified	指定的过滤器类型无效
+Invalid interlace type specified	指定的隔行类型无效
+Invalid number of colors in palette	调色板中颜色数量无效
+Ignoring request to write a PLTE chunk in grayscale PNG	忽略在灰度 PNG 中写入 PLTE 块的请求
+Invalid sRGB rendering intent specified	指定的 sRGB 渲染意图无效
+No profile for iCCP chunk: iCCP	块无配置文件
+ICC profile too short: ICC	配置文件过短
+Invalid sBIT depth specified	指定的 sBIT 深度无效
+Invalid number of transparent colors specified	指定的透明颜色数量无效
+Can't write tRNS with an alpha channel	无法使用 Alpha 通道写入 tRNS
+Invalid background palette index	无效背景调色板索引
+Invalid number of histogram entries specified	指定的直方图条目数量无效
+Unrecognized unit type for oFFs chunk: oFFs	块的无法识别单位类型
+Unrecognized equation type for pCAL chunk: pCAL	块的无法识别方程类型
+Unrecognized unit type for pHYs chunk: pHYs	块的无法识别单位类型
+Invalid time specified for tIME chunk: tIME	块指定的时间无效
+PNG unsigned integer out of range: PNG	无符号整数超出范围
+Not a PNG file	不是 PNG 文件
+PNG file corrupted by ASCII conversion: PNG	文件因 ASCII 转换而损坏
+CRC error: CRC	错误
+No space in chunk cache for sPLT	块缓存中无空间用于 sPLT
+Insufficient memory to process text chunk	处理文本块内存不足
+Saving unknown chunk	正在保存未知块:
+Not enough image data	图像数据不足
+Extra compressed data	额外压缩数据
+Too much image data	图像数据过多
+Row has too many bytes to allocate in memory	行字节过多，无法在内存中分配
+Truncated header	截断的头。
+Incorrect keyframe parameters	关键帧参数不正确。
+Frame not displayable	帧不可显示。
+Bad code word	错误码字
+Not a key frame	不是关键帧。
+Premature end-of-partition0 encountered	遇到分区0过早结束。
+Premature end-of-file encountered	遇到文件过早结束。
+Output aborted	输出中止。
+Could not decode alpha data	无法解码 Alpha 数据。
+Frame setup failed	帧设置失败
+Detected an entity reference loop	检测到实体引用循环
+PEReferences forbidden in internal subset	内部子集中禁止 PEReferences
+Invalid PI name	无效 PI 名称
+Entity value required	需要实体值
+Fragment not allowed	不允许片段
+NmToken expected in ATTLIST enumeration: ATTLIST	枚举中应为 NmToken
+Content error in the external subset	外部子集中的内容错误
+XML conditional section not closed: XML	条件部分未关闭
+DOCTYPE improperly terminated: DOCTYPE	未正确终止
+Invalid XML encoding name	无效 XML 编码名称
+Document is empty	文档为空
+Extra content at the end of the document	文档末尾有额外内容
+Malformed declaration expecting version	格式错误的声明，应为版本
+Name too long	名称过长
+Unregistered error message	未注册的错误消息
+Maximum entity amplification factor exceeded	超出最大实体放大因子
+Unfinished entity outside the DTD: DTD	外未完成实体
+Maximum entity nesting depth exceeded	超出最大实体嵌套深度
+AttValue length too long: AttValue	长度过长
+Public ID	公共 ID
+Space required after the Public Identifier	公共标识符后需要空格
+Comment too big found	发现注释过大
+Comment not terminated	注释未终止
+Comment doesn't start and stop in the same entity	注释未在同一实体中开始和停止
+Double hyphen within comment	注释中有双连字符
+XML declaration allowed only at the start of the document: XML	声明仅允许在文档开头
+PI declaration doesn't start and stop in the same entity: PI	声明未在同一实体中开始和停止
+Notation declaration doesn't start and stop in the same entity	符号声明未在同一实体中开始和停止
+Space required after the entity name	实体名称后需要空格
+SAX compatibility mode document: SAX	兼容模式文档
+New Doc failed	新建文档失败
+Entity declaration doesn't start and stop in the same entity	实体声明未在同一实体中开始和停止
+Attribute default value declaration error	属性默认值声明错误
+Name expected in NOTATION declaration: NOTATION	声明中应为名称
+Space required after the attribute name	属性名称后需要空格
+Space required after the attribute type	属性类型后需要空格
+Space required after the attribute default value	属性默认值后需要空格
+Attribute list declaration doesn't start and stop in the same entity	属性列表声明未在同一实体中开始和停止
+Element content declaration doesn't start and stop in the same entity	元素内容声明未在同一实体中开始和停止
+Space required after the element name	元素名称后需要空格
+Element declaration doesn't start and stop in the same entity	元素声明未在同一实体中开始和停止
+All markup of the conditional section is not in the same entity	条件部分的所有标记不在同一实体中
+Space needed here	此处需要空格
+Missing encoding in text declaration	文本声明中缺少编码
+Unexpected change of input	意外的输入更改
+CData section too big found	发现 CData 部分过大
+CData section not finished: CData	部分未完成
+Document labelled UTF-16 but has UTF-8 content	文档标记为 UTF-16 但内容为 UTF-8
+Blank needed here	此处需要空白
+Huge input lookup	巨大输入查找
+Version mismatch between document and entity	文档和实体之间的版本不匹配
+QName split: QName	拆分
+HTML parser: HTML	解析器
+Schemas validity	模式有效性
+Schemas parser	模式解析器
+Relax-NG parser: Relax-NG	解析器
+Relax-NG validity: Relax-NG	有效性
+Catalog	目录
+No error message provided	未提供错误消息
+Building content model	正在构建内容模型
+Validating namespace	正在验证命名空间
+Attribute element not expected	未预期的属性元素
+Entity element not expected	未预期的实体元素
+Notation element not expected	未预期的符号元素
+Document element not expected	未预期的文档元素
+HTML Document not expected	未预期的 HTML 文档
+IDREFS split: IDREFS	拆分
+Unknown IO error	未知 IO 错误
+Resource temporarily unavailable	资源暂时不可用
+Bad file descriptor	错误文件描述符
+Bad message	错误消息
+Resource busy	资源忙
+Operation canceled	操作已取消
+No child processes	无子进程
+Resource deadlock avoided	已避免资源死锁
+Domain error	域错误
+Bad address	错误地址
+File too large	文件过大
+Operation in progress	操作进行中
+Interrupted function call	中断的函数调用
+Input/output error	输入/输出错误
+Is a directory	是目录
+Too many open files	打开文件过多
+Too many links	链接过多
+Inappropriate message buffer length	不适当的消息缓冲区长度
+Filename too long	文件名过长
+Too many open files in system	系统中打开文件过多
+No such device	无此设备
+No such file or directory	无此文件或目录
+Exec format error	执行格式错误
+No locks available	无可用锁
+Not enough space	空间不足
+No space left on device	设备上无剩余空间
+Function not implemented	功能未实现
+Not a directory	不是目录
+Directory not empty	目录不为空
+Not supported	不支持
+Inappropriate I/O control operation	不适当的 I/O 控制操作
+No such device or address	无此设备或地址
+Operation not permitted	操作不允许
+Broken pipe	管道破裂
+Result too large	结果过大
+Read-only file system	只读文件系统
+Invalid seek	无效定位
+No such process	无此进程
+Operation timed out	操作超时
+Improper link	不正确的链接
+Growing input buffer	正在增长输入缓冲区
+Parser input data memory error	解析器输入数据内存错误
+Char 0x0 out of allowed range	字符 0x0 超出允许范围
+Input ID overflow	输入 ID 溢出
+Got NULL parser context	获得空解析器上下文
+Namespace default prefix was not found	未找到命名空间默认前缀
+HTML document creation failed: HTML	文档创建失败
+Free catalog entry	释放目录条目
+Catalogs cleanup	目录清理
+Number encoding	数字编码
+Unfinished literal	未完成的字面量
+Start of literal	字面量开始
+Undefined variable	未定义变量
+Invalid predicate	无效谓词
+Invalid expression	无效表达式
+Missing closing curly brace	缺少右大括号
+Unregistered function	未注册函数
+Invalid operand	无效操作数
+Invalid type	无效类型
+Invalid number of arguments	无效参数数量
+Invalid context size	无效上下文大小
+Invalid context position	无效上下文位置
+Memory allocation error	内存分配错误
+Resource error	资源错误
+Sub resource error	子资源错误
+Undefined namespace prefix	未定义命名空间前缀
+Encoding error	编码错误
+Char out of XML range	字符超出 XML 范围
+Invalid or incomplete context	无效或不完整的上下文
+Stack usage error	堆栈使用错误
+Forbidden variable	禁止的变量
+Operation limit exceeded	操作限制超出
+Recursion limit exceeded	递归限制超出
+Cannot initialize memory for list	无法为列表初始化内存
+Cannot initialize memory for sentinel	无法为哨兵初始化内存
+Cannot initialize memory for new link	无法为新链接初始化内存
+Arabic	阿拉伯语
+Armenian	亚美尼亚语
+Arrows	箭头
+Bengali	孟加拉语
+Bopomofo	注音
+Buhid	布希德
+Cherokee	切罗基
+Cyrillic	西里尔
+Deseret	德瑟雷特
+Devanagari	天城文
+Dingbats	装饰符号
+Ethiopic	埃塞俄比亚
+Georgian	格鲁吉亚
+Gothic	哥特
+Greek	希腊
+Gujarati	古吉拉特
+Gurmukhi	古木基
+Hanunoo	哈努诺
+Hebrew	希伯来
+Hiragana	平假名
+Kanbun	汉文
+Kannada	卡纳达
+Katakana	片假名
+Khmer	高棉
+Limbu	林布
+Malayalam	马拉雅拉姆
+Mongolian	蒙古
+Myanmar	缅甸
+Ogham	欧甘
+Oriya	奥里亚
+Osmanya	奥斯曼亚
+Runic	卢恩
+Shavian	萧伯纳
+Sinhala	僧伽罗
+Specials	特殊
+Syriac	叙利亚
+Tagalog	他加禄
+Tagbanwa	塔格班瓦
+Tamil	泰米尔
+Telugu	泰卢固
+Thaana	塔纳
+Thai	泰
+Tibetan	藏Ugaritic: 乌加里特
+C stack overflow: C	堆栈溢出
+Lua warning:: Lua	警告:
+UTF-8 value too large: UTF-8	值过大
+Lua function expected	应为 Lua 函数
+Instruction	指令
+Image channel name cannot be an empty string	图像通道名称不能为空字符串。
+No frame buffer specified as pixel data source	未指定帧缓冲区作为像素数据源。
+Tried to write more scan lines than specified by the data window	尝试写入的扫描行数超过数据窗口指定的数量。
+Unexpected attribute type	意外的属性类型。
+Invalid pixel aspect ratio	无效像素纵横比
+Invalid display window in image header	图像头中的无效显示窗口。
+Image attribute name cannot be an empty string	图像属性名称不能为空字符串。
+The following are supported	支持以下内容:
+Invalid data window in image header	图像头中的无效数据窗口。
+The width of the data window exceeds the maximum width of	数据窗口的宽度超出以下最大宽度
+The height of the data window exceeds the maximum height of	数据窗口的高度超出以下最大高度
+Invalid pixel aspect ratio in image header	图像头中的无效像素纵横比。
+Invalid screen window width in image header	图像头中的无效屏幕窗口宽度。
+Headers in a multipart file should have name attribute	多部分文件中的头应具有 name 属性。
+Headers in a multipart file should have type attribute	多部分文件中的头应具有 type 属性。
+Tiled image has no tile description attribute	平铺图像没有平铺描述属性。
+Invalid tile size in image header	图像头中的无效平铺大小。
+The width of the tiles exceeds the maximum width of	平铺的宽度超出以下最大宽度
+Invalid level mode in image header	图像头中的无效级别模式。
+Invalid level rounding mode in image header	图像头中的无效级别舍入模式。
+Invalid line order in image header	图像头中的无效行顺序。
+Unknown compression type in image header	图像头中的未知压缩类型。
+Compression type in header not valid for deep data	头中的压缩类型对深度数据无效
+Missing or empty channel list in header	头中缺少或为空通道列表
+Invalid size field in header attribute	头属性中的无效大小字段
+Invalid	无效
+Frame buffer slice name cannot be an empty string	帧缓冲区切片名称不能为空字符串。
+Attempt to perform a memory-mapped read on a file that is not memory mapped	尝试对未进行内存映射的文件执行内存映射读取。
+Invalid pixel type	无效像素类型
+Tried to read scan line outside the image file's data window	尝试读取图像文件数据窗口之外的扫描行。
+InputFile cannot handle parts of type: InputFile	无法处理以下类型的部分
+Unknown pixel data type	未知像素数据类型。
+Integer multiplication overflow	整数乘法溢出。
+Unknown compression type	未知压缩类型
+Unknown pixel type	未知像素类型。
+File output failed	文件输出失败。
+Invalid dimensions in Preview Image Attribute	预览图像属性中的无效尺寸
+Mismatch between Preview Image Attribute size and dimensions	预览图像属性大小与尺寸不匹配
+Integer addition overflow	整数加法溢出。
+Row pointers and types mismatch in count	行指针和类型在计数上不匹配
+Only 1 and 3 channel encoding is supported	仅支持 1 和 3 通道编码
+Error compressing RLE'd data	压缩 RLE 数据时出错。
+Invalid version of compressed data block	无效版本的压缩数据块
+Error uncompressing UNKNOWN data	解压未知数据时出错。
+AC data corrupt.: AC	数据损坏。
+Unknown AC Compression	未知 AC 压缩
+DC data corrupt.: DC	数据损坏。
+Error uncompressing RLE data	解压 RLE 数据时出错。
+RLE data corrupted: RLE	数据损坏
+Bad DWA compression type detected	检测到错误 DWA 压缩类型
+DWA data corrupt: DWA	数据损坏
+Unhandled compression scheme case	未处理的压缩方案情况
+Invalid size field reading stringvector attribute	读取 stringvector 属性时大小字段无效
+Invalid size field reading idmanifest attribute	读取 idmanifest 属性时大小字段无效
+Argument not in valid range	参数不在有效范围内。
+Unknown LevelMode format	未知 LevelMode 格式。
+Maximum number of tiles exceeded	超出最大平铺数
+Bad level mode getting chunk offset table size	获取块偏移表大小时级别模式错误
+File is not an image file	文件不是图像文件。
+Cannot read version	无法读取版本
+The file format version number's flag field contains unrecognized flags	文件格式版本号的标志字段包含无法识别的标志。
+Invalid chunk size	无效块大小
+Invalid scan line	无效扫描行
+Scan line	扫描行
+Unexpected part number	意外部分编号。
+Unexpected data block y coordinate	意外数据块 y 坐标。
+Unexpected data block length	意外数据块长度。
+IIF mode called with incorrect channel pattern	使用不正确通道模式调用 IIF 模式
+Failed to allocate memory for scanline buffers	无法为扫描行缓冲区分配内存
+Can't build a ScanLineInputFile from a type-mismatched part	无法从类型不匹配的部分构建 ScanLineInputFile。
+No frame buffer specified as pixel data destination	未指定帧缓冲区作为像素数据目标。
+Unexpected tile x coordinate	意外平铺 x 坐标。
+Unexpected tile y coordinate	意外平铺 y 坐标。
+Unexpected tile x level number coordinate	意外平铺 x 级别编号坐标。
+Unexpected tile y level number coordinate	意外平铺 y 级别编号坐标。
+Unexpected tile block length	意外平铺块长度。
+Can't build a TiledInputFile from a type-mismatched part	无法从类型不匹配的部分构建 TiledInputFile。
+Expected a tiled file but the file is not tiled	应为平铺文件，但文件不是平铺的。
+File is not a regular tiled image	文件不是常规平铺图像。
+TiledInputFile used for non-tiledimage part.: TiledInputFile	用于非平铺图像部分。
+Tile size too large for OpenEXR format	平铺大小对于 OpenEXR 格式过大
+Arguments not in valid range	参数不在有效范围内。
+Multipart files cannot have the tiled bit set	多部分文件不能设置平铺位
+Files must contain at least one header	文件必须包含至少一个头
+Every header in a multipart file should have a type	多部分文件中的每个头都应具有类型
+Every header in a multipart file should have a name	多部分文件中的每个头都应具有名称
+Header name	头名称
+Unknown compression method in chunk offset reconstruction	块偏移重建中的未知压缩方法
+File pointer overflow during reconstruction	重建期间文件指针溢出
+Deep data provided to CompositeDeepScanLine is missing a Z channel	提供给 CompositeDeepScanLine 的深度数据缺少 Z 通道
+Deep data provided to CompositeDeepScanLine is missing an alpha channel	提供给 CompositeDeepScanLine 的深度数据缺少 Alpha 通道
+Deep data provided to CompositeDeepScanLine has a different displayWindow to previously provided data	提供给 CompositeDeepScanLine 的深度数据具有与之前提供的数据不同的 displayWindow
+This version of the library does not support	此版本的库不支持
+Bad sampleCountTableDataSize read from chunk	从块读取的 sampleCountTableDataSize 错误
+This version of the library does not	此版本的库不
+Deep scanline data corrupt at chunk	深度扫描行数据在块处损坏
+Deep scanline sampleCount data corrupt at chunk	深度扫描行 sampleCount 数据在块处损坏
+Can't build a DeepScanLineInputFile from a type-mismatched part	无法从类型不匹配的部分构建 DeepScanLineInputFile。
+Expected a deep scanline file but the file is tiled	应为深度扫描行文件，但文件是平铺的。
+Expected a deep scanline file but the file is not a deep image	应为深度扫描行文件，但文件不是深度图像。
+Deep scanline image size	深度扫描行图像大小
+Bad type for channel	通道类型错误
+Tried to read scan line sample counts outside the image file's data window	尝试读取图像文件数据窗口之外的扫描行采样计数。
+ScanLine size too large for RleCompressor	扫描行大小对于 RleCompressor 过大
+PIZ compressed data too short: PIZ	压缩数据过短
+Bad initialisation of TileOffsets object: TileOffsets	对象初始化错误
+Invalid deep tile size	无效深度平铺大小
+Invalid tile size	无效平铺大小
+The type of sample count slice should be UINT	采样计数切片的类型应为 UINT。
+Error on writing stream!	写入流时出错！
+Stream error!	流错误！
+Not enough memory for checking the poc values	内存不足，无法检查 poc 值。
+Missing packets possible loss of data	丢失数据包，可能丢失数据
+Not enough memory to add mh marker	内存不足，无法添加 mh 标记
+Not enough memory for the SIZ marker: SIZ	标记内存不足
+Error with SIZ marker size: SIZ	标记大小错误
+Not enough memory to take in charge SIZ marker	内存不足，无法处理 SIZ 标记
+Not enough memory to write the COM marker	内存不足，无法写入 COM 标记
+Not enough memory to write COD marker	内存不足，无法写入 COD 标记
+Error writing COD marker	写入 COD 标记错误
+Error reading COD marker	读取 COD 标记错误
+Unknown Scod value in COD marker: COD	标记中的未知 Scod 值
+Unknown progression order in COD marker: COD	标记中的未知进展顺序
+Invalid multiple component transformation	无效多分量变换
+Not enough memory to write COC marker	内存不足，无法写入 COC 标记
+Error reading COC marker	读取 COC 标记错误
+Not enough memory to write QCD marker	内存不足，无法写入 QCD 标记
+Error writing QCD marker	写入 QCD 标记错误
+Error reading QCD marker	读取 QCD 标记错误
+Not enough memory to write QCC marker	内存不足，无法写入 QCC 标记
+Error reading QCC marker	读取 QCC 标记错误
+Not enough memory to write POC marker	内存不足，无法写入 POC 标记
+Error reading POC marker	读取 POC 标记错误
+Error reading CRG marker	读取 CRG 标记错误
+Error reading TLM marker	读取 TLM 标记错误
+Error reading PLM marker	读取 PLM 标记错误
+Error reading PLT marker	读取 PLT 标记错误
+Error reading PPM marker	读取 PPM 标记错误
+Not enough memory to read PPM marker	内存不足，无法读取 PPM 标记
+Not enough bytes to read Nppm	字节不足，无法读取 Nppm
+Corrupted PPM markers: PPM	标记损坏
+Error reading PPT marker	读取 PPT 标记错误
+Not enough memory to read PPT marker	内存不足，无法读取 PPT 标记
+A maximum of 10921 tile-parts are supported currently when writing TLM marker	写入 TLM 标记时当前最多支持 10921 个平铺部分
+Not enough memory to write TLM marker	内存不足，无法写入 TLM 标记
+Not enough bytes in output buffer to write SOT marker	输出缓冲区中字节不足，无法写入 SOT 标记
+Error reading SOT marker	读取 SOT 标记错误
+Not enough bytes in output buffer to write SOD marker	输出缓冲区中字节不足，无法写入 SOD 标记
+Cannot encode tile	无法编码平铺
+Cannot allocate memory	无法分配内存
+Tile part length size inconsistent with stream length	平铺部分长度大小与流长度不一致
+Not enough memory to decode tile	内存不足，无法解码平铺
+Not enough memory to add tl marker	内存不足，无法添加 tl 标记
+Error reading RGN marker	读取 RGN 标记错误
+Unknown marker	未知标记
+Stream too short	流过短
+Marker is not compliant with its position	标记与其位置不符
+Not enough memory to write MCT marker	内存不足，无法写入 MCT 标记
+Error reading MCT marker	读取 MCT 标记错误
+Cannot take in charge mct data within multiple MCT records	无法处理多个 MCT 记录中的 mct 数据
+Not enough memory to read MCT marker	内存不足，无法读取 MCT 标记
+Cannot take in charge multiple MCT markers	无法处理多个 MCT 标记
+Not enough memory to write MCC marker	内存不足，无法写入 MCC 标记
+Error reading MCC marker	读取 MCC 标记错误
+Cannot take in charge multiple data spanning	无法处理多个数据跨度
+Not enough memory to read MCC marker	内存不足，无法读取 MCC 标记
+Cannot take in charge multiple collections	无法处理多个集合
+Cannot take in charge collections other than array decorrelation	无法处理除数组去相关之外的集合
+Cannot take in charge collections with indix shuffle	无法处理带索引混洗的集合
+Cannot take in charge collections without same number of indixes	无法处理索引数量不同的集合
+Not enough memory to write MCO marker	内存不足，无法写入 MCO 标记
+Error reading MCO marker	读取 MCO 标记错误
+Cannot take in charge multiple transformation stages	无法处理多个变换阶段。
+Not enough memory to write CBD marker	内存不足，无法写入 CBD 标记
+Crror reading CBD marker	读取 CBD 标记错误
+IMF profiles require at most 3 components.: IMF	配置文件最多需要 3 个分量。
+IMF profiles require image origin to be at 0,0.: IMF	配置文件要求图像原点位于 0,0。
+IMF profiles require tile origin to be at 0,0.: IMF	配置文件要求平铺原点位于 0,0。
+IMF 2K/4K/8K single tile profiles require tile to be greater or equal to image size.: IMF 2K/4K/8K	单平铺配置文件要求平铺大于或等于图像大小。
+IMF profile require code block size to be 32x32.: IMF	配置文件要求代码块大小为 32x32。
+IMF profile require progression order to be CPRL.: IMF	配置文件要求进展顺序为 CPRL。
+IMF profile forbid POC markers.: IMF	配置文件禁止 POC 标记。
+IMF profile forbid mode switch in code block style.: IMF	配置文件禁止在代码块样式中切换模式。
+IMF 2K/4K/8K profiles require 9-7 Irreversible Transform.: IMF 2K/4K/8K	配置文件要求 9-7 不可逆变换。
+IMF 2K/4K/8K profiles require 5-3 reversible Transform.: IMF 2K/4K/8K	配置文件要求 5-3 可逆变换。
+IMF 2K/4K/8K profiles require 1 single quality layer.: IMF 2K/4K/8K	配置文件要求 1 个单一质量层。
+Please consider using only the rsiz field	请考虑仅使用 rsiz 字段
+See openjpeg.h documentation for more details	有关更多详细信息，请参阅 openjpeg.h 文档
+The desired maximum codestream size has limited	所需的最大码流大小已限制
+JPEG 2000 Scalable Digital Cinema profiles not yet supported	尚不支持 JPEG 2000 可扩展数字影院配置文件
+JPEG 2000 Long Term Storage profile not yet supported	尚不支持 JPEG 2000 长期存储配置文件
+JPEG 2000 Broadcast profiles not yet supported	尚不支持 JPEG 2000 广播配置文件
+JPEG 2000 Part-2 profile defined	已定义 JPEG 2000 Part-2 配置文件
+Profile set to NONE	配置文件设置为 NONE。
+Unsupported Part-2 extension enabled	启用了不支持的 Part-2 扩展
+Not enough memory to allocate copy of user encoding parameters matrix	内存不足，无法分配用户编码参数矩阵的副本
+Not enough memory to allocate copy of comment string	内存不足，无法分配注释字符串的副本
+Created by OpenJPEG version	由 OpenJPEG 版本创建
+Not enough memory to allocate comment string	内存不足，无法分配注释字符串
+Invalid tile width	无效平铺宽度
+Invalid tile height	无效平铺高度
+Not enough memory to allocate tile coding parameters	内存不足，无法分配平铺编码参数
+Not enough memory to allocate tile component coding parameters	内存不足，无法分配平铺分量编码参数
+Not enough memory to allocate temp buffer	内存不足，无法分配临时缓冲区
+Not enough memory to allocate encoder MCT coding matrix	内存不足，无法分配编码器 MCT 编码矩阵
+Not enough memory to allocate encoder MCT decoding matrix	内存不足，无法分配编码器 MCT 解码矩阵
+Failed to inverse encoder MCT decoding matrix	无法反转编码器 MCT 解码矩阵
+Not enough memory to allocate encoder MCT norms	内存不足，无法分配编码器 MCT 范数
+Failed to setup j2k mct encoding	无法设置 j2k mct 编码
+Number of resolutions is too high in comparison to the size of tiles	与平铺大小相比，分辨率数量过高
+Expected a SOC marker	应为 SOC 标记
+Unknown marker has been detected and generated error	检测到未知标记并生成错误。
+Invalid marker size	无效标记大小
+Not enough memory to read header	内存不足，无法读取头
+Marker handler function failed to read the marker segment	标记处理函数无法读取标记段
+Failed to merge PPM data	无法合并 PPM 数据
+Main header has been correctly decoded	主头已正确解码。
+Inconsistent marker size	标记大小不一致
+Marker size inconsistent with stream length	标记大小与流长度不一致
+Not sure how that happened	不确定那是怎么发生的。
+Failed to merge PPT data	无法合并 PPT 数据
+Failed to decode	解码失败。
+Stream does not end with EOC	流未以 EOC 结束
+Need to decode the main header before begin to decode the remaining codestream	需要在开始解码剩余码流之前解码主头。
+Error writing SPCod SPCoc element	写入 SPCod SPCoc 元素错误
+Error reading SPCod SPCoc element	读取 SPCod SPCoc 元素错误
+Invalid precinct size	无效分区大小
+Error writing SQcd SQcc element	写入 SQcd SQcc 元素错误
+Error reading SQcd or SQcc element	读取 SQcd 或 SQcc 元素错误
+Wrong flag	错误标志
+Failed to decode all used components	无法解码所有使用的分量
+Failed to decode tile 1/1	无法解码平铺 1/1
+Problem with seek function	定位函数有问题
+We need an image previously created	我们需要之前创建的图像。
+Image has less components than codestream	图像的分量少于码流。
+Resolution factor is greater than the maximum resolution in the component	分辨率因子大于分量中的最大分辨率。
+Error allocating tile component data	分配平铺分量数据错误。
+Not enough memory to encode all tiles	内存不足，无法编码所有平铺
+Size mismatch between tile data and sent data	平铺数据与发送数据之间大小不匹配。
+Failed to allocate image header	无法分配图像头。
+The given tile index does not match	给定的平铺索引不匹配。
+Not enough memory to create Tile Coder	内存不足，无法创建平铺编码器
+Incomplete channel definitions	不完整的通道定义。
+Unexpected OOM	意外 OOM。
+Need to read a PCLR box before the CMAP box	需要在 CMAP 框之前读取 PCLR 框。
+Only one CMAP box is allowed	仅允许一个 CMAP 框。
+Insufficient data for CMAP box.: CMAP	框数据不足。
+Insufficient data for CDEF box.: CDEF	框数据不足。
+Number of channel description is equal to zero in CDEF box.: CDEF	框中的通道描述数量等于零。
+Not enough memory for cielab: cielab	内存不足
+Failed to decode the codestream in the JP2 file	无法解码 JP2 文件中的码流
+Not enough memory to hold JP2 Header data	内存不足，无法保存 JP2 头数据
+Stream error while writing JP2 Header box	写入 JP2 头框时流错误
+Not enough memory to handle ftyp data	内存不足，无法处理 ftyp 数据
+Error while writing ftyp data to stream	将 ftyp 数据写入流时出错
+Failed to seek in the stream	无法在流中定位。
+Invalid number of components specified while setting up JP2 encoder	设置 JP2 编码器时指定的分量数量无效
+Not enough memory when setup the JP2 encoder	设置 JP2 编码器时内存不足
+Alpha channel specified but not enough image components for an automatic cdef box creation	指定了 Alpha 通道，但图像分量不足，无法自动创建 cdef 框。
+Not enough memory to setup the JP2 encoder	内存不足，无法设置 JP2 编码器
+Not enough memory to handle jpeg2000 file header	内存不足，无法处理 jpeg2000 文件头
+Cannot handle box of undefined sizes	无法处理未定义大小的框
+Not enough memory to handle jpeg2000 box	内存不足，无法处理 jpeg2000 框
+The signature box must be the first box in the file	签名字框必须是文件中的第一个框。
+Error with JP signature Box size: JP	签名字框大小错误
+The ftyp box must be the second box in the file.: ftyp	框必须是文件中的第二个框。
+Error with FTYP signature Box size: FTYP	签名字框大小错误
+Not enough memory with FTYP Box: FTYP	框内存不足
+The box must be the first box in the file	该框必须是文件中的第一个框。
+Stream error while reading JP2 Header box	读取 JP2 头框时流错误
+Cannot handle box of less than 8 bytes	无法处理小于 8 字节的框
+Cannot handle XL box of less than 16 bytes	无法处理小于 16 字节的 XL 框
+Box length is inconsistent	框长度不一致。
+JP2 box which are after the codestream will not be read by this function	码流之后的 JP2 框将不会被此函数读取。
+Not enough memory to add a new validation procedure	内存不足，无法添加新的验证过程
+Tile X coordinates are not supported	不支持平铺 X 坐标
+Tile Y coordinates are not supported	不支持平铺 Y 坐标
+Size of tile data exceeds system limits	平铺数据大小超出系统限制
+Not enough memory for tile resolutions	平铺分辨率内存不足
+Integer overflow	整数溢出
+Not enough memory to handle band precints	内存不足，无法处理频带分区
+Size of code block data exceeds system limits	代码块数据大小超出系统限制
+Not enough memory for current precinct codeblock element	当前分区代码块元素内存不足
+Not enough memory to create Tag-tree	内存不足，无法创建标签树
+Not enough memory to create Tag-tree nodes	内存不足，无法创建标签树节点
+Not enough memory to reinitialize the tag tree	内存不足，无法重新初始化标签树
+Cannot allocate Tier 1 handle	无法分配 Tier 1 句柄
+Unable to set t1 handle as TLS	无法将 t1 句柄设置为 TLS
+Invalid precinct	无效分区
+Not enough space for expected SOP marker	预期 SOP 标记空间不足
+Expected SOP marker	应为 SOP 标记
+Not enough space for expected EPH marker	预期 EPH 标记空间不足
+Expected EPH marker	应为 EPH 标记
+Unknown unpack function	未知解包函数
+Diffie-Hellman routines: Diffie-Hellman	例程
+PEM routines: PEM	例程
+SSL routines: SSL	例程
+BIO routines: BIO	例程
+PKCS7 routines: PKCS7	例程
+X509 V3 routines: X509 V3	例程
+PKCS12 routines: PKCS12	例程
+DSO support routines: DSO	支持例程
+OCSP routines: OCSP	例程
+BN lib: BN	库
+RSA lib: RSA	库
+DH lib: DH	库
+EVP lib: EVP	库
+BUF lib: BUF	库
+OBJ lib: OBJ	库
+PEM lib: PEM	库
+DSA lib: DSA	库
+X509 lib: X509	库
+ASN1 lib: ASN1	库
+CONF lib: CONF	库
+CRYPTO lib: CRYPTO	库
+EC lib: EC	库
+SSL lib: SSL	库
+BIO lib: BIO	库
+PKCS7 lib: PKCS7	库
+X509V3 lib: X509V3	库
+PKCS12 lib: PKCS12	库
+RAND lib: RAND	库
+DSO lib: DSO	库
+ENGINE lib: ENGINE	库
+OCSP lib: OCSP	库
+DSA part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 DSA 部分
+SHA1 part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 SHA1 部分
+Stack part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的堆栈部分
+Big Number part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的大数部分
+OpenSSL DSA method: OpenSSL DSA	方法
+ASN.1 part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 ASN.1 部分
+RAND part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 RAND 部分
+Proxy Certificate Information	代理证书信息
+Any language	任意语言
+Inherit all	继承全部
+X509v3 Name Constraints: X509v3	名称约束
+Independent	独立
+X509v3 Any Policy: X509v3	任意策略
+X509v3 Policy Mappings: X509v3	策略映射
+X509v3 Inhibit Any Policy: X509v3	禁止任意策略
+Netscape Certificate Extension: Netscape	证书扩展
+Netscape Data Type: Netscape	数据类型
+Netscape Cert Type: Netscape	证书类型
+Netscape Base Url: Netscape	基础 URL
+Netscape Revocation Url: Netscape	撤销 URL
+Netscape CA Revocation Url: Netscape CA	撤销 URL
+Netscape Renewal Url: Netscape	续订 URL
+Netscape CA Policy Url: Netscape CA	策略 URL
+Netscape SSL Server Name: Netscape SSL	服务器名称
+Netscape Comment: Netscape	注释
+Netscape Certificate Sequence: Netscape	证书序列
+X509v3 Subject Key Identifier: X509v3	主体密钥标识符
+X509v3 Key Usage: X509v3	密钥用法
+X509v3 Private Key Usage Period: X509v3	私钥使用期
+X509v3 Subject Alternative Name: X509v3	主体备用名称
+X509v3 Issuer Alternative Name: X509v3	颁发者备用名称
+X509v3 Basic Constraints: X509v3	基本约束
+X509v3 CRL Number: X509v3 CRL	编号
+X509v3 Certificate Policies: X509v3	证书策略
+X509v3 Authority Key Identifier: X509v3	机构密钥标识符
+X509v3 CRL Distribution Points: X509v3 CRL	分发点
+X509v3 Extended Key Usage: X509v3	扩展密钥用法
+TLS Web Server Authentication: TLS Web	服务器认证
+TLS Web Client Authentication: TLS Web	客户端认证
+Code Signing	代码签名
+E-mail Protection	电子邮件保护
+Time Stamping	时间戳
+Microsoft Individual Code Signing: Microsoft	个人代码签名
+Microsoft Commercial Code Signing: Microsoft	商业代码签名
+Microsoft Trust List Signing: Microsoft	信任列表签名
+Microsoft Server Gated Crypto: Microsoft	服务器网关加密
+Microsoft Encrypted File System: Microsoft	加密文件系统
+Netscape Server Gated Crypto: Netscape	服务器网关加密
+X509v3 Delta CRL Indicator: X509v3 Delta CRL	指示符
+X509v3 CRL Reason Code: X509v3 CRL	原因代码
+Invalidity Date	无效日期
+Strong Extranet ID	强外联网 ID
+Policy Qualifier CPS	策略限定符 CPS
+Policy Qualifier User Notice	策略限定符用户通知
+S/MIME Capabilities: S/MIME	能力
+Microsoft Extension Request: Microsoft	扩展请求
+Extension Request	扩展请求
+Authority Information Access	机构信息访问
+CA Issuers: CA	颁发者
+OCSP Signing: OCSP	签名
+ISO Member Body: ISO	成员机构
+ISO US Member Body: ISO	美国成员机构
+Biometric Info	生物特征信息
+IPSec End System: IPSec	终端系统
+IPSec Tunnel: IPSec	隧道
+IPSec User: IPSec	用户
+AD Time Stamping: AD	时间戳
+Basic OCSP Response	基本 OCSP 响应
+Nonce	随机数
+OCSP Nonce: OCSP	随机数
+Acceptable OCSP Responses	可接受的 OCSP 响应
+OCSP No Check: OCSP	不检查
+OCSP Archive Cutoff: OCSP	归档截止
+OCSP Service Locator: OCSP	服务定位器
+Extended OCSP Status	扩展 OCSP 状态
+Trust Root	信任根
+X500algorithms: X500	算法
+Directory	目录
+Management	管理
+Experimental	实验
+Security	安全
+Mail	邮件
+Enterprises	企业
+Domain	域
+Selected Attribute Types	选定属性类型
+Subject Information Access	主体信息访问
+X509v3 Policy Constraints: X509v3	策略约束
+X509v3 AC Targeting: X509v3 AC	目标
+X509v3 No Revocation Available: X509v3	无可用撤销
+Microsoft CSP Name: Microsoft CSP	名称
+Hold Instruction Code	保持指令代码
+Hold Instruction None	保持指令无
+Hold Instruction Call Issuer	保持指令呼叫颁发者
+Hold Instruction Reject	保持指令拒绝
+Secure Electronic Transactions	安全电子交易
+ICC or token signature: ICC	或令牌签名
+International Organizations	国际组织
+Microsoft Smartcardlogin: Microsoft	智能卡登录
+Microsoft Universal Principal Name: Microsoft	通用主体名称
+FILE pointer	文件指针
+SHA-256 part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 SHA-256 部分
+SHA-512 part of OpenSSL 0.9.8a 11 Oct 2005: OpenSSL 0.9.8a 2005	年10月11日 的 SHA-512 部分
+Unknown CPU	未知 CPU
+SetThreadGroupAffinity failed: SetThreadGroupAffinity	失败
+SetThreadIdealProcessorEx failed: SetThreadIdealProcessorEx	失败
+SetThreadAffinityMask failed: SetThreadAffinityMask	失败
+SetThreadIdealProcessor failed: SetThreadIdealProcessor	失败
+CreateThread failed: CreateThread	失败
+WaitForSingleObjects failed: WaitForSingleObjects	失败
+SetEvent failed: SetEvent	失败
+ResetEvent failed: ResetEvent	失败
+Unidentified exception	未识别异常
+Jun 3 202415:24:03: 2024	年6月3日15:24:03
+User-initiated abort has terminated this operation	用户发起的中止已终止此操作
+Step must be positive	步长必须为正
+Index out of requested size range	索引超出请求的大小范围
+Index out of allocated segment slots	索引超出已分配的段槽
+Index is not allocated	索引未分配
+Resource deadlock would occur	将发生资源死锁
+Wait on condition variable failed	等待条件变量失败
+Invalid hash load factor	无效哈希负载因子
+Blocking terminate failed	阻塞终止失败
+TBB failed to initialize task scheduler TLS: TBB	无法初始化任务调度器 TLS
+Tools support	工具支持
+Processor groups	处理器组
+Error fetching directory count	获取目录计数错误
+Error fetching directory link	获取目录链接错误
+Sanity check on directory count failed	目录计数健全性检查失败
+Error writing directory link	写入目录链接错误
+Colormap	颜色映射
+Cannot handle zero scanline size	无法处理零扫描行大小
+Cannot handle zero tile size	无法处理零平铺大小
+Cannot handle zero strip size	无法处理零带大小
+Not enough memory	内存不足
+Can not read TIFF directory count	无法读取 TIFF 目录计数
+Can not read TIFF directory	无法读取 TIFF 目录
+File too short	文件过短
+Cannot allocate strip offset and bytecount arrays	无法分配带偏移和字节计数数组
+Invalid YCbCr subsampling	无效 YCbCr 二次采样
+Computed scanline size is zero	计算的扫描行大小为零
+Tile length is zero	平铺长度为零
+Tile width is zero	平铺宽度为零
+Samples per pixel is zero	每像素采样数为零
+Computed tile row size is zero	计算的平铺行大小为零
+One of the client procedures is NULL pointer	客户端过程之一为空指针。
+Cannot read TIFF header	无法读取 TIFF 头
+Error writing TIFF header	写入 TIFF 头错误
+File opened in read-only mode	文件以只读模式打开
+Error updating TIFF header	更新 TIFF 头错误
+Error post-encoding before directory write	目录写入前编码后错误
+Error flushing data before directory write	目录写入前刷新数据错误
+Maximum TIFF file size exceeded	超出最大 TIFF 文件大小
+Cannot find SubIFD tag	无法找到 SubIFD 标签
+IO error writing directory	写入目录 IO 错误
+Attempt to write value larger than 0xFFFFFFFF in LONG array	尝试在 LONG 数组中写入大于 0xFFFFFFFF 的值。
+Attempt to write value larger than 0xFFFF in SHORT array	尝试在 SHORT 数组中写入大于 0xFFFF 的值。
+Attempt to write value larger than 0xFFFFFFFF in Classic TIFF file	尝试在 Classic TIFF 文件中写入大于 0xFFFFFFFF 的值。
+Illegal value for SubIFD tag: SubIFD	标签的非法值
+LONG8 not allowed for ClassicTIFF: ClassicTIFF	不允许 LONG8
+Negative value is illegal	负值非法
+Not-a-number value is illegal: NaN	值非法
+Negative Value for Unsigned Rational given	给定了无符号有理数的负值。
+IO error writing tag data	写入标签数据 IO 错误
+Error writing SubIFD directory link	写入 SubIFD 目录链接错误
+Memory mapped files not currently supported for this operation	此操作当前不支持内存映射文件。
+Attempt to reset field on directory not already on disk	尝试重置尚未在磁盘上的目录字段。
+Value exceeds 32bit range of output type	值超出输出类型的 32 位范围。
+Value exceeds 16bit range of output type	值超出输出类型的 16 位范围。
+Unhandled type conversion	未处理的类型转换。
+Zero strips per image	每图像零带
+Zero tiles	零平铺
+Too large Strip/Tile Offsets/ByteCounts arrays	带/平铺偏移/字节计数数组过大
+File not open for writing	文件未打开以进行写入
+Can not write tiles to a striped image	无法将平铺写入带状图像
+Can not write scanlines to a tiled image	无法将扫描行写入平铺图像
+No space for output buffer	输出缓冲区无空间
+No space to expand strip arrays	无空间扩展带数组
+Seek error	定位错误
+Cannot read	无法读取
+Cannot write	无法写入
+Color channels	颜色通道
+Out of memory for colormap copy	颜色映射副本内存不足
+No space for tile buffer	平铺缓冲区无空间
+Invalid vertical YCbCr subsampling	无效垂直 YCbCr 二次采样
+Width overflow	宽度溢出
+Integer overflow in gtStripContig: gtStripContig	中的整数溢出
+Integer overflow in gtStripSeparate: gtStripSeparate	中的整数溢出
+Invalid values for YCbCrCoefficients tag: YCbCrCoefficients	标签的值无效
+Invalid values for ReferenceBlackWhite tag: ReferenceBlackWhite	标签的值无效
+Invalid value for WhitePoint tag.: WhitePoint	标签的值无效。
+No space for B&W mapping table	黑白映射表无空间
+No space for photometric conversion table	光度转换表无空间
+No space for Palette mapping table	调色板映射表无空间
+Assuming 8-bit colormap	假设为 8 位颜色映射
+Invalid buffer size	无效缓冲区大小
+No space for strip buffer	带缓冲区无空间
+File not open for reading	文件未打开以进行读取
+Can not read tiles from a striped image	无法从带状图像读取平铺
+Can not read scanlines from a tiled image	无法从平铺图像读取扫描行
+Threshholding	阈值处理
+Matteing	遮罩
+ICC Profile: ICC	配置文件
+Adobe Photoshop Document Data Block: Adobe Photoshop	文档数据块
+Indexed	索引
+Decode	解码
+Humidity	湿度
+Satellites	卫星
+Track	轨道
+Differential	差分
+Setting up field info failed	设置字段信息失败
+Failed to allocate fields array	无法分配字段数组
+Directory has not yet been written	目录尚未写入
+Compression algorithm does not support random access	压缩算法不支持随机访问
+No space for JPEGTables: JPEGTables	无空间
+Bogus JPEGTables field	虚假 JPEGTables 字段
+Improper JPEG component count: JPEG	分量计数不正确
+Improper JPEG data precision: JPEG	数据精度不正确
+Improper JPEG sampling factors: JPEG	采样因子不正确
+Invalig horizontal/vertical sampling value	无效的水平/垂直采样值
+Strip/tile too large for JPEG	带/平铺对于 JPEG 过大
+Failed to allocate memory	无法分配内存
+Merging JPEG codec-specific tags failed	合并 JPEG 编解码器特定标签失败
+No space for JPEG state block: JPEG	状态块无空间
+Failed to allocate memory for JPEG tables	无法为 JPEG 表分配内存
+Old-style JPEG	旧式 JPEG
+CCITT Group 3: CCITT	组 3
+CCITT Group 4: CCITT	组 4
+Terminating PackBitsDecode due to lack of data	由于缺少数据，终止 PackBitsDecode。
+Premature EOL	过早 EOL
+Line length mismatch	行长不匹配
+Fractional scanlines cannot be read	无法读取分数扫描行
+Bits/sample must be 1 for Group 3/4 encoding/decoding	对于组 3/4 编码/解码，位/采样必须为 1
+No space for Group 3/4 reference line	组 3/4 参考行无空间
+Fractional scanlines cannot be written	无法写入分数扫描行
+Group 4 Options	组 4 选项:
+Group 3 Options	组 3 选项:
+Fax Data	传真数据:
+Merging common CCITT Fax codec-specific tags failed	合并通用 CCITT 传真编解码器特定标签失败
+No space for state block	状态块无空间
+Merging CCITT Fax 3 codec-specific tags failed	合并 CCITT 传真 3 编解码器特定标签失败
+Merging CCITT Fax 4 codec-specific tags failed	合并 CCITT 传真 4 编解码器特定标签失败
+Not enough	不足
+Too much	过多
+No space for LZW state block: LZW	状态块无空间
+No space for LZW code table: LZW	码表无空间
+Using code not yet in table	使用尚未在表中的代码
+No space for LZW hash table: LZW	哈希表无空间
+Merging Old JPEG codec-specific tags failed	合并旧 JPEG 编解码器特定标签失败
+No space for OJPEG state block: OJPEG	状态块无空间
+JpegQTables tag has incorrect count: JpegQTables	标签计数不正确
+JpegDcTables tag has incorrect count: JpegDcTables	标签计数不正确
+JpegAcTables tag has incorrect count: JpegAcTables	标签计数不正确
+Fractional scanline not read	未读取分数扫描行
+Subsampling tag not appropriate for this Photometric and/or SamplesPerPixel	二次采样标签不适用于此光度 and/or 每像素采样数
+Invalid subsampling values	无效二次采样值
+Incompatible vertical subsampling and image strip/tile length	不兼容的垂直二次采样和图像带/平铺长度
+Corrupt JPEG data: JPEG	数据损坏
+Corrupt DRI marker in JPEG data: JPEG	数据中的 DRI 标记损坏
+Corrupt DQT marker in JPEG data: JPEG	数据中的 DQT 标记损坏
+Corrupt DHT marker in JPEG data: JPEG	数据中的 DHT 标记损坏
+Corrupt SOF marker in JPEG data: JPEG	数据中的 SOF 标记损坏
+JPEG compressed data indicates unexpected number of samples: JPEG	压缩数据指示意外的采样数
+JPEG compressed data indicates unexpected number of bits per sample: JPEG	压缩数据指示意外的每采样位数
+JPEG compressed data indicates unexpected height: JPEG	压缩数据指示意外高度
+JPEG compressed data indicates unexpected width: JPEG	压缩数据指示意外宽度
+JPEG compressed data image width exceeds expected image width: JPEG	压缩数据图像宽度超出预期图像宽度
+JPEG compressed data indicates unexpected subsampling values: JPEG	压缩数据指示意外二次采样值
+Corrupt SOS marker in JPEG data: JPEG	数据中的 SOS 标记损坏
+Missing JPEG tables	缺少 JPEG 表
+Corrupt JpegQTables tag value: JpegQTables	标签值损坏
+Corrupt JpegDcTables tag value: JpegDcTables	标签值损坏
+Corrupt JpegAcTables tag value: JpegAcTables	标签值损坏
+Premature end of JPEG data: JPEG	数据过早结束
+Unexpected error	意外错误
+Invalid DeflateCodec value	无效 DeflateCodec 值。
+Merging Deflate codec-specific tags failed	合并 Deflate 编解码器特定标签失败
+No space for ZIP state block: ZIP	状态块无空间
+ZLib cannot deal with buffers this size: ZLib	无法处理此大小的缓冲区
+Too many input bytes provided	提供的输入字节过多
+Merging PixarLog codec-specific tags failed	合并 PixarLog 编解码器特定标签失败
+No space for PixarLog state block: PixarLog	状态块无空间
+Translation buffer too short	转换缓冲区过短
+No support for converting user data format to LogL	不支持将用户数据格式转换为 LogL
+No space for SGILog translation buffer: SGILog	转换缓冲区无空间
+SGILog compression cannot handle non-contiguous data: SGILog	压缩无法处理非连续数据
+No support for converting user data format to LogLuv	不支持将用户数据格式转换为 LogLuv
+Merging SGILog codec-specific tags failed	合并 SGILog 编解码器特定标签失败
+LZMA2 Compression Preset: LZMA2	压缩预设
+Liblzma cannot deal with buffers this size: Liblzma	无法处理此大小的缓冲区
+Merging LZMA2 codec-specific tags failed	合并 LZMA2 编解码器特定标签失败
+No space for LZMA2 state block: LZMA2	状态块无空间
+Predictor	预测器
+Merging Predictor codec-specific tags failed	合并预测器编解码器特定标签失败
+Attempt to set the number of threads in a thread pool to a negative value	尝试将线程池中的线程数设置为负值。
+Spatial order bitstream	空间顺序位流
+Frequency order bitstream	频率顺序位流
+Unsurpported image size!	不支持的图像大小！
+Image width must be at least 2 MB wide for subsampled chroma and two levels of overlap!	对于二次采样色度和两级重叠，图像宽度必须至少为 2 MB 宽！
+Alpha is not supported for this pixel format!	此像素格式不支持 Alpha！
+Float or RGBE images must be encoded with YUV 444!	浮点或 RGBE 图像必须使用 YUV 444 编码！
+Insufficient memory to init decoder	内存不足，无法初始化解码器。
+Couldn't read profile from NULL pointer	无法从空指针读取配置文件
+Duplicate tag found	发现重复标签
+Corrupted built-in profile	内置配置文件损坏。
+NULL input profiles on transform	变换时输入配置文件为空
+Wrong input color space on transform	变换时输入色彩空间错误
+Wrong output color space on transform	变换时输出色彩空间错误
+Couldn't link the profiles	无法链接配置文件
+Mutex lock failed	互斥锁锁定失败
+Mutex unlock failed	互斥锁解锁失败
+Multisegment or Inverted parametric curves cannot be written	无法写入多段或反转参数曲线
+Unsupported parametric curve	不支持的参数曲线
+LUT8 needs 256 entries on prelinearization: LUT8	在预线性化时需要 256 个条目
+LUT is not suitable to be saved as LUT8: LUT	不适合保存为 LUT8
+LUT with different samples per dimension not suitable to be saved as LUT16	每维度采样数不同的 LUT 不适合保存为 LUT16
+LUT is not suitable to be saved as LUT16: LUT	不适合保存为 LUT16
+LUT is not suitable to be saved as LutAToB: LUT	不适合保存为 LutAToB
+LUT is not suitable to be saved as LutBToA: LUT	不适合保存为 LutBToA
+Bad dictionary Name/Value	错误字典名称/值
+Couldn't create tone curve with zero segments and no table	无法创建零段且无表的色调曲线
+ColorSpace mismatch	色彩空间不匹配
+Sleep	睡眠
+Intel Hardware Cryptographic Service Provider: Intel	硬件加密服务提供程序
+TBB Scheduler: TBB	调度器
+TBB Worker Thread: TBB	工作线程
+RML Thr Monitor: RML	线程监视器
+RGB built-in: RGB	内置
+Lab identity built-in: Lab	标识内置
+XYZ identity built-in: XYZ	标识内置
+Tile top	平铺顶部
+Velocity	速度
+Roaming Licenses	漫游许可:
+Local licenses which can be checked out	可签出的本地许可:
+No license for product	产品无许可
+License is for another ISV	许可属于其他 ISV
+License has expired	许可已过期
+Wrong host for license	许可的主机错误
+Bad signature in license	许可中的签名错误
+Requested version not supported	不支持请求的版本
+Checkout request for too many licenses	签出请求的许可过多
+User/Host on excludeall list	用户/主机在全部排除列表中
+User/Host on exclude list	用户/主机在排除列表中
+User/Host not on the includeall list	用户/主机不在全部包含列表中
+User/Host not on the include list	用户/主机不在包含列表中
+Request would exceed license MAX	请求将超出许可 MAX
+Unexpected response from server	来自服务器的意外响应
+Communications error with license server	与许可服务器的通信错误
+License server does not support this product	许可服务器不支持此产品
+No handle supplied to call	未向调用提供句柄
+Server closed connection	服务器关闭了连接
+No heartbeat response received	未收到心跳响应
+All licenses in use	所有许可正在使用中
+License timed out by server	许可被服务器超时
+In queue for license	在许可队列中
+License syntax error	许可语法错误
+Roam time exceeds maximum/expiration	漫游时间超出最大/到期时间
+Server does not know this handle	服务器不知道此句柄
+User/Host on Roam exclude list	用户/主机在漫游排除列表中
+User/Host not on Roam include list	用户/主机不在漫游包含列表中
+Too many licenses Roaming now	当前漫游许可过多
+License expires before roam period ends	许可在漫游期结束前到期
+Roam file data error	漫游文件数据错误
+Unlicensed platform	未许可平台
+Application from unlicensed timezone	来自未许可时区的应用程序
+License start date in the future	许可开始日期在未来
+Over soft license limit	超出软许可限制
+System clock has been set back	系统时钟已被调回
+Roaming not permitted on failover servers	故障转移服务器上不允许漫游
+Application is inactive	应用程序未激活
+Not on the named user list	不在具名用户列表中
+Uncounted license on Terminal Server is disabled	终端服务器上的不计费许可已禁用
+Uncounted license on Virtual Machine is disabled	虚拟机上的不计费许可已禁用
+Portable hostid removed	便携式主机 ID 已移除
+Demo license has expired	演示许可已过期
+Server lost it's transferred license	服务器丢失了其转移的许可
+Incorrect password for license	许可密码不正确
+Metered license has no server hostid	计量许可没有服务器主机 ID
+Insufficient count for metered license	计量许可的计数不足
+Roaming not allowed on servers with transient hostids	具有临时主机 ID 的服务器上不允许漫游
+Cannot re-connect to license server	无法重新连接到许可服务器
+This license not allowed to roam	此许可不允许漫游
+Server too old for this operation	服务器太旧，无法执行此操作
+Server rejected client	服务器拒绝了客户端
+Requested option not present	请求的选项不存在
+Dynamic reservation not found on reclaim	回收时未找到动态预留
+Local roam file already exists	本地漫游文件已存在
+Invalid extend code for roam extend	漫游扩展的扩展代码无效
+No roaming license to extend	无可扩展的漫游许可
+Nested aliases detected	检测到嵌套别名
+User not on personal license user list	用户不在个人许可用户列表中
+Incorrect password for Personal license	个人许可密码不正确
+Personal license already in use	个人许可已在使用中
+Checkout Failed	签出失败
+License isn't a temporary license	许可不是临时许可
+No server to return temp license to	没有可归还临时许可的服务器
+Can't read license data	无法读取许可数据
+Write error to network	网络写入错误
+Read error from network	网络读取错误
+Unexpected response	意外响应
+HELLO message for wrong server	错误服务器的 HELLO 消息
+Private key error	私钥错误
+Error signing license	签署许可错误
+Internal Error	内部错误
+Connection refused at server	服务器拒绝连接
+No server in license file	许可文件中无服务器
+Bad communications handshake	通信握手错误
+Can't get ethernet address	无法获取以太网地址
+Public key error	公钥错误
+License Authentication failed	许可认证失败
+Cannot write temporary license file	无法写入临时许可文件
+No reportlog on this server	此服务器上无报告日志
+ISV-defined hostid already registered: ISV	定义的主机 ID 已注册
+Bad parameter passed to RLM function	传递给 RLM 函数的参数错误
+Roam data write error	漫游数据写入错误
+Roam data read error	漫游数据读取错误
+Heartbeat handler already installed	心跳处理程序已安装
+Cannot create lockfile	无法创建锁文件
+Cannot open lockfile	无法打开锁文件
+Cannot set lock on lockfile	无法在锁文件上设置锁
+Bad or missing or expired RLM license: RLM	许可错误、缺失或过期
+Bad hostname for network connect	网络连接的主机名错误
+Cannot connect to specified URL	无法连接到指定的 URL
+Operation not allowed on server	服务器上不允许操作
+Bad HTTP transaction with activation server	与激活服务器的 HTTP 事务错误
+Demo activation file already exists	演示激活文件已存在
+Demo activation file write error	演示激活文件写入错误
+RLM not licensed on this platform	此平台上未许可 RLM
+RLM eval expired: RLM	评估已过期
+Client rejected server	客户端拒绝了服务器
+Unlicensed RLM component	未许可的 RLM 组件
+Activation server version too old	激活服务器版本过旧
+Invalid license line in license file	许可文件中的许可行无效
+Invalid hostid on SERVER line: SERVER	行上的主机 ID 无效
+No rehostable hostid top-level dir	无可重宿主主机 ID 顶级目录
+Cannot read rehostable hostid	无法读取可重宿主主机 ID
+Cannot delete rehostable hostid	无法删除可重宿主主机 ID
+Cannot create rehostable hostid	无法创建可重宿主主机 ID
+Rehostable top-level directory exists	可重宿主顶级目录已存在
+Rehostable hostid exists	可重宿主主机 ID 已存在
+No fulfillments to revoke	无可撤销的履行
+Meter file read error	计量文件读取错误
+Meter file write error	计量文件写入错误
+Invalid meter increment parameter	无效计量增量参数
+Counter not found for meter increment	未找到计量增量的计数器
+Activation Unlicensed	激活未许可
+Activation Pro Unlicensed	激活专业版未许可
+Counted license requires server	计数许可需要服务器
+REPLACE license requires start/issued date: REPLACE	许可需要开始/签发日期
+METERED licenses cannot be UPGRADED	计量许可无法升级
+Disconnected client data can't be found	无法找到断开连接的客户端数据
+Operation not allowed on disconnected handle	断开连接的句柄上不允许操作
+No response from broadcast	广播无响应
+Broadcast response didn't include hostname	广播响应未包含主机名
+License from server not authentic	来自服务器的许可不真实
+No license returned from server	服务器未返回许可
+Client Cache data write error	客户端缓存数据写入错误
+Client Cache data read error	客户端缓存数据读取错误
+License from server has keywords I don't understand	来自服务器的许可包含我不理解的关键词
+Cannot open MySQL database	无法打开 MySQL 数据库
+Command-line utilities only allowed on server host	命令行实用程序仅允许在服务器主机上使用
+Server timeout on read	服务器读取超时
+Duplicate product name for disconnected transfer	断开连接的传输的产品名称重复
+Bad or missing login credentials	登录凭据错误或缺失
+Function not supported with web services: Web	服务不支持该功能
+Function not available	功能不可用
+Returned JSON message from RLMCloud too large	从 RLMCloud 返回的 JSON 消息过大
+License Server did not return a license	许可服务器未返回许可
+Temporary licenses come from RLMCloud servers only	临时许可仅来自 RLMCloud 服务器
+License is not a temporary license	许可不是临时许可
+No license supplied to call	未向调用提供许可
+Local license can't be converted to temp license	本地许可无法转换为临时许可
+Actpro HTTPS support not available: Actpro HTTPS	支持不可用
+No returned data from HTTPS: HTTPS	无返回数据
+Wrong host	主机错误
+Translated binaries not supported	不支持转换的二进制文件
+RLM temp directory can't be created	无法创建 RLM 临时目录
+RLM Teams Unlicensed: RLM Teams	未许可
+Comm package error	通信包错误
+New client connection	新客户端连接
+EOF on channel	通道上 EOF
+Cannot connect to server	无法连接到服务器
+Read interrupted	读取中断
+Cannot bind socket	无法绑定套接字
+Not enough data available	可用数据不足
+Too many error retries in comm pkg	通信包中错误重试过多
+Invalid request	无效请求
+Process can create no more file descriptors	进程无法创建更多文件描述符
+Cannot find hostname in network database	无法在网络数据库中找到主机名
+HTTP message received	收到 HTTP 消息
+CURL error sending request	发送请求时 CURL 错误
+Missing or bad signature for revoke	撤销的签名缺失或错误
+No activation key supplied	未提供激活密钥
+No product definition	无产品定义
+Activation key already used	激活密钥已使用
+Bad HTTP transaction: HTTP	事务错误
+Can't read Activation database	无法读取激活数据库
+Activation key expired	激活密钥已过期
+Bad or missing license generator settings	许可生成器设置错误或缺失
+Activation key not found in database	在数据库中未找到激活密钥
+No proxy authentication credentials supplied	未提供代理认证凭据
+Proxy authentication failed	代理认证失败
+Activation supports only BASIC authentication	激活仅支持 BASIC 认证
+Activation license generator unlicensed	激活许可生成器未许可
+Activtion Database read error	激活数据库读取错误
+Bad parameter passed to activation generator	传递给激活生成器的参数错误
+Unsupported command to license generator	向许可生成器发送了不支持的命令
+Activation count not returned after license expiration	许可到期后未返回激活计数
+Activation key disabled	激活密钥已禁用
+Activation Key not fulfilled on this hostid	激活密钥未在此主机 ID 上履行
+Activation Key revoked on this hostid	激活密钥已在此主机 ID 上撤销
+No fulfillments to remove	无可移除的履行
+Generated license too long for buffer	生成的许可对于缓冲区过长
+Rehostable hostids not supported for this product	此产品不支持可重宿主主机 ID
+License Generator not found at this URL	此 URL 处未找到许可生成器
+RLM Cloud can't write fulfillment data: RLM Cloud	无法写入履行数据
+RLM Cloud Portal can't write fulfillment: RLM Cloud Portal	无法写入履行
+Request for more licenses than remain on key	请求的许可多于密钥上剩余的许可
+Bad license type for subscription key	订阅密钥的许可类型错误
+Contact information supplied is incomplete	提供的联系信息不完整
+Cannot write entitlement fulfillment table	无法写入授权履行表
+RLM Teams Entitlement expired: RLM Teams	授权已过期
+RLM Teams product definition expired: RLM Teams	产品定义已过期
+RLM Teams product version not supported	不支持 RLM Teams 产品版本
+No RLM Teams fulfillment for this host	此主机无 RLM Teams 履行
+Bad or missing settings file	设置文件错误或缺失
+Too much data in rehost hostid	重宿主主机 ID 中数据过多
+Can't open roam file	无法打开漫游文件
+Roam data length too long	漫游数据长度过长
+Roam data length mismatch	漫游数据长度不匹配
+Auth product length bad	认证产品长度错误
+Lic product length bad	许可产品长度错误
+Auth ver length bad	认证版本长度错误
+Lic ver length bad	许可版本长度错误
+Exp length bad	过期长度错误
+Bad file type requested from server	从服务器请求的文件类型错误
+Server has no options data	服务器无选项数据
+Server cannot write options data	服务器无法写入选项数据
+Incomplete file data	文件数据不完整
+Server cannot retrieve debug log	服务器无法检索调试日志
+Server cannot find named user list	服务器无法找到具名用户列表
+Server cannot write named user list	服务器无法写入具名用户列表
+Server cannot add named user	服务器无法添加具名用户
+Too soon to remove named user	移除具名用户为时过早
+Named user already on list	具名用户已在列表中
+Group not found for add	未找到要添加的组
+Named user has license checked out	具名用户已签出许可
+Can't find named user	无法找到具名用户
+Can't write xfer file	无法写入传输文件
+Server cannot add xfer description	服务器无法添加传输描述
+Can't find xfer name	无法找到传输名称
+No xfer descriptions	无传输描述
+Bad message error number	错误消息错误编号
+This error usually means that	此错误通常意味着:
+Unknown RLM error	未知 RLM 错误
+NO HANDLE	无句柄
+CLONE error	克隆错误
+TOO MANY ERRORS	错误过多
+RLM Activation Diagnostics at: RLM	激活诊断位于
+Digest	摘要
+Alias Definition	别名定义
+Floating	浮动
+Uncounted	不计费
+Single	单个
+Token Definition	令牌定义
+Metered	计量
+RLM DEBUG for all products	所有产品的 RLM DEBUG
+In	在
+No matching products found in license file	在许可文件中未找到匹配产品
+Cannot contact license server	无法联系许可服务器
+Server	服务器
+RLM hostid list:: RLM	主机 ID 列表:
+License files	许可文件:
+Invalid expiration date	无效到期日期
+Illegal character in ISV name: ISV	名称中的非法字符
+Illegal character in product name	产品名称中的非法字符
+Illegal character in from-version string	起始版本字符串中的非法字符
+Illegal character in version string	版本字符串中的非法字符
+Illegal character in expiration date	到期日期中的非法字符
+Illegal character in license count	许可计数中的非法字符
+Count field must be a positive integer	计数字段必须为正整数
+UPGRADE licenses cannot contain TOKEN/ALIAS definitions: UPGRADE	许可不能包含 TOKEN/ALIAS 定义
+Cannot UPGRADE Named User licenses	无法升级具名用户许可
+Illegal character in Customer name	客户名称中的非法字符
+Customer name too long	客户名称过长
+ISV name too long: ISV	名称过长
+Only one HOST line allowed per license file	每个许可文件仅允许一个 HOST 行
+URL too long: URL	过长
+Named user count must be an integer	具名用户计数必须为整数
+Named user min hours must be an integer	具名用户最小小时数必须为整数
+Max share	最大共享
+Named user license must be counted	具名用户许可必须计数
+Cannot bind socket to address	无法将套接字绑定到地址
+Out of descriptors	描述符不足
+Bad error number	错误编号错误
+GetDefaultProxyConfiguration worked.: GetDefaultProxyConfiguration	成功。
+No proxy from GetDefaultProxyConfiguration: GetDefaultProxyConfiguration	无代理
+No proxy from GetProxyForUrl: GetProxyForUrl	无代理
+Microsoft Loopback Adapter: Microsoft	环回适配器
+No Communications Handle	无通信句柄
+EOF on communications	通信上 EOF
+Timeout on Communications	通信超时
+Buffer too large for write	缓冲区对于写入过大
+Cannot clone communications handle	无法克隆通信句柄
+Perceptual	感知
+Relative colorimetric	相对比色
+Absolute colorimetric	绝对比色
+Perceptual preserving black ink	感知保留黑墨
+Relative colorimetric preserving black ink	相对比色保留黑墨
+Saturation preserving black ink	饱和度保留黑墨
+Perceptual preserving black plane	感知保留黑版
+Relative colorimetric preserving black plane	相对比色保留黑版
+Saturation preserving black plane	饱和度保留黑版

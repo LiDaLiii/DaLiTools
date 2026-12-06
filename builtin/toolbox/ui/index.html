@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>工具箱</title>
+  <link rel="stylesheet" href="/design/tokens.css">
+  <link rel="stylesheet" href="/design/components.css">
+  <script src="/design/pagerail.js"></script>
+  <script src="/design/sidebar.js"></script>
+  <script src="/design/uiscale.js"></script>
+<script src="/design/shellnav.js"></script>
+  <script src="/design/switch.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100%; overflow: hidden;
+           background: var(--bg-base); color: var(--text);
+           font: var(--fs-13)/1.5 var(--font-ui); }
+    .app { display: flex; height: 100%; }
+    .main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    .main-scroll { flex: 1 1 auto; min-height: 0; overflow: auto;
+                   padding: var(--sp-4); scrollbar-gutter: stable; }
+    .pg-title { margin: 0 0 var(--sp-3); font-size: var(--fs-16);
+                font-weight: 600; line-height: 1.4; }
+
+    /* 拖放区：一层虚线框卡片，不铺渐变 */
+    .drop { display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: var(--sp-1);
+            padding: var(--sp-5) var(--sp-4);
+            border: 1px dashed var(--line-strong);
+            border-radius: var(--r-2); background: var(--bg-layer);
+            cursor: pointer; transition: border-color var(--t-fast) var(--ease); }
+    .drop:hover, .drop.is-over { border-color: var(--accent-line); }
+    .drop.is-over { background: var(--bg-active); }
+    .drop-t { font-size: var(--fs-14); }
+    .drop-s { font-size: var(--fs-11); color: var(--text-3); }
+
+    /* 格式 + 质量栏：常驻在拖放区下面 */
+    .fmtbar { display: flex; flex-wrap: wrap; align-items: center;
+              gap: var(--sp-2); margin-top: var(--sp-3);
+              padding: var(--sp-2) var(--sp-3);
+              border: 1px solid var(--line); border-radius: var(--r-2);
+              background: var(--bg-layer); }
+    .fmt-label { flex: 0 0 auto; color: var(--text-2); }
+    .spacer { flex: 1 1 auto; }
+    .note { font-size: var(--fs-11); color: var(--text-3); }
+
+    /* 转前左 / 转后右 两栏：只摆文件 */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3);
+            align-items: start; margin-top: var(--sp-3); }
+    .col { min-width: 0; }
+    .col-hd { display: flex; align-items: center; gap: var(--sp-2);
+              margin-bottom: var(--sp-2); font-size: var(--fs-13);
+              font-weight: 600; }
+    .col-hd .btn { margin-left: auto; }
+
+    /* 文件行 */
+    .frow { display: flex; align-items: center; gap: var(--sp-2);
+            min-height: 32px; padding: var(--sp-1) var(--sp-2); }
+    .frow-name { flex: 1 1 auto; min-width: 0; overflow: hidden;
+                 text-overflow: ellipsis; white-space: nowrap; }
+    .frow-size { flex: none; color: var(--text-3); font-size: var(--fs-11);
+                 font-variant-numeric: tabular-nums; }
+    .frow-st { flex: none; max-width: 45%; color: var(--text-3); font-size: var(--fs-11);
+               font-variant-numeric: tabular-nums; white-space: nowrap;
+               overflow: hidden; text-overflow: ellipsis; }
+    .frow-st.fail { color: var(--danger); }
+    .frow-st.run { color: var(--accent-raw); }
+    .frow-x { flex: none; border: 0; background: none; color: var(--text-3);
+              cursor: pointer; font: var(--fs-13)/1 var(--font-ui);
+              padding: var(--sp-1) var(--sp-1); }
+    .frow-x:hover { color: var(--danger); }
+    body.is-running .frow-x { visibility: hidden; pointer-events: none; }
+
+    .foot { flex: none; padding: var(--sp-3) var(--sp-4);
+            border-top: 1px solid var(--line); background: var(--bg-base); }
+    .actrow { display: flex; align-items: center; gap: var(--sp-2); }
+
+    /* 进度 */
+    .prog { display: flex; align-items: center; gap: var(--sp-2);
+            margin-top: var(--sp-2); }
+    .prog-bar { flex: 1 1 auto; height: 4px; border-radius: var(--r-full);
+                background: var(--bg-active); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0; background: var(--accent-raw);
+                 transition: width var(--t-fast) var(--ease); }
+    .prog-txt { flex: none; font-size: var(--fs-11); color: var(--text-3);
+                font-variant-numeric: tabular-nums; min-width: 48px;
+                text-align: right; }
+
+    /* 转后（右侧） */
+    .hist-row { display: flex; align-items: center; gap: var(--sp-2);
+                min-height: 28px; padding: var(--sp-1) var(--sp-2);
+                font-size: var(--fs-12); color: var(--text-2); }
+    .hist-row.is-fail { color: var(--danger); }
+    .hist-what { flex: 1 1 auto; min-width: 0; overflow: hidden;
+                 text-overflow: ellipsis; white-space: nowrap; }
+    .empty { padding: var(--sp-3) var(--sp-2); font-size: var(--fs-12);
+             color: var(--text-3); }
+
+    .toast { position: fixed; left: 50%; bottom: var(--sp-5);
+             transform: translateX(-50%); z-index: var(--z-toast);
+             max-width: 80%; padding: var(--sp-2) var(--sp-3);
+             background: var(--bg-raised); border: 1px solid var(--line);
+             border-radius: var(--r-1); box-shadow: var(--shadow-pop);
+             font-size: var(--fs-12); opacity: 0;
+             pointer-events: none;
+             transition: opacity var(--t-fast) var(--ease); }
+    .toast.is-on { opacity: 1; }
+    [hidden] { display: none !important; }
+
+    /* 两个视图的切换容器（格式转换 / 记事录） */
+    .view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .view[hidden] { display: none !important; }
+
+    /* 记事录（M-299，照 Memos 的做法）：顶部搜索 + 一句话输入 + 时间线 */
+    .memo-bar { display: flex; gap: var(--sp-2); align-items: center; }
+    .memo-bar .input { flex: 1 1 auto; min-width: 0; }
+
+    /* 日历筛选：一个图标收着，点开才出面板（M-300，照 Memos 的样子） */
+    .mcal-wrap { position: relative; flex: none; }
+    .mcal-panel { position: absolute; top: calc(100% + var(--sp-2)); left: 0;
+                  width: calc(280px * var(--ui-scale)); padding: var(--sp-3); z-index: var(--z-menu);
+                  border: 1px solid var(--line); border-radius: var(--r-2);
+                  background: var(--bg-raised); box-shadow: var(--shadow-pop); }
+    .mcal-hd { display: flex; align-items: center; gap: var(--sp-2);
+               font-size: var(--fs-13); font-weight: 600; }
+    .mcal-nav { border: 0; background: none; color: var(--text-2); cursor: pointer;
+                font: var(--fs-13)/1 var(--font-ui); padding: var(--sp-1) var(--sp-2); }
+    .mcal-nav:hover { color: var(--accent-raw); }
+    .mcal-grid { display: grid; grid-template-columns: repeat(7, 1fr);
+                 gap: var(--sp-1); margin-top: var(--sp-2); }
+    .mcal-wd { text-align: center; font-size: var(--fs-11); color: var(--text-3);
+               padding: var(--sp-1) 0; }
+    .mcal-day { aspect-ratio: 1; border: 1px solid transparent; border-radius: var(--r-1);
+                background: none; color: var(--text); cursor: pointer;
+                font: var(--fs-12)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+    .mcal-day:hover { background: var(--bg-active); }
+    .mcal-day.is-out { color: var(--text-3); opacity: .5; }
+    .mcal-day.is-today { border-color: var(--accent-line); }
+    .mcal-day.is-in { background: var(--accent-soft); border-radius: 0; }
+    .mcal-day.is-edge { background: var(--accent); color: var(--bg-layer); }
+    .mcal-foot { display: flex; align-items: center; gap: var(--sp-2);
+                 margin-top: var(--sp-2); padding-top: var(--sp-2);
+                 border-top: 1px solid var(--line); }
+    .mcal-range { flex: 1 1 auto; font-size: var(--fs-11); color: var(--text-2); }
+    .mcal-clear { border: 0; background: none; color: var(--accent-raw); cursor: pointer;
+                  font: var(--fs-11)/1 var(--font-ui); padding: var(--sp-1); }
+    .mtags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); }
+    .mchip { border: 1px solid var(--line); background: var(--bg-layer);
+             color: var(--text-2); border-radius: var(--r-full);
+             padding: var(--sp-1) var(--sp-2); font-size: var(--fs-11); cursor: pointer; }
+    .mchip.is-on { border-color: var(--accent-line); color: var(--accent-raw); }
+    .composer { margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-3);
+                border: 1px solid var(--line); border-radius: var(--r-2);
+                background: var(--bg-layer); }
+    .composer:focus-within { border-color: var(--accent-line); }
+    .mnew { display: block; width: 100%; min-height: 104px; resize: vertical;
+            border: 0; background: none; color: var(--text); padding: 0;
+            font: var(--fs-13)/1.6 var(--font-ui); }
+    .mnew:focus { outline: none; }
+    .composer-row { display: flex; align-items: center; gap: var(--sp-2);
+                    margin-top: var(--sp-1); }
+    .mlist { display: flex; flex-direction: column; gap: var(--sp-2);
+             margin-top: var(--sp-3); }
+    .mcard { padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line);
+             border-radius: var(--r-2); background: var(--bg-layer); }
+    .mcard.is-pinned { border-color: var(--accent-line); }
+    .mcard.is-archived { opacity: .72; }
+    .mcard-hd { display: flex; align-items: center; gap: var(--sp-1);
+                font-size: var(--fs-11); color: var(--text-3); }
+    .mtime { font-variant-numeric: tabular-nums; flex: none; }
+    .mic { border: 0; background: none; color: var(--text-3); cursor: pointer;
+           font: var(--fs-11)/1 var(--font-ui); padding: var(--sp-1); }
+    .mic:hover { color: var(--text); }
+    .mic.is-on { color: var(--accent-raw); }
+    .mbody { margin-top: var(--sp-1); font-size: var(--fs-13); line-height: 1.65;
+             overflow-wrap: anywhere; }
+    .mbody p { margin: 0 0 var(--sp-1); }
+    .mbody h1, .mbody h2, .mbody h3 { margin: var(--sp-2) 0 var(--sp-1);
+             font-size: var(--fs-13); font-weight: 600; }
+    .mbody ul, .mbody ol { margin: 0 0 var(--sp-1); padding-left: 1.4em; }
+    .mbody blockquote { margin: 0 0 var(--sp-1); padding-left: var(--sp-2);
+             border-left: 2px solid var(--line-strong); color: var(--text-2); }
+    .mbody code { padding: 0 var(--sp-1); border-radius: var(--r-1);
+             background: var(--bg-active); font-size: var(--fs-12); }
+    .mbody pre { margin: 0 0 var(--sp-1); padding: var(--sp-2); overflow: auto;
+             border-radius: var(--r-1); background: var(--bg-active); }
+    .mbody pre code { background: none; padding: 0; }
+    .mbody a { color: var(--accent-raw); }
+    .mbody hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-2) 0; }
+    .mbody table { border-collapse: collapse; margin: 0 0 var(--sp-1); }
+    .mbody th, .mbody td { border: 1px solid var(--line); padding: var(--sp-1) var(--sp-2);
+             text-align: left; }
+    .mbody mark.mhit { background: var(--accent-soft); color: var(--text);
+             border-radius: var(--r-1); }
+    .mbody .mtag { color: var(--accent-raw); }
+    .mimg { display: block; max-width: 100%; max-height: 260px;
+            border-radius: var(--r-1); border: 1px solid var(--line);
+            margin-top: var(--sp-1); }
+    .mta { display: block; width: 100%; min-height: 96px; resize: vertical;
+           margin-top: var(--sp-1); padding: var(--sp-2);
+           background: var(--bg-base); color: var(--text);
+           border: 1px solid var(--line); border-radius: var(--r-1);
+           font: var(--fs-13)/1.6 var(--font-ui); }
+    .mta:focus { outline: none; border-color: var(--accent-line); }
+    .mrow-btns { display: flex; gap: var(--sp-1); margin-top: var(--sp-1); }
+    .mhist { margin-top: var(--sp-2); padding-top: var(--sp-2);
+             border-top: 1px dashed var(--line); }
+    .mhist-row { font-size: var(--fs-11); color: var(--text-3); }
+    .mhist-txt { margin: var(--sp-1) 0 var(--sp-2); padding: var(--sp-2);
+                 border-radius: var(--r-1); background: var(--bg-base);
+                 font-size: var(--fs-12); white-space: pre-wrap;
+                 max-height: 220px; overflow: auto; }
+
+    /* M-303：内容宽度上限（全站 --content-max 一处说了算，同音乐模块） */
+    .mwrap { width: 100%; max-width: var(--content-max); margin-inline: auto; }
+
+    /* 卡片右上「⋯」弹出的菜单 */
+    .mmenu { position: fixed; z-index: var(--z-menu); min-width: 96px;
+             padding: var(--sp-1); border: 1px solid var(--line);
+             border-radius: var(--r-2); background: var(--bg-raised);
+             box-shadow: var(--shadow-pop); display: flex; flex-direction: column; }
+    .mmenu button { border: 0; background: none; text-align: left; cursor: pointer;
+             color: var(--text); font: var(--fs-13)/1 var(--font-ui);
+             padding: var(--sp-2) var(--sp-3); border-radius: var(--r-1); }
+    .mmenu button:hover { background: var(--bg-active); }
+    .mmenu button.is-danger { color: var(--danger); }
+
+    /* 确认气泡：遮罩 + 居中小卡片，替代系统 confirm */
+    .mdlg-mask { position: fixed; inset: 0; z-index: var(--z-overlay);
+             background: var(--bg-scrim); display: flex;
+             align-items: center; justify-content: center; }
+    .mdlg { width: 320px; max-width: calc(100vw - var(--sp-6));
+             padding: var(--sp-4); border: 1px solid var(--line);
+             border-radius: var(--r-2); background: var(--bg-raised);
+             box-shadow: var(--shadow-pop); }
+    .mdlg-msg { font-size: var(--fs-13); }
+    .mdlg-row { display: flex; justify-content: flex-end; gap: var(--sp-2);
+             margin-top: var(--sp-3); }
+
+    /* 任务清单勾选框（- [ ] / - [x]） */
+    .mtasks { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .mtask { display: flex; align-items: flex-start; gap: var(--sp-2);
+             cursor: pointer; }
+    .mtask input { flex: none; margin: var(--sp-1) 0 0; accent-color: var(--accent-raw);
+                   /* ui-lint-ignore 往下 4px 勾选框才和 13px/1.65 首行文字居中对齐 */ }
+    .mtask.is-done .mtask-txt { color: var(--text-3);
+             text-decoration: line-through; }
+
+    /* M-303 输入增强：#标签高亮层（文字盖在 textarea 上的镜面） */
+    .meditor { position: relative; }
+    .meditor .mnew { color: transparent; caret-color: var(--text);
+             position: relative; z-index: 1; }
+    .meditor .mnew::placeholder { color: var(--text-3); }
+    .mhl { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+           color: var(--text); white-space: pre-wrap; word-break: normal;
+           overflow-wrap: break-word;
+           font: var(--fs-13)/1.6 var(--font-ui); }
+    .mhl .mtag { color: var(--accent-raw); }
+
+    /* M-303 输入增强：「/」功能菜单与 # 标签候选弹层 */
+    .mpop { position: fixed; z-index: var(--z-menu); min-width: 128px;
+            padding: var(--sp-1); border: 1px solid var(--line);
+            border-radius: var(--r-2); background: var(--bg-raised);
+            box-shadow: var(--shadow-pop); display: flex; flex-direction: column; }
+    .mpop button { border: 0; background: none; text-align: left; cursor: pointer;
+            color: var(--text); font: var(--fs-13)/1 var(--font-ui);
+            padding: var(--sp-2) var(--sp-3); border-radius: var(--r-1); }
+    .mpop button:hover, .mpop button.is-sel { background: var(--bg-active); }
+    .mpop .mtag { color: var(--accent-raw); }
+    /* M-541 翻译段：OCR / 读取 / 词库 三段压成一页，上下滚，不分页签 */
+    .tr-sec + .tr-sec { margin-top: var(--sp-5); padding-top: var(--sp-4);
+            border-top: 1px solid var(--line); }
+    .tr-h { display: flex; align-items: center; gap: var(--sp-2);
+            margin: 0 0 var(--sp-1); font-size: var(--fs-15); font-weight: 600; }
+    .tr-s { margin: 0 0 var(--sp-3); color: var(--text-3);
+            font-size: var(--fs-12); line-height: 1.6; }
+    .tr-state { margin-left: auto; display: flex; align-items: center; gap: var(--sp-1);
+            color: var(--text-3); font-size: var(--fs-12); font-weight: 400; }
+    .tr-dot { width: var(--sp-2); height: var(--sp-2); border-radius: var(--r-full);
+            background: var(--text-3); flex: none; }
+    .tr-dot[data-state="ok"] { background: var(--success); }
+    .tr-note { margin: var(--sp-2) 0 0; color: var(--text-3);
+            font-size: var(--fs-12); line-height: 1.6; }
+    .dict-list { max-height: 240px; overflow-y: auto; overscroll-behavior: contain;
+            display: flex; flex-direction: column; background: var(--bg-layer);
+            border-radius: var(--r-2); padding: var(--sp-1) 0; }
+    .dict-list:empty { display: none; }
+  </style>
+</head>
+<body class="mod-body">
+<div class="app">
+  <aside class="mod-side">
+    <div class="mod-side-scroll">
+      <nav class="nav">
+        <button class="nav-item is-current" type="button" id="navConv">
+          <svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+          <span class="nav-item-name">格式转换</span>
+        </button>
+        <button class="nav-item" type="button" id="navNotes">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg>
+          <span class="nav-item-name">记事录</span>
+        </button>
+        <button class="nav-item" type="button" id="navTrans">
+          <svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 5v2c0 3-2 5-4.5 6M5 9c.5 2 2 3.5 4.5 4.5M12 19l3.5-8 3.5 8M13.4 16h4.2"/></svg>
+          <span class="nav-item-name">翻译</span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="viewConv" class="view">
+    <div class="main-scroll">
+      <h1 class="pg-title">格式转换</h1>
+
+      <div id="drop" class="drop" role="button" tabindex="0"
+           aria-label="选择或拖入要转换的文件">
+        <div class="drop-t">把文件拖进来，或点这里选择</div>
+        <div class="drop-s">图片 png / jpg / webp / gif / bmp / avif　音频 mp3 / wav / ogg / flac / m4a　视频 mp4 / webm / mkv / mov</div>
+        <input id="pick" type="file" multiple hidden>
+      </div>
+
+      <div id="fmts" class="fmtbar" hidden></div>
+
+      <div class="cols">
+        <section class="col">
+          <div class="col-hd">转前</div>
+          <div id="files" class="list-block" hidden></div>
+          <div id="filesEmpty" class="empty">还没有文件</div>
+        </section>
+
+        <section class="col">
+          <div class="col-hd">转后
+            <button id="histClear" class="btn" type="button">清空</button>
+          </div>
+          <div id="histList" class="list-block" hidden></div>
+          <div id="histEmpty" class="empty">转换完成的文件会出现在这里</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="actrow">
+        <button id="saveBtn" class="btn" type="button">选择保存位置</button>
+        <span id="saveNote" class="note">没选就存到浏览器下载</span>
+        <button id="cancelBtn" class="btn" type="button" hidden>取消</button>
+        <button id="goBtn" class="btn primary" type="button">开始转换</button>
+      </div>
+
+      <div id="prog" class="prog" hidden>
+        <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+        <span id="progTxt" class="prog-txt"></span>
+      </div>
+    </div>
+    </div><!-- /viewConv -->
+
+    <div id="viewNotes" class="view" hidden>
+      <div class="main-scroll">
+        <div class="mwrap">
+        <div class="memo-bar">
+          <div class="mcal-wrap">
+            <button id="mcalBtn" class="icon-btn is-md" type="button"
+                    title="按日期筛选" aria-label="按日期筛选">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM8 3v5M16 3v5M4 10h16"/></svg>
+            </button>
+            <div id="mcalPanel" class="mcal-panel" hidden>
+              <div class="mcal-hd">
+                <button id="mcalPrev" class="mcal-nav" type="button" aria-label="上个月">‹</button>
+                <span id="mcalTitle"></span>
+                <button id="mcalNext" class="mcal-nav" type="button" aria-label="下个月">›</button>
+                <span class="spacer"></span>
+              </div>
+              <div id="mcalGrid" class="mcal-grid"></div>
+              <div class="mcal-foot">
+                <span id="mcalRange" class="mcal-range">点一天，或拖出一段日期</span>
+                <button id="mcalClear" class="mcal-clear" type="button">清除</button>
+              </div>
+            </div>
+          </div>
+          <input id="msearch" class="input" type="search" placeholder="搜索备忘、标签…">
+          <button id="mtodoBtn" class="btn" type="button">待办</button>
+          <button id="marchBtn" class="btn" type="button">归档</button>
+          <button id="mtrashBtn" class="btn" type="button">回收站</button>
+          <button id="mclear" class="btn" type="button" hidden>清空回收站</button>
+          <button id="mfolder" class="btn" type="button">打开文件夹</button>
+        </div>
+
+        <div id="mtagbar" class="mtags" hidden></div>
+
+        <div class="composer" id="composer">
+          <div class="meditor">
+            <div id="mhl" class="mhl" aria-hidden="true"></div>
+            <textarea id="mnew" class="mnew" placeholder="记点什么…"></textarea>
+          </div>
+          <div class="composer-row">
+            <button id="mplus" class="icon-btn is-md" type="button"
+                    title="插入图片" aria-label="插入图片">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <input id="mpick" type="file" accept="image/*" multiple hidden>
+            <span class="spacer"></span>
+            <span id="mnewHint" class="note"></span>
+            <button id="madd" class="btn primary" type="button">Save</button>
+          </div>
+        </div>
+
+        <div id="mlist" class="mlist"></div>
+        <div id="mempty" class="empty">还没有备忘，在上面写一句试试</div>
+        </div><!-- /mwrap -->
+      </div>
+    </div><!-- /viewNotes -->
+
+    <div id="viewTrans" class="view" hidden>
+      <div class="main-scroll">
+        <h1 class="pg-title">翻译</h1>
+
+        <section class="tr-sec">
+          <h2 class="tr-h">OCR 翻译<span class="tr-state"><span class="tr-dot" id="dot" data-state=""></span><span id="state">还没开始</span></span></h2>
+          <p class="tr-s">先框一块屏幕，再点「开始取词」；框里的英文会被认出来，在浮层里换成中文。</p>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">开始取词</div>
+                <div class="row-sub" id="heroHint">还没框选区域 · 点「开始取词」会先让你框</div>
+              </div>
+              <div class="row-side">
+                <button class="btn primary" id="bRun" type="button">开始取词</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">框选区域</div>
+                <div class="row-sub">拖一个框，框住的这块屏幕以后就一直读它，可以跨屏拖。</div>
+              </div>
+              <div class="row-side">
+                <span class="rect row-meta" id="rect">还没框选</span>
+                <button class="btn" id="bPick" type="button">框选区域</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">字号</div>
+                <div class="row-sub">「跟原文」按识别出的行高放大，原文多大中文就多大。</div>
+              </div>
+              <div class="row-side">
+                <!-- M-559：不写 data-on / value 当默认值——真值由 trans.js 问回来再画（is-pending 期间占位不出现） -->
+                <div class="seg is-pending" id="seg" role="group" aria-label="字号">
+                  <button type="button" data-mode="auto">跟原文</button>
+                  <button type="button" data-mode="fixed">固定</button>
+                </div>
+                <input class="input is-pending" type="number" id="fs" min="6" max="48" step="1" style="width: 68px">
+                <span class="row-meta">px</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">显示原文对照</div>
+                <div class="row-sub">打开后气泡里显示识别到的英文，用来核对哪句翻错了。</div>
+              </div>
+              <div class="row-side">
+                <span class="sw switch is-pending" id="swSrc"><span class="trk"></span><span class="dot"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">换字注入</div>
+                <div class="row-sub" id="injHint">目标软件会以挂起方式启动、注入前完成，界面文字直接换中文。</div>
+              </div>
+              <div class="row-side">
+                <input class="input" id="injExe" type="text" placeholder="目标软件的 exe 完整路径" style="width: min(100%, 340px)">
+                <button class="btn" id="bInject" type="button">启动并注入</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">翻译</div>
+                <div class="row-sub">开关 0.5 秒内生效，不用重启目标软件。</div>
+              </div>
+              <div class="row-side">
+                <span class="sw switch is-pending" id="swTrans"><span class="trk"></span><span class="dot"></span></span>
+                <button class="btn" id="bMiss" type="button">导出漏网词</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tr-sec">
+          <h2 class="tr-h">读取翻译</h2>
+          <p class="tr-s">这一页要先定「读什么」才有意义——读剪贴板里的一段文字，还是读屏幕上已经有的字（不用重新框）。用户定了再补内容。</p>
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">还没定要读什么</div>
+                <div class="row-sub">先占位：这里不做假功能，等口径定了再开一条卡补上。</div>
+              </div>
+              <div class="row-side">
+                <span class="pill">待定</span>
+              </div>
+            </div>
+          </div>
+          <p class="tr-note">目前能用的取词在上面「OCR 翻译」那一段：框一块屏幕，浮层把英文换成中文。</p>
+        </section>
+
+        <section class="tr-sec">
+          <h2 class="tr-h">词库</h2>
+          <p class="tr-s">勾上的词库才参与翻译；导入是往选中的那本里追加词条。</p>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">词库</div>
+                <div class="row-sub" id="dictSum">正在读词库…</div>
+              </div>
+              <div class="row-side">
+                <button class="btn" id="bDictRefresh" type="button">刷新</button>
+                <button class="btn" id="bDictFile" type="button">导入 .txt</button>
+                <input type="file" id="fDict" accept=".txt,text/plain" hidden>
+              </div>
+            </div>
+          </div>
+
+          <div class="dict-list" id="dictList"></div>
+          <p class="tr-note" id="impFileHint">往 dict 文件夹丢新的 .txt，点「刷新」这里就会多一行；也可以直接选一个 .txt 导进来。</p>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">扫词</div>
+                <div class="row-sub" id="scanHint">扫安装目录里的 exe/dll，抽出界面候选英文存成 txt，翻完再导回词库。</div>
+              </div>
+              <div class="row-side">
+                <input class="input" id="scanDir" type="text" placeholder="软件安装目录，如 D:\Software\xxx\win64" style="width: min(100%, 340px)">
+                <button class="btn" id="bScan" type="button">扫词</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-block">
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">导入译文</div>
+                <div class="row-sub">一行一条：英文 TAB 中文。</div>
+              </div>
+              <div class="row-side">
+                <select class="input" id="impDict" style="width: 220px"></select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">粘贴内容</div>
+                <textarea class="input" id="impText" rows="5" placeholder="粘贴翻好的词条，一行一条：英文TAB中文"></textarea>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-main">
+                <div class="row-title">写进上面选的那本</div>
+                <div class="row-sub" id="impHint"></div>
+              </div>
+              <div class="row-side">
+                <button class="btn" id="bImport" type="button">导入</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div><!-- /viewTrans -->
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+  // 模块页跟着外壳/系统的主题走：外壳会发 dali:theme 消息；单独打开时读 localStorage 或系统。
+  (function () {
+    function apply(t) { document.documentElement.dataset.theme = (t === 'light' ? 'light' : 'dark'); }
+    var m = '';
+    try { m = localStorage.getItem('dali:theme') || ''; } catch (e) {}
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    apply(m === 'light' || m === 'dark' ? m : (mq.matches ? 'light' : 'dark'));
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'dali:theme') apply(e.data.theme);
+    });
+    mq.addEventListener('change', function () {
+      var v = '';
+      try { v = localStorage.getItem('dali:theme') || ''; } catch (e) {}
+      if (v !== 'light' && v !== 'dark') apply(mq.matches ? 'light' : 'dark');
+    });
+  })();
+</script>
+<script type="module" src="./toolbox.js"></script>
+<script type="module" src="./notes.js?v=m307"></script>
+<script type="module" src="./trans.js?v=m541"></script>
+</body>
+</html>

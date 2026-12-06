@@ -1,0 +1,24 @@
+{
+  "id": "_template-rust",
+  "name": "Rust 模块模板",
+  "version": "1.0.0",
+  "api": 1,
+  "icon": "锈",
+  "desc": "用 Rust 写后端的模板：复制出去改名、编译一次就能用",
+  "entry": "ui/index.html",
+  "backend": {
+    "cmd": "backend.exe",
+    "protocol": "stdio-jsonrpc",
+    "startup": "lazy",
+    "callTimeoutMs": 10000,
+    "idleExitMs": 600000
+  },
+  "permissions": [],
+  "window": {
+    "kind": "normal",
+    "width": 520,
+    "height": 420,
+    "alwaysOnTop": false,
+    "decorations": true
+  }
+}

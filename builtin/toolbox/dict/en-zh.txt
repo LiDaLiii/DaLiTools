@@ -1,0 +1,1135 @@
+# 屏幕取词 内置词库
+# 格式：英文<TAB>中文；一行一条，不区分大小写。
+# 短语用空格连写（如 "in order to"），匹配时优先长短语。
+# ===== 功能词 =====
+else	否则
+because	因为
+into	进入
+onto	到
+without	没有
+about	关于
+after	之后
+before	之前
+between	之间
+during	期间
+under	下面
+over	上面
+through	穿过
+up	上
+down	下
+out	出去
+off	关闭
+all	全部
+any	任何
+each	每个
+every	每个
+some	一些
+more	更多
+most	最多
+less	更少
+other	其他
+another	另一个
+same	相同
+only	仅
+also	也
+too	也
+very	非常
+just	只是
+still	仍然
+again	再次
+already	已经
+yet	还
+never	从不
+always	总是
+often	经常
+sometimes	有时
+here	这里
+there	那里
+these	这些
+those	那些
+its	它的
+he	他
+she	她
+they	他们
+i	我
+me	我
+my	我的
+their	他们的
+who	谁
+what	什么
+which	哪个
+when	何时
+where	哪里
+why	为什么
+how	如何
+could	能够
+may	可能
+might	也许
+must	必须
+shall	将要
+should	应该
+would	会
+do	做
+does	做
+did	做了
+done	完成
+was	是
+were	是
+been	是
+have	有
+has	有
+had	有
+has been	已经是
+have been	已经是
+will be	将是
+to be	待定
+not found	未找到
+not supported	不支持
+not allowed	不允许
+not available	不可用
+not set	未设置
+not enough	不足
+not ready	未就绪
+no data	无数据
+no result	无结果
+no items	没有项目
+nothing	什么都没有
+none	无
+null	空
+empty	空
+
+# ===== 常用动词 =====
+add	添加
+apply	应用
+apply all	全部应用
+approve	批准
+ask	询问
+attach	附加
+back	返回
+bind	绑定
+build	构建
+buy	购买
+calculate	计算
+call	调用
+cancel	取消
+change	更改
+check	检查
+choose	选择
+clean	清理
+clear	清除
+clear all	全部清除
+click	点击
+close	关闭
+close all	全部关闭
+collapse	折叠
+compile	编译
+complete	完成
+confirm	确认
+connect	连接
+continue	继续
+copy	复制
+create	创建
+cut	剪切
+debug	调试
+decline	拒绝
+decrease	减少
+default	默认
+delete	删除
+deploy	部署
+deselect	取消选择
+disable	禁用
+disconnect	断开
+download	下载
+drag	拖动
+drop	放下
+duplicate	复制一份
+edit	编辑
+enable	启用
+enter	输入
+execute	执行
+exit	退出
+expand	展开
+export	导出
+fail	失败
+fetch	获取
+filter	筛选
+find	查找
+finish	结束
+fix	修复
+follow	关注
+format	格式化
+forward	转发
+generate	生成
+go	前往
+go back	返回
+grant	授权
+help	帮助
+hide	隐藏
+ignore	忽略
+import	导入
+improve	改进
+increase	增加
+insert	插入
+install	安装
+invoke	调用
+join	加入
+keep	保留
+launch	启动
+learn	学习
+load	加载
+log in	登录
+log out	退出登录
+login	登录
+logout	退出登录
+make	制作
+manage	管理
+match	匹配
+merge	合并
+modify	修改
+move	移动
+move down	下移
+move up	上移
+open	打开
+paste	粘贴
+pause	暂停
+pick	选取
+play	播放
+preview	预览
+print	打印
+publish	发布
+pull	拉取
+push	推送
+quit	退出
+read	读取
+rebuild	重新构建
+reconnect	重新连接
+redo	重做
+refresh	刷新
+reject	拒绝
+reload	重新加载
+remove	移除
+rename	重命名
+render	渲染
+replace	替换
+reply	回复
+report	报告
+request	请求
+reset	重置
+reset all	全部重置
+resize	调整大小
+resolve	解析
+restart	重启
+restore	恢复
+resume	继续
+retry	重试
+return	返回
+revert	还原
+run	运行
+save	保存
+save all	全部保存
+scan	扫描
+search	搜索
+select	选择
+select all	全选
+send	发送
+set	设置
+share	分享
+show	显示
+shutdown	关闭
+sign in	登录
+sign out	退出
+skip	跳过
+sort	排序
+split	拆分
+start	开始
+stop	停止
+submit	提交
+switch	切换
+sync	同步
+test	测试
+toggle	切换
+translate	翻译
+try	尝试
+turn off	关闭
+turn on	打开
+undo	撤销
+uninstall	卸载
+unlock	解锁
+update	更新
+upgrade	升级
+upload	上传
+use	使用
+validate	校验
+verify	验证
+view	查看
+wait	等待
+warn	警告
+watch	观察
+write	写入
+zoom	缩放
+zoom in	放大
+zoom out	缩小
+
+# ===== 常用名词 =====
+account	账户
+action	操作
+activity	活动
+address	地址
+admin	管理员
+agent	代理
+alert	提醒
+amount	数量
+answer	答案
+app	应用
+application	应用程序
+area	区域
+argument	参数
+array	数组
+article	文章
+asset	资源
+audio	音频
+author	作者
+backup	备份
+background	背景
+bar	条
+base	基础
+batch	批处理
+block	块
+board	面板
+body	正文
+book	书
+border	边框
+bottom	底部
+box	框
+branch	分支
+browser	浏览器
+buffer	缓冲区
+bug	缺陷
+build	构建
+button	按钮
+byte	字节
+cache	缓存
+calendar	日历
+call	调用
+camera	摄像机
+cancel	取消
+card	卡片
+cell	单元格
+channel	通道
+chapter	章节
+character	角色
+chart	图表
+chat	聊天
+check	检查
+checkbox	复选框
+child	子项
+class	类
+client	客户端
+clip	剪辑
+clipboard	剪贴板
+cloud	云端
+code	代码
+collection	集合
+color	颜色
+column	列
+command	命令
+comment	评论
+community	社区
+company	公司
+component	组件
+config	配置
+configuration	配置
+connection	连接
+console	控制台
+contact	联系人
+container	容器
+content	内容
+context	上下文
+control	控件
+controller	控制器
+coordinate	坐标
+copy	副本
+count	计数
+country	国家
+cursor	光标
+custom	自定义
+customer	客户
+data	数据
+database	数据库
+date	日期
+day	日
+debug	调试
+default	默认
+delete	删除
+demo	演示
+description	描述
+design	设计
+desktop	桌面
+detail	详情
+device	设备
+dialog	对话框
+dict	词典
+dictionary	词典
+diff	差异
+directory	目录
+display	显示
+doc	文档
+document	文档
+documentation	文档
+domain	域
+download	下载
+drag	拖动
+driver	驱动
+drop	放下
+duration	时长
+edge	边
+edit	编辑
+editor	编辑器
+element	元素
+email	邮件
+end	结束
+engine	引擎
+entry	条目
+environment	环境
+error	错误
+event	事件
+example	示例
+exception	异常
+exit	退出
+export	导出
+extension	扩展
+field	字段
+file	文件
+file name	文件名
+filter	筛选
+find	查找
+flag	标记
+folder	文件夹
+font	字体
+footer	页脚
+form	表单
+format	格式
+frame	帧
+framework	框架
+function	函数
+game	游戏
+gesture	手势
+grid	网格
+group	组
+guide	指南
+handle	句柄
+header	页头
+height	高度
+help	帮助
+hint	提示
+history	历史
+home	主页
+host	主机
+hotkey	快捷键
+icon	图标
+id	标识
+image	图片
+import	导入
+index	索引
+info	信息
+input	输入
+install	安装
+instance	实例
+interface	界面
+item	项
+job	作业
+key	键
+keyboard	键盘
+keyword	关键词
+label	标签
+language	语言
+layer	层
+layout	布局
+level	等级
+library	库
+license	许可
+light	灯光
+limit	限制
+line	行
+link	链接
+list	列表
+load	加载
+log	日志
+logo	标志
+loop	循环
+machine	机器
+main	主要
+manager	管理器
+map	地图
+margin	外边距
+mark	标记
+mask	遮罩
+master	主
+match	匹配
+material	材质
+matrix	矩阵
+max	最大
+memory	内存
+menu	菜单
+message	消息
+mesh	网格
+method	方法
+middle	中间
+min	最小
+mode	模式
+model	模型
+module	模块
+month	月
+mouse	鼠标
+move	移动
+name	名称
+network	网络
+node	节点
+note	备注
+notice	通知
+number	数字
+object	对象
+offset	偏移
+option	选项
+order	顺序
+output	输出
+owner	所有者
+page	页面
+panel	面板
+param	参数
+parent	父项
+parser	解析器
+part	部分
+password	密码
+paste	粘贴
+path	路径
+pattern	模式
+pause	暂停
+performance	性能
+permission	权限
+person	人
+photo	照片
+picture	图片
+pin	固定
+pipe	管道
+pixel	像素
+place	位置
+placeholder	占位
+plan	计划
+platform	平台
+player	播放器
+plugin	插件
+point	点
+pointer	指针
+popup	弹窗
+port	端口
+position	位置
+post	发布
+preference	偏好
+prefix	前缀
+preview	预览
+price	价格
+print	打印
+priority	优先级
+process	进程
+product	产品
+profile	配置
+program	程序
+progress	进度
+project	项目
+prompt	提示
+property	属性
+protocol	协议
+provider	提供方
+proxy	代理
+pull	拉取
+push	推送
+quality	质量
+query	查询
+queue	队列
+radius	半径
+range	范围
+rate	速率
+ratio	比例
+read	读取
+reader	阅读器
+reason	原因
+record	记录
+rect	矩形
+redirect	重定向
+reference	引用
+refresh	刷新
+region	区域
+register	注册
+render	渲染
+reply	回复
+report	报告
+repository	仓库
+request	请求
+resource	资源
+response	响应
+result	结果
+return	返回
+role	角色
+root	根
+rotation	旋转
+row	行
+rule	规则
+run	运行
+runtime	运行时
+sample	示例
+save	保存
+scale	缩放
+scene	场景
+schema	模式
+scope	范围
+screen	屏幕
+script	脚本
+scroll	滚动
+search	搜索
+section	区块
+security	安全
+select	选择
+selection	选择
+self	自身
+sender	发送方
+server	服务器
+service	服务
+session	会话
+setting	设置
+settings	设置
+shader	着色器
+shadow	阴影
+shape	形状
+share	分享
+shell	外壳
+shortcut	快捷方式
+show	显示
+side	侧
+signal	信号
+size	大小
+skill	技能
+skin	皮肤
+slide	幻灯片
+slot	槽位
+sort	排序
+sound	声音
+source	来源
+space	空格
+speed	速度
+splitter	分隔条
+sprite	精灵
+stack	栈
+stage	舞台
+standard	标准
+start	开始
+state	状态
+statement	语句
+status	状态
+step	步骤
+storage	存储
+store	存储
+stream	流
+string	字符串
+style	样式
+subject	主题
+submit	提交
+success	成功
+summary	摘要
+support	支持
+surface	表面
+switch	开关
+symbol	符号
+sync	同步
+system	系统
+tab	标签页
+table	表格
+tag	标签
+target	目标
+task	任务
+team	团队
+template	模板
+term	术语
+test	测试
+text	文本
+texture	贴图
+theme	主题
+thread	线程
+threshold	阈值
+ticket	工单
+time	时间
+timeout	超时
+timestamp	时间戳
+title	标题
+token	令牌
+tool	工具
+toolbar	工具栏
+tooltip	提示
+top	顶部
+topic	话题
+trace	跟踪
+track	轨道
+transform	变换
+transition	过渡
+tree	树
+trigger	触发
+type	类型
+ui	界面
+unit	单位
+update	更新
+upload	上传
+url	网址
+user	用户
+util	工具
+value	值
+variable	变量
+variant	变体
+vector	向量
+version	版本
+video	视频
+view	视图
+viewer	查看器
+viewport	视口
+voice	语音
+volume	音量
+warning	警告
+web	网页
+weight	权重
+width	宽度
+widget	小控件
+window	窗口
+window title	窗口标题
+word	单词
+work	工作
+workflow	工作流
+workspace	工作区
+year	年
+zoom	缩放
+
+# ===== 形容词 / 状态 =====
+active	活动
+available	可用
+bold	粗体
+broken	损坏
+busy	忙碌
+clean	干净
+closed	已关闭
+complete	完整
+correct	正确
+custom	自定义
+dark	深色
+deep	深
+disabled	已禁用
+draft	草稿
+dynamic	动态
+empty	空
+enabled	已启用
+error	错误
+exact	精确
+failed	失败
+false	否
+fast	快
+favorite	收藏
+final	最终
+fixed	固定
+free	空闲
+full	完整
+global	全局
+good	好
+hidden	隐藏
+high	高
+idle	空闲
+important	重要
+inactive	未激活
+included	包含
+invalid	无效
+last	最后
+latest	最新
+light	浅色
+local	本地
+locked	已锁定
+long	长
+low	低
+manual	手动
+max	最大
+min	最小
+new	新
+next	下一个
+normal	正常
+old	旧
+online	在线
+open	打开
+optional	可选
+original	原始
+paused	已暂停
+pending	待处理
+previous	上一个
+private	私有
+public	公开
+quick	快速
+ready	就绪
+recent	最近
+remote	远程
+required	必填
+running	运行中
+safe	安全
+same	相同
+saved	已保存
+secure	安全
+selected	已选中
+short	短
+simple	简单
+slow	慢
+small	小
+solid	实心
+stable	稳定
+stopped	已停止
+success	成功
+temporary	临时
+true	是
+unknown	未知
+unlocked	已解锁
+unsaved	未保存
+valid	有效
+visible	可见
+waiting	等待
+wrong	错误
+auto	自动
+automatic	自动
+manual	手动
+read only	只读
+read-only	只读
+in progress	进行中
+on hold	暂停
+out of date	已过期
+up to date	最新
+try again	再试一次
+something went wrong	出了点问题
+are you sure	确定吗
+are you sure you want to delete	确定要删除吗
+unsaved changes	未保存的更改
+do you want to save	要保存吗
+please wait	请稍候
+please select	请选择
+loading	加载中
+processing	处理中
+connecting	连接中
+searching	搜索中
+saving	保存中
+
+# ===== 时间 =====
+today	今天
+yesterday	昨天
+tomorrow	明天
+now	现在
+later	稍后
+soon	很快
+before	之前
+after	之后
+always	总是
+never	从不
+hour	小时
+minute	分钟
+second	秒
+week	周
+day	天
+month	月
+year	年
+days ago	天前
+hours ago	小时前
+minutes ago	分钟前
+just now	刚刚
+updated at	更新于
+created at	创建于
+last modified	最后修改
+
+# ===== 系统 / 文件 / 错误 =====
+access	访问
+access denied	拒绝访问
+access violation	访问冲突
+already exists	已存在
+argument out of range	参数超出范围
+assertion failed	断言失败
+bad request	错误请求
+buffer overflow	缓冲区溢出
+cannot open file	无法打开文件
+connection failed	连接失败
+connection refused	连接被拒绝
+connection timeout	连接超时
+crash	崩溃
+deadlock	死锁
+disk	磁盘
+disk full	磁盘已满
+does not exist	不存在
+download failed	下载失败
+exception occurred	发生异常
+export failed	导出失败
+failed to load	加载失败
+failed to save	保存失败
+file not found	文件未找到
+forbidden	禁止
+host not found	找不到主机
+import failed	导入失败
+index out of range	索引超出范围
+internal error	内部错误
+invalid argument	参数无效
+invalid format	格式无效
+invalid operation	操作无效
+invalid parameter	参数无效
+invalid path	路径无效
+invalid value	值无效
+key not found	找不到键
+memory leak	内存泄漏
+network error	网络错误
+no permission	没有权限
+not implemented	未实现
+not installed	未安装
+not responding	无响应
+null reference	空引用
+operation failed	操作失败
+out of memory	内存不足
+out of range	超出范围
+overwrite	覆盖
+parse error	解析错误
+path not found	找不到路径
+permission denied	权限不足
+port already in use	端口被占用
+read only file	只读文件
+request failed	请求失败
+request timeout	请求超时
+save failed	保存失败
+server error	服务器错误
+stack overflow	栈溢出
+syntax error	语法错误
+timeout	超时
+unavailable	不可用
+unexpected error	意外错误
+unknown error	未知错误
+unsupported	不支持
+update failed	更新失败
+upload failed	上传失败
+write failed	写入失败
+
+# ===== 界面 / 交互 =====
+back	返回
+next	下一个
+previous	上一个
+close	关闭
+minimize	最小化
+maximize	最大化
+restore	还原
+full screen	全屏
+exit full screen	退出全屏
+drag here	拖到这里
+drop here	放这里
+click here	点击这里
+double click	双击
+right click	右键
+left click	左键
+scroll up	向上滚动
+scroll down	向下滚动
+mouse over	鼠标悬停
+hover	悬停
+click to expand	点击展开
+show more	显示更多
+show less	显示更少
+show all	显示全部
+load more	加载更多
+no more	没有更多
+no results	没有结果
+empty state	空状态
+placeholder text	占位文本
+copy link	复制链接
+open in new tab	在新标签页打开
+open folder	打开文件夹
+open file	打开文件
+recent files	最近文件
+new file	新建文件
+new folder	新建文件夹
+new project	新建项目
+new tab	新标签页
+close tab	关闭标签页
+close window	关闭窗口
+close all tabs	关闭所有标签页
+add to favorites	添加到收藏
+remove from favorites	取消收藏
+sign in with	使用以下方式登录
+forgot password	忘记密码
+remember me	记住我
+stay signed in	保持登录
+create account	创建账户
+email address	邮箱地址
+phone number	电话号码
+user name	用户名
+display name	显示名称
+first name	名
+last name	姓
+confirm password	确认密码
+new password	新密码
+change password	修改密码
+reset password	重置密码
+two factor	两步验证
+verification code	验证码
+enter code	输入验证码
+send code	发送验证码
+
+# ===== 开发 / 编程 =====
+api	接口
+api key	接口密钥
+async	异步
+await	等待
+callback	回调
+class name	类名
+closure	闭包
+compile error	编译错误
+compiler	编译器
+constructor	构造函数
+dependency	依赖
+enum	枚举
+field	字段
+generic	泛型
+git	版本控制
+git commit	提交
+git pull	拉取
+git push	推送
+branch name	分支名
+merge conflict	合并冲突
+commit message	提交信息
+pull request	合并请求
+code review	代码评审
+interface name	接口名
+iterator	迭代器
+lambda	匿名函数
+method name	方法名
+namespace	命名空间
+object	对象
+overload	重载
+override	重写
+package	包
+parameter	参数
+pointer	指针
+polymorphism	多态
+private	私有
+property	属性
+protected	受保护
+public	公开
+recursion	递归
+reference	引用
+refactor	重构
+release	发布
+runtime error	运行时错误
+scope	作用域
+script	脚本
+serialize	序列化
+static	静态
+struct	结构体
+thread pool	线程池
+type	类型
+unit test	单元测试
+variable name	变量名
+version control	版本控制
+virtual	虚
+void	无返回值
+warning	警告
+wrapper	包装
+
+# ===== 游戏 / 引擎（Unity 等） =====
+animation	动画
+animator	动画器
+asset bundle	资源包
+audio clip	音频片段
+camera	摄像机
+canvas	画布
+collider	碰撞体
+collision	碰撞
+component	组件
+coroutine	协程
+fps	帧率
+frame rate	帧率
+game object	游戏对象
+gameobject	游戏对象
+graphics	图形
+inspector	检视面板
+keyframe	关键帧
+light	灯光
+main camera	主摄像机
+material	材质
+mesh	网格
+mesh renderer	网格渲染器
+navmesh	导航网格
+particle	粒子
+physics	物理
+prefab	预制体
+profiler	性能分析
+renderer	渲染器
+rigidbody	刚体
+scene	场景
+shader	着色器
+sprite	精灵
+tag	标签
+terrain	地形
+texture	贴图
+transform	变换
+ui	界面
+vertex	顶点
+volume	体积
+window	窗口
+workflow	工作流
+
+# 界面 / 系统 / 统计（补齐后加）
+preferences	偏好设置
+assets	资源
+reviewers	审阅者
+reviewer	审阅者
+case	大小写
+files	文件
+statistics	统计
+batches	批次
+tris	三角面
+verts	顶点
+batching	批处理
+draw	绘制
+calls	调用
+imported	导入
+approved	已通过
+regular	正则
+expression	表达式
+unable	无法
+changes	更改
+closing	关闭
+multi	多
+db	分贝
+ms	毫秒
+mb	兆字节
+gb	吉字节
+performance profiler	性能分析器
+draw calls	绘制调用
+render thread	渲染线程
+main thread	主线程
+match case	匹配大小写
+use regular expression	使用正则表达式
+search in files	在文件中搜索
+in files	在文件中
+multi monitor	多显示器
+multi-monitor	多显示器
+multi monitor setup	多显示器环境
+saved by batching	按批处理保存
+could not	无法
+not be imported	无法导入
+is locked	已锁定
+the file	该文件
+the project	该项目
+the connection	连接
+the changes	更改
+the selection	选中项
+do you want	是否要
+before closing	关闭前
+search in	搜索于
+approved by	已通过
+unable to	无法
+drawcalls	绘制调用
+draw call	绘制调用
+is unable to	无法
+could not be imported	无法导入
+the selected asset	选中的资源
+overlay placement	浮层放置

@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件总览 · DaLiTools</title>
+<link rel="stylesheet" href="./components.css">
+<style>
+  /* 本页只写布局，不写皮肤：颜色/字号/间距全部来自 tokens，组件外观来自 components.css */
+  html, body { height: auto; }
+  body { overflow: auto; background: var(--bg-base); }
+
+  /* ── 顶部工具条：改主题、宽度、字号、强调色，方便当场看两套颜色 ── */
+  .pv-bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3) var(--sp-6);
+    padding: var(--sp-3) var(--sp-6);
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--line);
+  }
+  .pv-title {
+    font-size: var(--fs-13);
+    font-weight: 600;
+    color: var(--text);
+    margin-right: var(--sp-2);
+  }
+  .pv-group { display: flex; align-items: center; gap: var(--sp-2); }
+  .pv-lab { font-size: var(--fs-11); color: var(--text-3); }
+  .pv-seg { display: inline-flex; align-items: center; gap: var(--sp-1); }
+  .pv-seg .btn { height: 24px; padding: 0 var(--sp-2); font-size: var(--fs-11); border-color: transparent; background: transparent; color: var(--text-2); }
+  .pv-seg .btn.btn-secondary { background: var(--bg-active); color: var(--text); border-color: transparent; }
+  .pv-swatches { display: flex; align-items: center; gap: var(--sp-2); }
+  .pv-sw {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-1);
+    background: var(--accent);
+  }
+  .pv-sel {
+    height: 24px;
+    padding: 0 var(--sp-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-11);
+    color: var(--text);
+    background: var(--bg-layer);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-1);
+  }
+  .pv-hex { width: 84px; height: 24px; font-size: var(--fs-11); }
+
+  /* ── 分类切换：顶部一排，点哪个只看哪一类（M-176） ── */
+  .pv-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: var(--sp-1);
+    padding: var(--sp-2) 0;
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--line);
+  }
+  .pv-tab {
+    height: 32px;
+    padding: 0 var(--sp-4);
+    border: 1px solid transparent;
+    border-radius: var(--r-1);
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-13);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .pv-tab:hover { background: var(--bg-hover); color: var(--text); }
+  .pv-tab.is-current {
+    background: var(--bg-layer);
+    border-color: var(--line);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .pv-tab:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }
+  .pv-pane[hidden] { display: none; }
+
+  /* ── 两段分类：通用组件 / 音乐模块 ── */
+  .pv-part { padding-top: var(--sp-6); }
+  .pv-part + .pv-part {
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--line-strong);
+  }
+  .pv-part-h {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-20);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .pv-part-note {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-11);
+    color: var(--text-3);
+  }
+  .pv-nav-demo {
+    display: flex;
+    gap: var(--sp-4);
+    padding: var(--sp-3);
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+  }
+  .pv-nav-demo .nav { width: 220px; }
+  /* M-228：模块侧边栏演示——真组件是整列 168 宽、贴模块上下边，这里放进样例框里定个高看效果 */
+  .pv-nav-demo .mod-side.pv-mod-side {
+    height: 320px;
+    align-self: flex-start;
+    /* 样例框自己带圆角和底色，演示里别再切一刀 */
+    border-right: 0;
+  }
+  .pv-nav-demo .mod-side.pv-mod-side .mod-side-scroll { overflow: hidden; }
+  /* 样例封面用 tokens 调出来的渐变块冒充，不引外部图片 */
+  /* 歌单封面演示：三张不同色的色块，跟歌曲行封面同一种做派；没有封面就是一块纯灰、不带图标 */
+  .pv-nav-demo .nav-item-cover.c-a { background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 40%, var(--bg-layer))); }
+  .pv-nav-demo .nav-item-cover.c-b { background: linear-gradient(135deg, var(--success), color-mix(in oklab, var(--success) 40%, var(--bg-layer))); }
+  .pv-nav-demo .nav-item-cover.c-c { background: linear-gradient(135deg, var(--warning), color-mix(in oklab, var(--warning) 40%, var(--bg-layer))); }
+  .pv-nav-demo .nav-item-cover.is-empty { background: var(--bg-raised); }
+  .pv-nav-demo .pv-side {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: var(--sp-2) var(--sp-3);
+    border-left: 1px solid var(--line);
+    color: var(--text-3);
+    font-size: var(--fs-11);
+    line-height: 1.7;
+  }
+
+  .pv-song { margin-top: var(--sp-3); }
+  .pv-song-cap {
+    margin-bottom: var(--sp-1);
+    font-size: var(--fs-11);
+    color: var(--text-4);
+  }
+  .pv-narrow { width: 620px; max-width: 100%; }
+  .pv-list.pv-narrow { max-width: min(620px, 100%); }
+  .pv-list.pv-full { max-width: none; width: 100%; }
+  .pv-narrow .srow-main { max-width: none; }
+  /* 音乐类要看宽屏效果：切到这一类时把正文列放宽到 1180，里面的列表自己收在 1080 */
+  body[data-pane="paneMusic"] .pv-stage { max-width: 1180px; }
+
+  /* ── 正文：单列，节与节之间只有一条发丝线 ── */
+  .pv-stage { max-width: 860px; margin: 0 auto; padding: 0 var(--sp-6) var(--sp-6); }
+  .pv-sec { padding: var(--sp-6) 0; border-bottom: 1px solid var(--line); }
+  .pv-sec:last-child { border-bottom: 0; }
+  .pv-h2 {
+    margin: 0 0 var(--sp-1);
+    font-size: var(--fs-16);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .pv-note {
+    margin: 0 0 var(--sp-4);
+    max-width: 620px;
+    font-size: var(--fs-11);
+    line-height: 1.7;
+    color: var(--text-3);
+  }
+  .pv-note code, .pv-h2 code {
+    font-family: var(--font-mono);
+    font-size: var(--fs-11);
+    color: var(--text-3);
+    font-weight: 400;
+  }
+  .pv-h3 {
+    margin: 0 0 var(--sp-4);
+    font-size: var(--fs-20);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  /* ── 拼起来的样子：左边导航（灰底），右边一块白面 ── */
+  .pv-frame {
+    display: flex;
+    align-items: stretch;
+    gap: var(--sp-6);
+    min-height: 360px;
+  }
+  .pv-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    width: 168px;
+    flex: 0 0 auto;
+    padding: var(--sp-2) 0;
+  }
+  .pv-nav-g {
+    padding: var(--sp-3) var(--sp-2) var(--sp-1);
+    font-size: var(--fs-11);
+    color: var(--text-3);
+  }
+  .pv-nav-i {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    height: 32px;
+    padding: 0 var(--sp-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-13);
+    color: var(--text-2);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: var(--r-1);
+    cursor: pointer;
+  }
+  .pv-nav-i svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .pv-nav-i:hover { background: var(--bg-hover); color: var(--text); }
+  .pv-nav-i.is-on { background: var(--bg-active); color: var(--text); }
+  .pv-nav-v { margin-top: auto; padding: var(--sp-3) var(--sp-2); font-size: var(--fs-11); color: var(--text-4); }
+  .pv-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: var(--sp-6);
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+  }
+  .pv-panel .card { border: 0; padding: 0; }
+  /* 行底色往里缩了 8px、行内又留 8px，标题跟着让 16px 才跟行字对齐（M-159） */
+  .pv-panel > .pv-h3 { padding-inline: var(--sp-4); }
+
+  /* ── 组件展示格：灰底上直接摆，不套盒子 ── */
+  .pv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--sp-4);
+    align-items: start;
+  }
+  .pv-cell { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+  .pv-inline { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+  .pv-inline > .check { gap: var(--sp-1); }
+  .pv-cell > .btn { align-self: flex-start; }
+  .pv-cell > .pill { align-self: flex-start; }
+  .pv-cell > .switch { align-self: flex-start; }
+  .pv-cell > .seg { align-self: flex-start; }
+  .pv-grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .pv-cell.wide { grid-column: span 2; }
+  /* 卡片展示区（M-204）：铺的就是模块正文那一档 --bg-base，
+     白卡在旁边靠明暗差浮出来，不描边——审卡片时看到的就是模块里的真实关系 */
+  .pv-surface {
+    padding: var(--sp-4);
+    border-radius: var(--r-1);
+    background: var(--bg-base);
+  }
+
+  /* ── 四层底色（M-204 / M-226）：外壳里真实的一屏缩样 ── */
+  .pv-shell {
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    padding: var(--sp-3);
+    background: var(--bg-page);
+    border-radius: var(--r-1);
+  }
+  .pv-shell-row { display: flex; gap: var(--sp-3); }
+  .pv-shell-side {
+    flex: 0 0 108px;
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-2);
+    background: var(--bg-side);
+    border-radius: calc(var(--r-1) - 2px);
+  }
+  .pv-shell-main {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    padding: var(--sp-3);
+    background: var(--bg-base);
+    border-radius: calc(var(--r-1) - 2px);
+  }
+  .pv-tag { font-size: var(--fs-11); color: var(--text-3); }
+  .pv-tag b { font-weight: 600; color: var(--text-2); }
+  .pv-cap { font-size: var(--fs-11); color: var(--text-3); }
+  .pv-stack { display: flex; flex-direction: column; gap: var(--sp-2); max-width: 560px; }
+  .pv-list {
+    max-width: 560px;
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    overflow: hidden;
+  }
+  .pv-scroll {
+    height: 168px;
+    overflow: auto;
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+  }
+  .pv-wide { width: 620px; max-width: 100%; }
+  .pv-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+  /* ── tokens 速查 ── */
+  .tk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0 var(--sp-6);
+  }
+  .tk {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tk-sw { width: 16px; height: 16px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: var(--r-1); }
+  .tk-nm { font-family: var(--font-mono); font-size: var(--fs-11); color: var(--text-2); flex: 1 1 auto; }
+  .tk-val { font-family: var(--font-mono); font-size: var(--fs-11); font-variant-numeric: tabular-nums; color: var(--text-3); }
+  .pv-list .srow:last-child { border-bottom: 0; }
+  .pv-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--text-3);
+    background: linear-gradient(135deg, var(--accent-soft), var(--bg-raised));
+  }
+  .pv-cover svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+  .pv-pop {
+    position: fixed;
+    z-index: 20;
+    min-width: 168px;
+    padding: var(--sp-1);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-layer);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    box-shadow: var(--shadow-pop);
+  }
+  .pv-pop[hidden] { display: none; }
+  .pv-pop-h { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-11); color: var(--text-3); }
+  .pv-pop button {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 var(--sp-2);
+    border: 0;
+    border-radius: var(--r-1);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-12);
+    text-align: left;
+    cursor: pointer;
+  }
+  .pv-pop button:hover { background: var(--bg-hover); }
+  .pv-pop button.danger { color: var(--danger); }
+  .pv-pop .sep { height: 1px; margin: var(--sp-1) 0; background: var(--line-strong); }
+  .pv-foot { padding: var(--sp-4) 0 var(--sp-6); font-size: var(--fs-11); color: var(--text-4); }
+</style>
+</head>
+<body>
+
+<div class="pv-bar">
+  <span class="pv-title">组件总览</span>
+
+  <div class="pv-group">
+    <span class="pv-lab">主题</span>
+    <div class="pv-seg" id="segTheme">
+      <button class="btn btn-ghost" data-v="auto">跟随系统</button>
+      <button class="btn btn-ghost" data-v="light">浅色</button>
+      <button class="btn btn-ghost" data-v="dark">深色</button>
+    </div>
+  </div>
+
+  <div class="pv-group">
+    <span class="pv-lab">宽度</span>
+    <div class="pv-seg" id="segWidth">
+      <button class="btn btn-ghost" data-v="100">100%</button>
+      <button class="btn btn-ghost" data-v="620">620px</button>
+    </div>
+  </div>
+
+  <div class="pv-group">
+    <span class="pv-lab">字号</span>
+    <div class="pv-seg" id="segScale">
+      <button class="btn btn-ghost" data-v="1">100%</button>
+      <button class="btn btn-ghost" data-v="1.25">125%</button>
+    </div>
+  </div>
+
+  <div class="pv-group">
+    <span class="pv-lab">强调色</span>
+    <div class="pv-swatches" id="swatches">
+      <span class="pv-sw" id="accentChip" title="当前强调色"></span>
+      <select class="pv-sel" id="accentSel">
+        <option value="">默认</option>
+        <option value="blue">蓝</option>
+        <option value="purple">紫</option>
+        <option value="green">绿</option>
+        <option value="orange">橙</option>
+        <option value="red">红</option>
+        <option value="cyan">青</option>
+      </select>
+      <input class="input pv-hex" id="hexIn" placeholder="自定义" spellcheck="false" maxlength="7">
+      <button class="btn btn-ghost" id="hexReset" style="height: 24px; padding: 0 var(--sp-2); font-size: var(--fs-11)">恢复默认</button>
+    </div>
+  </div>
+</div>
+
+<main class="pv-stage" id="stage">
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">拼起来的样子</h2>
+    <p class="pv-note">左边一列导航，选中的那条是浅灰底；右边一块白面，顶上一个大标题，下面按行排设置：左边标题加一行灰字说明，右边放控件。行与行之间只有一条 1px 的发丝线。</p>
+    <div class="pv-frame">
+      <nav class="pv-nav">
+        <div class="pv-nav-g">桌面</div>
+        <button class="pv-nav-i is-on">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.4"></circle><path d="M3.4 12.6c.7-2 2.4-3.1 4.6-3.1s3.9 1.1 4.6 3.1"></path></svg>
+          通用
+        </button>
+        <button class="pv-nav-i">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1.6"></rect><path d="M5.2 6.4h1.6M8.4 6.4h2.4M5.2 9.2h2.4M9.6 9.2h1.2"></path></svg>
+          快捷键
+        </button>
+        <div class="pv-nav-g">服务器</div>
+        <button class="pv-nav-i">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.8" width="10" height="4.4" rx="1"></rect><rect x="3" y="8.8" width="10" height="4.4" rx="1"></rect><path d="M5.4 5h.01M5.4 11h.01"></path></svg>
+          服务器
+        </button>
+        <button class="pv-nav-i">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.4" cy="5.4" r="1.8"></circle><circle cx="10.6" cy="10.6" r="1.8"></circle><path d="M4.2 11.8h3.4M8.4 4.2h3.4"></path></svg>
+          提供商
+        </button>
+        <button class="pv-nav-i">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4l1.3 3.5 3.5 1.3-3.5 1.3L8 12l-1.3-3.5L3.2 7.2l3.5-1.3z"></path></svg>
+          模型
+        </button>
+        <div class="pv-nav-v">DaLiTools 0.3.4</div>
+      </nav>
+
+      <div class="pv-panel">
+        <h3 class="pv-h3">通用</h3>
+        <div class="list-block">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">语言</div>
+              <div class="row-sub">改界面显示的语言</div>
+            </div>
+            <div class="row-side">简体中文</div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">打开就检查更新</div>
+              <div class="row-sub">有新版时，在头像上面亮一颗云</div>
+            </div>
+            <div class="row-side">
+              <label class="switch" data-on="true"><input type="checkbox" checked><span class="trk"></span><span class="dot"></span></label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">取词引擎</div>
+              <div class="row-sub">框选翻译用哪一个识别服务</div>
+            </div>
+            <div class="row-side">本地（默认）</div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-title">关闭窗口后留在托盘</div>
+              <div class="row-sub">关掉窗口不退出程序，点托盘图标再回来</div>
+            </div>
+            <div class="row-side">
+              <label class="switch" data-on="false"><input type="checkbox"><span class="trk"></span><span class="dot"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pv-tabs" id="pvTabs" aria-label="组件分类">
+    <button class="pv-tab is-current" type="button" data-pane="paneGeneral" aria-selected="true">通用组件</button>
+    <button class="pv-tab" type="button" data-pane="paneMusic" aria-selected="false">音乐模块</button>
+  </nav>
+
+  <div class="pv-pane" id="paneGeneral">
+  <section class="pv-part">
+    <h2 class="pv-part-h">通用组件</h2>
+    <p class="pv-part-note">全软件共用的一套零件：外壳、设置窗口、每个模块都在这里挑，挑不到再补。下面的每一节就是一种零件，连它的各种状态一起摆出来。</p>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">按钮</h2>
+    <p class="pv-note">一屏只放一个主按钮（深色实心），其余用次按钮或文字按钮。每个按钮都有一层底（最轻的文字按钮也有极淡的一层，不再只有字或一圈线）；聚焦态是一圈灰色描边，不靠颜色抢眼；加载态转圈，不让点。</p>
+    <div class="pv-grid" id="btnMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">分段选择器</h2>
+    <p class="pv-note">一排互斥选项里挑一个（跟随系统 / 浅色 / 深色）。选中项抬成内容面色并加一圈发丝边，不用强调色——强调色预算留给开关和聚焦。</p>
+    <div class="pv-grid" id="segMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">列表行</h2>
+    <p class="pv-note">一行一条，行间发丝线。悬停只把底色压深一点；选中用灰底，当前那条用强调色淡底——不用左侧竖条，强调色只铺在底色上。</p>
+    <div class="pv-list" id="rowMatrix"></div>
+  </section>
+
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">输入框</h2>
+    <p class="pv-note">一块贴着卡片的淡底，默认看不到描边；指针放上去只把底再深一档，点进去升到这一档里最亮的一层、只有 1px 极淡强调色提示在打字。禁用更闷（底往卡片那侧退、灰字、not-allowed），出错时框上只一层淡红、红字另起一行。</p>
+    <div class="pv-grid" id="inputMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">开关</h2>
+    <p class="pv-note">圆角轨道加白色圆钮，打开时轨道变成强调色（换强调色跟着变）；关态是浅灰。聚焦时轨道外一圈灰描边；禁用整体变淡、连开态也退回灰轨灰钮。</p>
+    <div class="pv-grid" id="switchMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">状态胶囊</h2>
+    <p class="pv-note">灰底小标签，只放一个词或一个数字。成功、警告、危险只改文字颜色，不做整块彩色。</p>
+    <div class="pv-grid" id="pillMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">卡片</h2>
+    <p class="pv-note">一块纯白面，没有线框也不投影：坐在极浅灰的模块正文底（<code>--bg-base</code>）上，靠这档明暗差看边界。卡片里只放一层内容（标题、说明、行或按钮），不要再套一张卡片。</p>
+    <div class="pv-surface"><div class="pv-grid" id="cardMatrix"></div></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">四层底色</h2>
+    <p class="pv-note">外壳 → 模块侧栏 → 模块正文 → 卡片：浅色由外到内一档比一档亮，深色反过来一档比一档暗（卡片再亮回来），四层互不同色；卡片去线框以后就靠这四档灰撑层级。下面是外壳里真实的一屏缩样，切主题看两套。</p>
+    <div class="pv-shell">
+      <div class="pv-tag"><b>外壳</b> · <code>--bg-page</code></div>
+      <div class="pv-shell-row">
+        <div class="pv-shell-side">
+          <div class="pv-tag"><b>模块侧栏</b><br><code>--bg-side</code></div>
+        </div>
+        <div class="pv-shell-main">
+          <div class="pv-tag"><b>模块正文</b> · <code>--bg-base</code></div>
+          <div class="card">
+            <div class="card-title">卡片</div>
+            <div class="card-note">纯白面（<code>--bg-layer</code>），没有线框、不投影，靠上面这层灰底浮出来。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">图标按钮</h2>
+    <p class="pv-note">只有一个图标的方形小按钮（关闭、上/下一首、收藏）。平时是灰的，移上去才铺一层浅灰底；正在生效的那个（比如已收藏）转为强调色。</p>
+    <div class="pv-grid" id="iconMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">列表表头</h2>
+    <p class="pv-note">长列表上面那一行列名，列宽跟下面的行对齐（序号 / 封面 / 歌名 / 操作 / 时长）。行里自己说得清时就不用加。</p>
+    <div class="pv-list pv-wide" id="listHeadDemo"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">段落卡片</h2>
+    <p class="pv-note">卡片内容一多就分成「头 / 身 / 脚」三段：头是标题加一个关闭按钮，身是正文，脚是右下角一排按钮；中间需要分节时用一条分节条，左下标题、右侧操作。</p>
+    <div class="pv-surface"><div class="pv-grid wide" id="cardPartsMatrix"></div></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">对话框</h2>
+    <p class="pv-note">全屏压暗，中间一张卡片，宽度 520（内容多时用 is-wide 变 640），高度超出就在身子那块滚，头脚不动。点一下按钮看真的。</p>
+    <div class="pv-actions"><button class="btn btn-secondary" id="dlgOpen">打开对话框</button></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">空态</h2>
+    <p class="pv-note">一个线性图标、一句主文案；需要时再加一句说明或一个按钮。文字窄了换行，不截断。</p>
+    <div class="pv-grid" id="emptyMatrix"></div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">滚动条</h2>
+    <p class="pv-note">10px 细条，平时是浅灰，鼠标放上去才加深。下面两个框可以真的滚。</p>
+    <div class="pv-grid" id="barMatrix"></div>
+  </section>
+
+  </section>
+  </div>
+
+  <div class="pv-pane" id="paneMusic" hidden>
+  <section class="pv-part">
+    <h2 class="pv-part-h">音乐模块</h2>
+    <p class="pv-part-note">只有音乐模块用的三样：左边那列带分组和数量的导航（歌单前面是封面）、列表里的歌、底部那条播放条。以后音乐模块直接套这一套。</p>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">侧栏导航</h2>
+    <p class="pv-note">左栏的一列条目：分组标题是 12px 小灰字、行高 32，条目高 32、圆角 6，图标 16、文字 14。歌单这类子项不再往右缩，整行左边缘跟普通项对齐，名字前面放这个歌单第一首歌的封面（28 见方、圆角 6），没有封面用一块中性浅灰占位；右边仍是数量。选中项只把底色抬成浅灰、字加粗，不用强调色；名字长了走省略号。鼠标移上去底色压深一点，键盘聚焦是一圈灰描边。分组标题可点，点一下收起这一组、再点展开，右端小三角收起朝右、展开朝下；相邻两条之间留 2px 缝，悬停底色是一块一块的、不连成一片。</p>
+    <div class="pv-nav-demo">
+      <div class="nav" id="navDemo">
+        <div class="nav-sec">发现</div>
+        <button class="nav-item is-current">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 7.2 8 3l5.2 4.2V13a.8.8 0 0 1-.8.8H3.6a.8.8 0 0 1-.8-.8z"></path><path d="M6.4 13.8V9.6h3.2v4.2"></path></svg>
+          <span class="nav-item-name">首页</span>
+        </button>
+        <button class="nav-item">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.2"></circle><path d="M10.4 10.4 13.6 13.6"></path></svg>
+          <span class="nav-item-name">搜索</span>
+        </button>
+        <button class="nav-item">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.8" y="2.8" width="4.4" height="4.4" rx="1"></rect><rect x="8.8" y="2.8" width="4.4" height="4.4" rx="1"></rect><rect x="2.8" y="8.8" width="4.4" height="4.4" rx="1"></rect><rect x="8.8" y="8.8" width="4.4" height="4.4" rx="1"></rect></svg>
+          <span class="nav-item-name">歌曲分类</span>
+        </button>
+
+        <button class="nav-sec" aria-expanded="true" aria-controls="navMine">
+          <span>我的歌单</span>
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg>
+        </button>
+        <div class="nav-group" id="navMine">
+          <button class="nav-item is-child">
+            <span class="nav-item-cover c-a" aria-hidden="true"></span>
+            <span class="nav-item-name">听听歌</span>
+            <span class="nav-item-meta">148</span>
+          </button>
+          <button class="nav-item is-child">
+            <span class="nav-item-cover c-b" aria-hidden="true"></span>
+            <span class="nav-item-name">李无离喜欢的音乐但名字很长很长的那种</span>
+            <span class="nav-item-meta">205</span>
+          </button>
+          <button class="nav-item is-child is-hover">
+            <span class="nav-item-cover c-c" aria-hidden="true"></span>
+            <span class="nav-item-name">日语</span>
+            <span class="nav-item-meta">46</span>
+          </button>
+        </div>
+
+        <button class="nav-sec" aria-expanded="true" aria-controls="navCat">
+          <span>分类歌单</span>
+          <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg>
+        </button>
+        <div class="nav-group" id="navCat">
+          <button class="nav-item is-child">
+            <span class="nav-item-cover is-empty" aria-hidden="true"></span>
+            <span class="nav-item-name">纯音乐</span>
+            <span class="nav-item-meta">17</span>
+          </button>
+          <button class="nav-item is-child" disabled>
+            <span class="nav-item-cover is-empty" aria-hidden="true"></span>
+            <span class="nav-item-name">我喜欢的音乐（未登录不可用）</span>
+          </button>
+        </div>
+      </div>
+      <div class="pv-side">右边这块是模块自己的内容区。侧栏只管导航，不画边框也不带底色——边框和底色由外壳那张卡片出。点「我的歌单」「分类歌单」标题可整组收起／展开，右端小三角收起时朝右、展开时朝下；「发现」只是小标题，不是分组。</div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">模块侧边栏（.mod-side，M-228 起通用）</h2>
+    <p class="pv-note">模块左边那一整列：宽 168、底色 --bg-side、右侧一条 1px 极浅线分界，上下内距 4、条目左右内缩 8，整列从模块顶贴到模块底。里面继续用 <code>.nav-sec</code> / <code>.nav-item</code>（或等价的 <code>.mod-side-item</code>）：组标题 12px 小灰字、行高 32，条目高 36、圆角 6，选中只把底色抬成浅灰。贴底的入口放 <code>.mod-side-foot</code>，中间要分界放一条 <code>.mod-side-hr</code>。以后各模块的侧栏都用这一套，不再各写一层。</p>
+    <div class="pv-nav-demo">
+      <div class="mod-side pv-mod-side">
+        <div class="mod-side-scroll">
+          <nav class="nav">
+            <div class="nav-sec">发现</div>
+            <button class="nav-item is-current">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 7.2 8 3l5.2 4.2V13a.8.8 0 0 1-.8.8H3.6a.8.8 0 0 1-.8-.8z"></path><path d="M6.4 13.8V9.6h3.2v4.2"></path></svg>
+              <span class="nav-item-name">首页</span>
+            </button>
+            <button class="nav-item">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 9.7 6l4.7.3-3.6 3 1.2 4.5L8 11.2 4 13.8l1.2-4.5-3.6-3L6.3 6z"></path></svg>
+              <span class="nav-item-name">精选</span>
+            </button>
+            <button class="nav-item">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.8" y="2.8" width="4.4" height="4.4" rx="1"></rect><rect x="8.8" y="2.8" width="4.4" height="4.4" rx="1"></rect><rect x="2.8" y="8.8" width="4.4" height="4.4" rx="1"></rect><rect x="8.8" y="8.8" width="4.4" height="4.4" rx="1"></rect></svg>
+              <span class="nav-item-name">歌曲分类</span>
+            </button>
+            <div class="mod-side-hr" role="separator" aria-hidden="true"></div>
+            <button class="nav-item">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13S2.8 9.8 2.8 6.4A2.7 2.7 0 0 1 8 5.2a2.7 2.7 0 0 1 5.2 1.2C13.2 9.8 8 13 8 13z"></path></svg>
+              <span class="nav-item-name">我喜欢的音乐</span>
+            </button>
+          </nav>
+        </div>
+        <div class="mod-side-foot">
+          <button class="nav-item">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.4V3.4"></path><path d="M5.3 6.1 8 3.4l2.7 2.7"></path><path d="M3 11.6v1a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-1"></path></svg>
+            <span class="nav-item-name">导入歌单</span>
+          </button>
+          <button class="nav-item">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4.4" rx="4.6" ry="1.8"></ellipse><path d="M3.4 4.4v7.2c0 1 2.1 1.8 4.6 1.8s4.6-.8 4.6-1.8V4.4"></path><path d="M3.4 8c0 1 2.1 1.8 4.6 1.8S12.6 9 12.6 8"></path></svg>
+            <span class="nav-item-name">缓存</span>
+            <span class="nav-item-meta">—</span>
+          </button>
+        </div>
+      </div>
+      <div class="pv-side">右边这块是模块内容区。侧栏外边不留空、右侧只有一条 1px 分界线；底色是 --bg-side，跟内容区（--bg-base）差一档，所以一眼能分出两栏。贴底的条目靠 <code>.mod-side-foot</code> 的 16px 上留白跟上面隔开。</div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">歌曲行</h2>
+    <p class="pv-note">列表里的一首歌：左边序号、封面、歌名和歌手，最右是时长；鼠标移进去时三枚按钮（加歌单 / 评论 / 更多）浮在整行的水平正中、平时不占位置（M-348 起原视频那一列整列删除；行尾三枚按钮（加入歌单 / 移出 / 更多）跟着歌名走、紧贴歌名右边，歌名上限 30 个字、时长靠行尾收住空白）。行间不画分隔线，只留 2px 缝；鼠标移上去整行铺一层浅灰底、序号位变成 ▶（点它从这首开始播），行里其他东西不动。正在播放那行是一张浮起来的圆角白卡（柔和阴影、没有边框），序号位是三根跳动的竖条；暂停时竖条停住。整张列表最宽 1080：再宽也只是两边留白，歌名不会被拉成一长条、把时长顶到屏幕边上。</p>
+    <div class="pv-song">
+      <div class="pv-song-cap">1200 以上：内容聚在 1080 里，两边留白</div>
+      <div class="pv-list pv-full"><div class="srow-list" id="songList"></div></div>
+    </div>
+    <div class="pv-song">
+      <div class="pv-song-cap">窄 620：同一套行，列自动收</div>
+      <div class="pv-list pv-narrow"><div class="srow-list" id="songListNarrow"></div></div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">首页歌卡（.song-card）／歌卡网格（.song-grid）／换一换（.refresh-btn）／心形（.ico-heart，M-235、M-237、M-238）</h2>
+    <p class="pv-note">音乐首页那一屏：160 宽的封面卡从左往右填，卡距 24；一批 30 首，网格固定 3 行（张数 = min(30, 列数 × 3)），页面允许纵向滚动。卡片整体可点，没有边框也没有底色：正方形封面（圆角 6）+ 一行歌名 + 一行「歌手 · 月-日」。封面底部压一层抽屉（`.song-card-drawer`）：底色是这张封面**底部 40% 区域的平均色**（取不到就用兜底深灰），静息 28 高只包住播放量那行，悬停／聚焦长到 76，五个 28 圆钮作为一整排从底部上推进渐变区居中（点赞 / 投币 / 喜欢 / 加入歌单 / 更多，M-257；间距 12），点钮不触发播放。抽屉上面还叠了两层 35% 黑，亮封面上白字也看得清。封面左下角那行小字是播放量（接口真有收藏数才补「 · N 想听」）。正在放的那张歌名转强调色、封面描一圈 2px。换一换竖排贴在第一行最后一张卡右侧 24、顶边与第一行齐（不占流）：细描边竖条，环形箭头在上、「换一换」竖排，加载时图标转圈并禁用。心形全软件一套（`.ico-heart`，已喜欢加 `.is-on`，填充转强调色）。</p>
+    <div class="pv-song">
+      <div class="pv-song-cap">一行的样子：「换一换」贴在最后一张卡右侧 24、顶边与卡片齐；第一张是正在放的，第二张演示悬停（抽屉长到 76、三个圆钮上推居中）</div>
+      <div class="home-feed" style="padding-right: 64px">
+        <div class="song-grid">
+          <div class="song-card is-current" role="button" tabindex="0">
+            <span class="song-card-cover"><span class="pv-cover"></span><span class="song-card-drawer"><span class="song-card-stat">33.6万播放 · 11想听</span></span></span>
+            <span class="song-card-name">倒映眼底的彩</span>
+            <span class="song-card-meta">Liyuu · 10-23</span>
+          </div>
+          <div class="song-card" role="button" tabindex="0">
+            <span class="song-card-cover"><span class="pv-cover"></span><span class="song-card-drawer" style="height: 76px"><span class="song-card-stat">12.3万播放</span><span class="song-card-acts" style="opacity:1;transform:none;pointer-events:auto"><button class="song-card-act on" data-card-act="blike" title="取消点赞"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14.5 9V5.6a2.6 2.6 0 0 0-2.6-2.6l-3.4 7.6v10h9.1a2 2 0 0 0 2-1.7l1.2-7a2 2 0 0 0-2-2.3z"/><path d="M8.5 20.6H6a2 2 0 0 1-2-2v-6.6a2 2 0 0 1 2-2h2.5"/></svg></button><button class="song-card-act" data-card-act="bcoin" title="投币"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2h4.8M9.6 12h4.8M12 9.2v6.4"/></svg></button><button class="song-card-act" data-card-act="like"><svg class="ico-heart is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"></path></svg></button><button class="song-card-act" data-card-act="pladd"><svg class="ico-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="song-card-act" data-card-act="more"><svg class="ico-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"></path></svg></button></span></span></span>
+            <span class="song-card-name">海阔天空</span>
+            <span class="song-card-meta">BEYOND · 10-19</span>
+          </div>
+          <div class="song-card" role="button" tabindex="0">
+            <span class="song-card-cover"><span class="pv-cover"></span><span class="song-card-drawer"><span class="song-card-stat">6512播放</span></span></span>
+            <span class="song-card-name">春庭雪</span>
+            <span class="song-card-meta">等什么君 · 10-11</span>
+          </div>
+          <div class="song-card" role="button" tabindex="0">
+            <span class="song-card-cover"><span class="pv-cover"></span><span class="song-card-drawer"><span class="song-card-stat">97.8万播放</span></span></span>
+            <span class="song-card-name">心做し</span>
+            <span class="song-card-meta">まふまふ · 09-28</span>
+          </div>
+        </div>
+        <div class="grid-hd" style="left: 736px">
+          <button class="refresh-btn">
+            <svg class="refresh-btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"></path><path d="M13 2.6V5h-2.4"></path></svg>
+            <span class="refresh-btn-text">换一换</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pv-song">
+      <div class="pv-song-cap">静息 / 加载中（禁用）</div>
+      <div class="pv-actions">
+        <button class="refresh-btn">
+          <svg class="refresh-btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"></path><path d="M13 2.6V5h-2.4"></path></svg>
+          <span class="refresh-btn-text">换一换</span>
+        </button>
+        <button class="refresh-btn is-loading" disabled>
+          <svg class="refresh-btn-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"></path><path d="M13 2.6V5h-2.4"></path></svg>
+          <span class="refresh-btn-text">换一换</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">点赞 / 投币按钮与顶部提示条（M-257）</h2>
+    <p class="pv-note">这两个做的是 B 站上的两件事，跟「喜欢」不是一回事，所以不共用图标也不共用状态：点赞是拇指（默认空心，赞过 `.on` 转强调色、再点取消），投币是圆形币（投过就在悬停提示里写「已投 N 个币」）。原理上它们出现在三处——歌卡悬停那一排（排在最前）、歌行右侧、播放条左侧五键之前（顺序：点赞 → 投币 → ♡ → 上一首 → 播放 → 下一首 → 播放模式）。歌卡上那一排因此变成五枚 28 圆钮，间距 12，整排从底部推上来，点钮不触发播放。没登录时：位置不动、状态不变、一个请求都不发，只在窗口顶部弹一条提示条（`.tipbar`，3200ms 自己收，也能点 ✕ 关）。投币点一下会把视频画面摆到模块中间，弹的是 B 站页面自己的「选 1 个 / 2 个币 + 确定」气泡，用户自己选、自己确认，币由 B 站扣，投完按钮提示改成真实的「已投 N 个币」；本来没在看画面的话，气泡关掉后画面会自己收回去。</p>
+    <div class="pv-song">
+      <div class="pv-song-cap">播放条上那两枚（左：没赞过；右：赞过并投过）</div>
+      <div class="player-bar" style="position: static">
+        <div class="player-mid">
+          <button class="srow-btn" type="button" aria-label="点赞">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14.5 9V5.6a2.6 2.6 0 0 0-2.6-2.6l-3.4 7.6v10h9.1a2 2 0 0 0 2-1.7l1.2-7a2 2 0 0 0-2-2.3z"/><path d="M8.5 20.6H6a2 2 0 0 1-2-2v-6.6a2 2 0 0 1 2-2h2.5"/></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="投币">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2h4.8M9.6 12h4.8M12 9.2v6.4"/></svg>
+          </button>
+          <button class="srow-btn on" type="button" title="已投 2 个币" aria-label="投币">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.2h4.8M9.6 12h4.8M12 9.2v6.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pv-song">
+      <div class="pv-song-cap">顶部提示条（.tipbar）：没登录、没点上这种一两句话走这里</div>
+      <div class="tipbar" style="position: static; transform: none">
+        <span class="tipbar-text">未登录</span>
+        <button class="tipbar-x" type="button" title="关闭" aria-label="关闭">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2 class="pv-h2">播放条</h2>
+    <p class="pv-note">音乐模块底部那条，三段：左边封面 40 加歌名歌手和收藏，中间上一首／播放暂停／下一首加进度条与两端时间，右边音量、播放模式、播放列表。高 68，上边一条极浅分隔线，底色跟外壳卡片一致。宽屏时只有中间那条进度条变长，左右两端不被推远；鼠标移到进度条上它会变粗、冒一个圆把手。</p>
+    <div class="pv-song">
+      <div class="pv-song-cap">静态</div>
+      <div class="player-bar">
+        <span class="player-prog" style="--p: 38%"><i></i></span>
+        <div class="player-left">
+          <span class="player-art"></span>
+          <span class="player-meta">
+            <span class="player-name">Hoshizora Denpa - Heart Wave</span>
+            <span class="player-by">Pink_Ciel</span>
+          </span>
+          <button class="srow-btn" type="button" aria-label="收藏">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13S2.8 9.8 2.8 6.4A2.7 2.7 0 0 1 8 5.2a2.7 2.7 0 0 1 5.2 1.2C13.2 9.8 8 13 8 13z"></path></svg>
+          </button>
+        </div>
+        <div class="player-mid">
+          <button class="srow-btn" type="button" aria-label="上一首">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3.6v8.8"></path><path d="M12 3.8v8.4L5.8 8z"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="播放">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.4 12.6 8l-7.4 4.6z"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="下一首">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.6 3.6v8.8"></path><path d="M4 3.8v8.4L10.2 8z"></path></svg>
+          </button>
+          <span class="player-time">0:42</span>
+          <span class="player-gap"></span>
+          <span class="player-time">3:28</span>
+        </div>
+        <div class="player-right">
+          <button class="srow-btn player-vol" type="button" aria-label="音量">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 6.2h2.4L9 3.6v8.8L5.8 9.8H3.4z"></path><path d="M11.2 5.8a3 3 0 0 1 0 4.4"></path></svg>
+          </button>
+          <button class="srow-btn player-mode" type="button" aria-label="播放模式">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.4h9.6l-1.8-1.8"></path><path d="M12.8 9.6H3.2l1.8 1.8"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="播放列表">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pv-song">
+      <div class="pv-song-cap">进度条悬停</div>
+      <div class="player-bar">
+        <span class="player-prog is-hover" style="--p: 46%"><i></i></span>
+        <div class="player-left">
+          <span class="player-art"></span>
+          <span class="player-meta">
+            <span class="player-name">S T A Y</span>
+            <span class="player-by">piki</span>
+          </span>
+          <button class="srow-btn" type="button" aria-label="收藏">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13S2.8 9.8 2.8 6.4A2.7 2.7 0 0 1 8 5.2a2.7 2.7 0 0 1 5.2 1.2C13.2 9.8 8 13 8 13z"></path></svg>
+          </button>
+        </div>
+        <div class="player-mid">
+          <button class="srow-btn" type="button" aria-label="上一首">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 3.6v8.8"></path><path d="M12 3.8v8.4L5.8 8z"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="暂停">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.6v8.8M10 3.6v8.8"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="下一首">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.6 3.6v8.8"></path><path d="M4 3.8v8.4L10.2 8z"></path></svg>
+          </button>
+          <span class="player-time">1:24</span>
+          <span class="player-gap"></span>
+          <span class="player-time">2:56</span>
+        </div>
+        <div class="player-right">
+          <button class="srow-btn player-vol" type="button" aria-label="音量">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 6.2h2.4L9 3.6v8.8L5.8 9.8H3.4z"></path><path d="M11.2 5.8a3 3 0 0 1 0 4.4"></path></svg>
+          </button>
+          <button class="srow-btn player-mode" type="button" aria-label="播放模式">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.4h9.6l-1.8-1.8"></path><path d="M12.8 9.6H3.2l1.8 1.8"></path></svg>
+          </button>
+          <button class="srow-btn" type="button" aria-label="播放列表">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <section class="pv-sec" id="tokenSec">
+    <h2 class="pv-h2">颜色和字号</h2>
+    <p class="pv-note">这里显示的是运行时算出来的真实值，不是写死的字面量。换主题或换强调色，这一屏立刻跟着变。</p>
+    <div class="tk-grid" id="tkGrid"></div>
+  </section>
+
+  <div class="pv-foot">DaLiTools · design/preview.html · 页面只引 design/components.css，自己不写皮肤</div>
+</main>
+
+<div class="pv-pop" id="songAddPop" hidden>
+  <div class="pv-pop-h">添加到歌单</div>
+  <button type="button">听听歌</button>
+  <button type="button">日语</button>
+  <button type="button">粤语</button>
+  <div class="sep"></div>
+  <button type="button">＋ 新建歌单</button>
+</div>
+
+<div class="pv-pop" id="songMenuPop" hidden>
+  <button type="button">重命名</button>
+  <button type="button">跳转原视频</button>
+  <button type="button">重新搜索</button>
+  <button type="button">换 BV 号（换源）…</button>
+  <button type="button">加入歌单…</button>
+  <div class="sep"></div>
+  <button type="button" class="danger">从资料库移除</button>
+</div>
+
+<div class="scrim" id="dlgDemo" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="card-head">
+      <span id="dlgTitle">加入歌单</span>
+      <button class="icon-btn" type="button" id="dlgClose" title="关闭">✕</button>
+    </div>
+    <div class="card-body">
+      <div class="card-note">加进哪个歌单？</div>
+      <div class="list-block">
+        <button class="row" type="button">
+          <span class="row-main"><span class="row-title">听听歌</span></span>
+          <span class="row-side">12 首</span>
+        </button>
+        <button class="row" type="button">
+          <span class="row-main"><span class="row-title">日语</span></span>
+          <span class="row-side">37 首</span>
+        </button>
+      </div>
+      <input class="input" placeholder="新歌单名字，比如：晚上开车听">
+    </div>
+    <div class="card-foot">
+      <button class="btn btn-secondary" type="button" id="dlgCancel">取消</button>
+      <button class="btn btn-primary" type="button">建好并加入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var KEY = 'dali:preview';
+  var LS = null;
+  try { LS = window.localStorage; } catch (e) { LS = null; }
+
+  var state = { theme: 'auto', width: '100', scale: '1', accent: null };
+  if (LS) {
+    try {
+      var saved = JSON.parse(LS.getItem(KEY) || '{}');
+      if (saved.theme) state.theme = saved.theme;
+      if (saved.width) state.width = saved.width;
+      if (saved.scale) state.scale = saved.scale;
+      if (saved.accent) state.accent = saved.accent;
+    } catch (e) {}
+  }
+  function save() {
+    if (!LS) return;
+    try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ── 颜色工具（只在运行时算，源码里不写死任何色值） ── */
+  function parseHex(s) {
+    if (typeof s !== 'string') return null;
+    s = s.trim().replace(/^#/, '');
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+    return {
+      r: parseInt(s.slice(0, 2), 16),
+      g: parseInt(s.slice(2, 4), 16),
+      b: parseInt(s.slice(4, 6), 16)
+    };
+  }
+  function toHex(c) {
+    function h(n) {
+      var v = Math.max(0, Math.min(255, Math.round(n))).toString(16);
+      return v.length < 2 ? '0' + v : v;
+    }
+    return '#' + h(c.r) + h(c.g) + h(c.b);
+  }
+  function rgbToHsl(c) {
+    var r = c.r / 255, g = c.g / 255, b = c.b / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var l = (max + min) / 2, h = 0, s = 0;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function hslToRgb(h, s, l) {
+    function hue(p, q, t) {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    }
+    if (s === 0) {
+      var v0 = Math.round(l * 255);
+      return { r: v0, g: v0, b: v0 };
+    }
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    var p = 2 * l - q;
+    return {
+      r: Math.round(hue(p, q, h + 1 / 3) * 255),
+      g: Math.round(hue(p, q, h) * 255),
+      b: Math.round(hue(p, q, h - 1 / 3) * 255)
+    };
+  }
+  function luminance(c) {
+    function ch(v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+  function contrast(a, b) {
+    var la = luminance(a), lb = luminance(b);
+    var hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  var probeCv = null;
+  var probeCtx = null;
+  function canvasCtx() {
+    if (!probeCtx) {
+      probeCv = document.createElement('canvas');
+      probeCv.width = 1;
+      probeCv.height = 1;
+      probeCtx = probeCv.getContext('2d', { willReadFrequently: true });
+    }
+    return probeCtx;
+  }
+  /* 把任意 CSS 颜色（含 color-mix / oklab 结果）落到画布上读回来 */
+  function resolveColor(v) {
+    var ctx = canvasCtx();
+    if (!ctx) return null;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, 1, 1);
+    var d = ctx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255, raw: v };
+  }
+  function cssVarColor(name) {
+    var probe = document.createElement('span');
+    probe.style.backgroundColor = 'var(' + name + ')';
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    var v = getComputedStyle(probe).backgroundColor;
+    document.body.removeChild(probe);
+    return resolveColor(v);
+  }
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !window.matchMedia('(prefers-color-scheme: light)').matches;
+  }
+
+  /* 让任意色在当前主题底上「看得清」：浅色压暗、深色提亮，走到对比度 4.6 为止 */
+  function fitForTheme(hex) {
+    var c = parseHex(hex);
+    if (!c) return null;
+    var bg = cssVarColor('--bg-base');
+    if (!bg) return toHex(c);
+    var dark = isDark();
+    var hsl = rgbToHsl(c);
+    var h = hsl[0], s = hsl[1], l = hsl[2];
+    var target = 4.6;
+    var guard = 0;
+    var l2 = l;
+    while (contrast(hslToRgb(h, s, l2), bg) < target && guard < 60) {
+      l2 += dark ? 0.02 : -0.02;
+      if (l2 <= 0.04 || l2 >= 0.96) break;
+      guard++;
+    }
+    if (guard === 0) return toHex(c);
+    if (contrast(hslToRgb(h, s, l2), bg) < 3) {
+      var l3 = l2;
+      var g2 = 0;
+      while (contrast(hslToRgb(h, s, l3), bg) < 3 && g2 < 40) {
+        l3 += dark ? 0.02 : -0.02;
+        if (l3 <= 0.02 || l3 >= 0.98) break;
+        g2++;
+      }
+      l2 = l3;
+    }
+    return toHex(hslToRgb(h, s, l2));
+  }
+
+  /* ── 主题 / 宽度 / 字号 ── */
+  var shellTheme = null;
+
+  function applyTheme() {
+    if (state.theme === 'auto') {
+      if (shellTheme === 'light' || shellTheme === 'dark') root.setAttribute('data-theme', shellTheme);
+      else root.removeAttribute('data-theme');
+    } else {
+      root.setAttribute('data-theme', state.theme);
+    }
+    markSeg('segTheme', state.theme);
+    applyAccent();
+    renderTokens();
+  }
+
+  function applyWidth() {
+    var stage = document.getElementById('stage');
+    if (state.width === '620') {
+      stage.style.maxWidth = (620 / parseFloat(state.scale)) + 'px';
+    } else {
+      stage.style.maxWidth = '';
+    }
+    stage.style.zoom = state.scale === '1' ? '' : state.scale;
+    markSeg('segWidth', state.width);
+    markSeg('segScale', state.scale);
+  }
+
+  function applyAccent() {
+    var hex = state.accent;
+    if (!hex) {
+      root.style.removeProperty('--accent-base');
+      setPressed(null);
+      return;
+    }
+    var fitted = fitForTheme(hex);
+    if (fitted) root.style.setProperty('--accent-base', fitted);
+    setPressed(hex);
+  }
+
+  function setPressed(hex) {
+    var chip = document.getElementById('accentChip');
+    if (chip) chip.style.background = 'var(--accent)';
+    var sel = document.getElementById('accentSel');
+    if (sel) {
+      sel.value = '';
+      if (hex) {
+        ['blue', 'purple', 'green', 'orange', 'red', 'cyan'].forEach(function (n) {
+          var col = cssVarColor('--accent-preset-' + n);
+          if (col && toHex(col).toLowerCase() === hex.toLowerCase()) sel.value = n;
+        });
+      }
+    }
+    var inp = document.getElementById('hexIn');
+    if (inp && document.activeElement !== inp) inp.value = hex ? hex.toUpperCase() : '';
+  }
+
+  function markSeg(id, val) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    var btns = box.querySelectorAll('.btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-v') === String(val);
+      btns[i].classList.toggle('btn-secondary', on);
+      btns[i].classList.toggle('btn-ghost', !on);
+    }
+  }
+
+  /* ── 颜色速查（运行时读计算值） ── */
+  var TK = [
+    '--bg-base', '--bg-side', '--bg-page', '--bg-layer', '--bg-raised', '--bg-hover',
+    '--text', '--text-2', '--text-3', '--text-4',
+    '--line', '--line-strong',
+    '--accent',
+    '--danger', '--success', '--warning'
+  ];
+  function renderTokens() {
+    var grid = document.getElementById('tkGrid');
+    if (!grid) return;
+    void document.body.offsetHeight;
+    grid.innerHTML = '';
+    TK.forEach(function (name) {
+      var c = cssVarColor(name);
+      var row = document.createElement('div');
+      row.className = 'tk';
+      var sw = document.createElement('span');
+      sw.className = 'tk-sw';
+      sw.style.backgroundColor = 'var(' + name + ')';
+      var nm = document.createElement('span');
+      nm.className = 'tk-nm';
+      nm.textContent = name;
+      var val = document.createElement('span');
+      val.className = 'tk-val';
+      val.textContent = c ? (toHex(c) + (c.a < 0.999 ? ' ' + Math.round(c.a * 100) + '%' : '')) : '';
+      row.appendChild(sw);
+      row.appendChild(nm);
+      row.appendChild(val);
+      grid.appendChild(row);
+    });
+  }
+
+  /* ── 各组件的状态（标记写在这里，样式全在 components.css） ── */
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function cell(cap, node) {
+    var c = el('div', 'pv-cell');
+    c.appendChild(el('span', 'pv-cap', cap));
+    c.appendChild(node);
+    return c;
+  }
+
+  function buildButtons() {
+    var box = document.getElementById('btnMatrix');
+    var kinds = [
+      ['', '默认按钮'],
+      ['btn-primary', '主按钮'],
+      ['btn-secondary', '次按钮'],
+      ['btn-ghost', '文字按钮'],
+      ['btn-danger', '危险']
+    ];
+    var states = [
+      ['', '默认'],
+      ['is-hover', '悬停'],
+      ['is-press', '按下'],
+      ['is-focus', '聚焦'],
+      ['is-disabled', '禁用'],
+      ['is-loading', '加载']
+    ];
+    kinds.forEach(function (k) {
+      states.forEach(function (s) {
+        var cls = ('btn ' + k[0] + ' ' + s[0]).replace(/\s+/g, ' ').trim();
+        var b = el('button', cls, '保存');
+        if (s[0] === 'is-disabled') b.disabled = true;
+        box.appendChild(cell(k[1] + ' / ' + s[1], b));
+      });
+    });
+    // 小号按钮：列表行尾那种 24 高的动作
+    [['', '默认'], ['is-hover', '悬停'], ['is-focus', '聚焦'], ['is-disabled', '禁用']].forEach(function (s) {
+      var b = el('button', 'btn btn-secondary is-sm' + (s[0] ? ' ' + s[0] : ''), '导入');
+      if (s[0] === 'is-disabled') b.disabled = true;
+      box.appendChild(cell('小号按钮 / ' + s[1], b));
+    });
+  }
+
+  function buildRows() {
+    var box = document.getElementById('rowMatrix');
+    function row(state, cap) {
+      var r = el('div', 'row' + (state ? ' ' + state : ''));
+      r.appendChild(el('div', 'row-main', '<div class="row-title">夜航星</div><div class="row-sub">不才 · 翻唱</div>'));
+      r.appendChild(el('span', 'row-meta', '03:41'));
+      r.appendChild(el('span', 'row-side', cap));
+      box.appendChild(r);
+    }
+    row('', '默认');
+    row('is-hover', '悬停');
+    row('is-selected', '选中');
+    row('is-current', '当前播放');
+    row('is-accent', '强调行：新建/添加入口');
+    row('is-warn', '提示行：要留意');
+    row('is-disabled', '禁用');
+  }
+
+  function buildInputs() {
+    var box = document.getElementById('inputMatrix');
+    function one(cap, cls) {
+      var wrap = el('div', 'pv-cell');
+      wrap.appendChild(el('span', 'pv-cap', cap));
+      var i = el('input', 'input' + (cls ? ' ' + cls : ''));
+      i.value = cls === 'is-error' ? '不是链接' : '';
+      i.placeholder = '粘贴 B 站链接';
+      if (cls === 'is-disabled') i.disabled = true;
+      wrap.appendChild(i);
+      if (cls === 'is-error') wrap.appendChild(el('div', 'field-error', '这条链接打不开，检查一下是不是少了 id'));
+      box.appendChild(wrap);
+    }
+    one('默认');
+    one('悬停', 'is-hover');
+    one('聚焦', 'is-focus');
+    one('禁用', 'is-disabled');
+    one('错误', 'is-error');
+
+    var tf = el('div', 'pv-cell');
+    tf.appendChild(el('span', 'pv-cap', '多行'));
+    var ta = el('textarea', 'input');
+    ta.value = '第一行\n第二行';
+    tf.appendChild(ta);
+    box.appendChild(tf);
+    // 下拉框
+    var sel = el('div', 'pv-cell');
+    sel.appendChild(el('span', 'pv-cap', '下拉框'));
+    var se = el('select', 'select');
+    ['未分类', '华语', '欧美', '日语'].forEach(function (t) {
+      var o = el('option');
+      o.textContent = t;
+      se.appendChild(o);
+    });
+    sel.appendChild(se);
+    box.appendChild(sel);
+
+    // 复选框
+    var cb = el('div', 'pv-cell');
+    cb.appendChild(el('span', 'pv-cap', '复选框'));
+    var line = el('div', 'pv-inline');
+    [[true, '选中', false], [false, '未选', false], [true, '禁用', true]].forEach(function (t) {
+      var lab = el('label', 'check');
+      var inp = el('input');
+      inp.type = 'checkbox';
+      inp.checked = t[0];
+      if (t[2]) inp.disabled = true;
+      lab.appendChild(inp);
+      lab.appendChild(el('span', 'pv-cap', t[1]));
+      line.appendChild(lab);
+    });
+    cb.appendChild(line);
+    box.appendChild(cb);
+  }
+
+  function sw(on, cls) {
+    var l = el('label', 'switch' + (cls ? ' ' + cls : ''));
+    l.setAttribute('data-on', on ? 'true' : 'false');
+    var inp = el('input');
+    inp.type = 'checkbox';
+    inp.checked = !!on;
+    if (cls === 'is-disabled') inp.disabled = true;
+    l.appendChild(inp);
+    l.appendChild(el('span', 'trk'));
+    l.appendChild(el('span', 'dot'));
+    return l;
+  }
+
+  function buildSwitches() {
+    var box = document.getElementById('switchMatrix');
+    box.appendChild(cell('关', sw(false)));
+    box.appendChild(cell('开', sw(true)));
+    box.appendChild(cell('聚焦', sw(true, 'is-focus')));
+    box.appendChild(cell('禁用（关）', sw(false, 'is-disabled')));
+    box.appendChild(cell('禁用（开）', sw(true, 'is-disabled')));
+  }
+
+  function seg(items, focusIdx) {
+    var g = el('div', 'seg');
+    g.setAttribute('role', 'group');
+    items.forEach(function (o, i) {
+      var b = el('button', null, o[0]);
+      b.type = 'button';
+      if (o[1]) {
+        b.setAttribute('data-on', 'true');
+        b.setAttribute('aria-pressed', 'true');
+      } else {
+        b.setAttribute('aria-pressed', 'false');
+      }
+      if (o[2]) b.disabled = true;
+      if (focusIdx === i) b.classList.add('is-focus');
+      g.appendChild(b);
+    });
+    return g;
+  }
+
+  function buildSegs() {
+    var box = document.getElementById('segMatrix');
+    function wide(cap, node) {
+      var c = cell(cap, node);
+      c.classList.add('wide');
+      return c;
+    }
+    box.appendChild(wide('默认（未选）', seg([['跟随系统'], ['浅色'], ['深色']])));
+    box.appendChild(wide('选中第二项', seg([['跟随系统'], ['浅色', 1], ['深色']])));
+    box.appendChild(wide('聚焦', seg([['跟随系统'], ['浅色', 1], ['深色']], 1)));
+    box.appendChild(wide('含禁用项', seg([['跟随系统', 1], ['浅色'], ['深色', 0, true]])));
+  }
+
+  function buildPills() {
+    var box = document.getElementById('pillMatrix');
+    [
+      ['', '待命'],
+      ['pill-accent', '运行中'],
+      ['pill-success', '已完成'],
+      ['pill-warning', '待确认'],
+      ['pill-danger', '已失效']
+    ].forEach(function (p) {
+      box.appendChild(cell(p[1], el('span', 'pill ' + p[0], p[1])));
+    });
+  }
+
+  function buildCards() {
+    var box = document.getElementById('cardMatrix');
+    function card(cls, cap, withAction) {
+      var c = el('div', 'card' + (cls ? ' ' + cls : ''));
+      c.appendChild(el('div', 'card-title', '窗口坞'));
+      c.appendChild(el('div', 'card-note', '把外部窗口收进卡片，切走不丢。'));
+      if (withAction) c.appendChild(el('button', 'btn btn-secondary', '打开'));
+      box.appendChild(cell(cap, c));
+    }
+    card('', '默认');
+    card('is-hover', '悬停');
+    card('is-selected', '选中');
+    card('', '带操作', true);
+  }
+
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"></rect><path d="M3.5 9.5h17"></path><path d="M8 14h6"></path></svg>';
+  var ICON_X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg>';
+  var ICON_STAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11.4l-3.5 1.9.8-3.9L2.4 6.7l3.9-.5z"></path></svg>';
+
+  function buildIcons() {
+    var box = document.getElementById('iconMatrix');
+    box.appendChild(cell('默认', el('button', 'icon-btn', ICON_X)));
+    box.appendChild(cell('悬停', el('button', 'icon-btn is-hover', ICON_STAR)));
+    box.appendChild(cell('聚焦', el('button', 'icon-btn is-focus', ICON_X)));
+    box.appendChild(cell('生效中', el('button', 'icon-btn is-active', ICON_STAR)));
+    var dis = el('button', 'icon-btn', ICON_X);
+    dis.disabled = true;
+    box.appendChild(cell('禁用', dis));
+    box.appendChild(cell('大号', el('button', 'icon-btn is-lg', ICON_STAR)));
+  }
+
+  function buildListHead() {
+    var box = document.getElementById('listHeadDemo');
+    var head = el('div', 'list-head');
+    [['lh-idx', '#'], ['lh-art', ''], ['lh-main', '歌名 / 歌手'], ['lh-act', ''], ['lh-dur', '时长']]
+      .forEach(function (c) { head.appendChild(el('div', c[0], c[1])); });
+    box.appendChild(head);
+    [
+      { n: '夜航星', by: '不才', vid: '【中文翻唱】夜航星 / 不才', up: '不才', dur: '04:12' },
+      { n: '海底（吉他指弹版）', by: '一支榴莲', vid: '海底 吉他指弹版 附谱教学', up: '吉他手阿树', dur: '03:28' }
+    ].forEach(function (s, i) {
+      var r = el('div', 'srow');
+      r.appendChild(el('div', 'srow-idx', '<button class="srow-play" type="button" title="从这首开始播">' + ICON_PLAY + '</button><span class="num">' + (i + 1) + '</span>'));
+      r.appendChild(el('div', 'srow-art', '<div class="pv-cover">' + ICON_NOTE + '</div>'));
+      r.appendChild(el('div', 'srow-main',
+        '<div class="srow-title"><span class="srow-name">' + s.n + '</span></div>' +
+        '<div class="srow-sub"><span class="srow-singer">' + s.by + '</span></div>'));
+      r.appendChild(el('div', 'srow-act'));
+      r.appendChild(el('div', 'srow-when', s.dur));
+      box.appendChild(r);
+    });
+  }
+
+  function buildCardParts() {
+    var box = document.getElementById('cardPartsMatrix');
+
+    var c1 = el('div', 'card');
+    c1.appendChild(el('div', 'card-head', '<span>查失效</span><button class="icon-btn" type="button">✕</button>'));
+    c1.appendChild(el('div', 'card-body',
+      '<div class="card-note">挨个问 B 站这些歌还在不在。只是查，不会删任何东西。</div>' +
+      '<div class="pv-actions"><button class="btn btn-primary" type="button">查全部资料库</button>' +
+      '<button class="btn btn-secondary" type="button">查当前歌单</button></div>'));
+    c1.appendChild(el('div', 'card-foot',
+      '<button class="btn btn-secondary" type="button">关闭</button>'));
+    box.appendChild(cell('头 / 身 / 脚', c1));
+
+    var c2 = el('div', 'card');
+    c2.appendChild(el('div', 'card-split',
+      '<div><div class="card-split-title">导入歌单</div><div class="card-split-note">贴 B 站歌单链接，一次最多 500 首</div></div>' +
+      '<button class="btn btn-secondary" type="button">开始</button>'));
+    c2.appendChild(el('div', 'card-split',
+      '<div><div class="card-split-title">查失效</div><div class="card-split-note">只问还在不在，不删任何东西</div></div>' +
+      '<button class="btn btn-secondary" type="button">去查</button>'));
+    box.appendChild(cell('分节条', c2));
+  }
+
+  function buildDialog() {
+    var dlg = document.getElementById('dlgDemo');
+    function close() { dlg.hidden = true; }
+    document.getElementById('dlgOpen').addEventListener('click', function () { dlg.hidden = false; });
+    document.getElementById('dlgClose').addEventListener('click', close);
+    document.getElementById('dlgCancel').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  function buildEmpties() {
+    var box = document.getElementById('emptyMatrix');
+    function empty(icon, title, sub, action, cap) {
+      var outer = document.createElement('div');
+      outer.className = 'pv-list';
+      var e = el('div', 'empty');
+      if (icon) e.appendChild(el('div', 'empty-icon', ICON));
+      if (title) e.appendChild(el('div', 'empty-title', title));
+      if (sub) e.appendChild(el('div', 'empty-sub', sub));
+      if (action) {
+        var a = el('div', 'empty-action');
+        a.appendChild(el('button', 'btn btn-primary', action));
+        e.appendChild(a);
+      }
+      outer.appendChild(e);
+      box.appendChild(cell(cap, outer));
+    }
+    empty(true, '还没有歌单', '把喜欢的歌收进来，先建一个歌单试试。', '新建歌单', '完整');
+    empty(true, '没有搜到结果', null, null, '只有主文案');
+    empty(true, null, null, null, '只有图标');
+    empty(false, '这里还空着', '等有内容了就会长出来。', null, '无图标');
+  }
+
+  function buildBars() {
+    var box = document.getElementById('barMatrix');
+    function box1(cap) {
+      var s = el('div', 'pv-scroll');
+      for (var i = 1; i <= 8; i++) {
+        var r = el('div', 'row');
+        r.appendChild(el('div', 'row-main', '<div class="row-title">第 ' + i + ' 行</div><div class="row-sub">拖一下看滚动条</div>'));
+        r.appendChild(el('span', 'row-meta', '0' + i + ':1' + i));
+        s.appendChild(r);
+      }
+      box.appendChild(cell(cap, s));
+      return s;
+    }
+    box1('纵向滚动');
+
+    var h = el('div', 'pv-scroll pv-wide');
+    var wideRow = el('div', 'row pv-wide');
+    wideRow.appendChild(el('div', 'row-main', '<div class="row-title">这一行比容器宽，下面会出现横向滚动条，行里的文字不换行</div>'));
+    h.appendChild(wideRow);
+    for (var i = 0; i < 3; i++) {
+      var rr0 = el('div', 'row');
+      rr0.appendChild(el('div', 'row-main', '<div class="row-title">普通行</div>'));
+      h.appendChild(rr0);
+    }
+    box.appendChild(cell('横向滚动', h));
+
+    var short = el('div', 'pv-scroll');
+    short.style.height = 'auto';
+    short.appendChild(el('div', 'empty', '<div class="empty-title">内容不满，不出条</div>'));
+    box.appendChild(cell('短内容', short));
+  }
+
+  /* ── 事件 ── */
+  function bindSeg(id, key) {
+    var box = document.getElementById(id);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.btn');
+      if (!b) return;
+      state[key] = b.getAttribute('data-v');
+      save();
+      if (key === 'theme') applyTheme();
+      else applyWidth();
+    });
+  }
+
+  document.getElementById('accentSel').addEventListener('change', function () {
+    var name = this.value;
+    if (!name) {
+      document.getElementById('hexReset').click();
+      return;
+    }
+    var col = cssVarColor('--accent-preset-' + name);
+    if (!col) return;
+    state.accent = toHex(col);
+    save();
+    applyAccent();
+    renderTokens();
+  });
+
+  document.getElementById('hexIn').addEventListener('change', function () {
+    var v = this.value.trim();
+    if (!v) return;
+    var c = parseHex(v);
+    if (!c) {
+      this.classList.add('is-error');
+      return;
+    }
+    this.classList.remove('is-error');
+    state.accent = toHex(c);
+    save();
+    applyAccent();
+    renderTokens();
+  });
+
+  document.getElementById('hexReset').addEventListener('click', function () {
+    state.accent = null;
+    save();
+    applyAccent();
+    renderTokens();
+    var inp = document.getElementById('hexIn');
+    inp.classList.remove('is-error');
+    inp.value = '';
+  });
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'dali:theme') {
+      shellTheme = e.data.theme;
+      if (state.theme === 'auto') applyTheme();
+    }
+  });
+
+  var mq = window.matchMedia('(prefers-color-scheme: light)');
+  var onMq = function () { if (state.theme === 'auto') applyTheme(); };
+  if (mq.addEventListener) mq.addEventListener('change', onMq);
+  else if (mq.addListener) mq.addListener(onMq);
+
+  /* ── 歌曲行（只做视觉样例，不接数据） ── */
+  var ICON_PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.4v9.2M3.4 8h9.2"></path></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.6 13 8l-8.8 5.4z"></path></svg>';
+  var ICON_COMMENT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.6h10v6.6H8.4L5.4 12.6v-2.4H3z"></path></svg>';
+  var ICON_MORE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.6" cy="8" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="12.4" cy="8" r="1.1" fill="currentColor" stroke="none"></circle></svg>';
+  var ICON_NOTE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 11.2V4.6l5.2-1.1v6.4"></path><circle cx="4.6" cy="11.4" r="1.7"></circle><circle cx="9.8" cy="10.3" r="1.7"></circle></svg>';
+
+  var SONG_SAMPLES = [
+    { n: '夜航星', by: '不才', tags: ['SQ'], vid: '【中文翻唱】夜航星 / 不才', up: '不才', dur: '04:12', state: 'is-current is-playing' },
+    { n: '海底（吉他指弹版）', by: '一支榴莲', tags: ['SQ', 'VIP'], vid: '海底 吉他指弹版 附谱教学', up: '吉他手阿树', dur: '03:28', state: 'is-playing is-paused' },
+    { n: '这世界那么多人', by: '莫文蔚', tags: ['SQ'], vid: '莫文蔚 - 这世界那么多人（电影主题曲）', up: '音乐放映室', dur: '04:56', state: 'is-hover' },
+    { n: '一条特别长的歌名，用来看看它会不会撑破整行 Live 2024 现场版', by: '名字也特别长的一位歌手', tags: ['VIP'], vid: '【4K 修复】超长标题的现场版，用来验证原视频名超长时也是省略号', up: '一个名字也很长的 UP 主', dur: '12:03', state: '' },
+    { n: 'Try Everything', by: '夏奇羊', tags: [], vid: 'Try Everything 尝试一切 现场版', up: 'i 苻冬', dur: '03:23', state: '' }
+  ];
+
+  function buildSongs(boxId, songs) {
+    var box = document.getElementById(boxId);
+    if (!box) return;
+    songs.forEach(function (s, i) {
+      var r = el('div', 'srow' + (s.state ? ' ' + s.state : ''));
+      r.tabIndex = 0;
+      r.dataset.i = String(i);
+      var idx = el('div', 'srow-idx');
+      var play = el('button', 'srow-play', ICON_PLAY);
+      play.type = 'button';
+      play.title = '从这首开始播';
+      idx.appendChild(play);
+      idx.appendChild(el('span', 'num', String(i + 1)));
+      if (s.state.indexOf('is-playing') >= 0) {
+        idx.appendChild(el('div', 'srow-bars', '<span></span><span></span><span></span>'));
+      }
+      r.appendChild(idx);
+      r.appendChild(el('div', 'srow-art', '<div class="pv-cover">' + ICON_NOTE + '</div>'));
+      var main = el('div', 'srow-main');
+      main.appendChild(el('div', 'srow-title', '<span class="srow-name">' + s.n + '</span>'));
+      var sub = el('div', 'srow-sub');
+      s.tags.forEach(function (t) { sub.appendChild(el('span', 'srow-tag', t)); });
+      sub.appendChild(el('span', 'srow-singer', s.by));
+      main.appendChild(sub);
+      r.appendChild(main);
+      var act = el('div', 'srow-act');
+      var add = el('button', 'srow-btn', ICON_PLUS);
+      add.type = 'button'; add.setAttribute('data-act', 'add'); add.title = '加入歌单';
+      var cmt = el('button', 'srow-btn', ICON_COMMENT);
+      cmt.type = 'button'; cmt.setAttribute('data-act', 'cmt'); cmt.title = '评论';
+      var more = el('button', 'srow-btn', ICON_MORE);
+      more.type = 'button'; more.setAttribute('data-act', 'menu'); more.title = '更多';
+      act.appendChild(add);
+      act.appendChild(cmt);
+      act.appendChild(more);
+      r.appendChild(act);
+      r.appendChild(el('div', 'srow-when', s.dur));
+      box.appendChild(r);
+    });
+  }
+
+  function closeSongPops() {
+    ['songAddPop', 'songMenuPop'].forEach(function (id) { document.getElementById(id).hidden = true; });
+  }
+
+  function placeSongPop(pop, anchor) {
+    pop.hidden = false;
+    var r = anchor.getBoundingClientRect();
+    var w = pop.offsetWidth;
+    var h = pop.offsetHeight;
+    var pad = 8;
+    var x = r.right - w;
+    var y = r.bottom + 6;
+    if (x < pad) x = pad;
+    if (x + w + pad > window.innerWidth) x = window.innerWidth - w - pad;
+    if (y + h + pad > window.innerHeight) y = Math.max(pad, r.top - h - 6);
+    pop.style.left = x + 'px';
+    pop.style.top = y + 'px';
+  }
+
+  /* 样例里的「播放」只改视觉：把这一行标成播放中（竖条 + 卡片），别的行复原 */
+  function setPlaying(row) {
+    Array.prototype.forEach.call(document.querySelectorAll('.srow.is-playing'), function (r) {
+      r.classList.remove('is-playing', 'is-paused', 'is-current');
+      var old = r.querySelector('.srow-bars');
+      if (old) old.parentNode.removeChild(old);
+    });
+    var idx = row.querySelector('.srow-idx');
+    if (idx && !idx.querySelector('.srow-bars')) {
+      idx.appendChild(el('div', 'srow-bars', '<span></span><span></span><span></span>'));
+    }
+    row.classList.add('is-playing', 'is-current');
+    row.classList.remove('is-paused');
+  }
+
+  function bindSongs() {
+    ['songList', 'songListNarrow'].forEach(function (id) {
+      var list = document.getElementById(id);
+      if (!list) return;
+      list.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        var row = e.target.closest('.srow');
+        if (e.target.closest('.srow-play') && row) {
+          e.stopPropagation();
+          closeSongPops();
+          setPlaying(row);
+          return;
+        }
+        var b = e.target.closest('.srow-btn');
+        if (!b) return;
+        e.stopPropagation();
+        closeSongPops();
+        var act = b.getAttribute('data-act');
+        if (act === 'cmt') return;
+        placeSongPop(document.getElementById(act === 'add' ? 'songAddPop' : 'songMenuPop'), b);
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.pv-pop')) closeSongPops();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSongPops();
+    });
+  }
+
+  /* ── 分类切换（M-176）：顶部一排，点哪个只显示哪一类，刷新默认「通用组件」 ── */
+  function bindTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.pv-tab'));
+    var paneEls = Array.prototype.slice.call(document.querySelectorAll('.pv-pane'));
+    function show(id, scroll) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-pane') === id;
+        t.classList.toggle('is-current', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      paneEls.forEach(function (p) { p.hidden = p.id !== id; });
+      document.body.setAttribute('data-pane', id);
+      if (scroll) window.scrollTo(0, 0);
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-pane'), true); });
+    });
+    show('paneGeneral', false);
+  }
+
+  /* ── 侧栏分组展开收起（M-179）：点标题切这一组，Enter / Space 也能，aria-expanded 跟着变 ── */
+  function bindNav() {
+    var secs = Array.prototype.slice.call(document.querySelectorAll('#navDemo .nav-sec[aria-expanded]'));
+    function toggle(btn) {
+      var group = document.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (group) group.hidden = open;
+    }
+    secs.forEach(function (btn) {
+      btn.addEventListener('click', function () { toggle(btn); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(btn); }
+      });
+    });
+  }
+
+  /* ── 启动 ── */
+  bindTabs();
+  bindNav();
+  buildButtons();
+  buildRows();
+  buildSongs('songList', SONG_SAMPLES);
+  buildSongs('songListNarrow', [SONG_SAMPLES[0], SONG_SAMPLES[2]]);
+  bindSongs();
+  buildInputs();
+  buildSwitches();
+  buildSegs();
+  buildPills();
+  buildCards();
+  buildIcons();
+  buildListHead();
+  buildCardParts();
+  buildDialog();
+  buildEmpties();
+  buildBars();
+
+  bindSeg('segTheme', 'theme');
+  bindSeg('segWidth', 'width');
+  bindSeg('segScale', 'scale');
+
+  applyWidth();
+  applyTheme();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[package]
+name = "dali-module-template"
+version = "0.1.0"
+edition = "2021"
+description = "大力工具 Rust 模块后端模板"
+
+[[bin]]
+name = "dali-module-template"
+path = "src/main.rs"
+
+[dependencies]
+# 模板放在 modules/<你的模块id>/ 下时，这个相对路径指向仓库里的 SDK。
+# 复制到别处时改成 SDK 的实际路径。
+dali-sdk = { path = "../../sdk/rust" }
